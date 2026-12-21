@@ -77,15 +77,15 @@ nav{touch-action:none;user-select:none;-webkit-user-select:none}
 nav button.on{color:var(--ac)}
 nav{transition:transform .5s cubic-bezier(.25,1.1,.35,1)}
 nav.press{transform:translateX(-50%) scale(1.045)}
-nav .lens{position:absolute;z-index:0;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:999px;pointer-events:none;transform-origin:50% 50%;transition:transform .55s cubic-bezier(.25,1.1,.35,1),background .3s,box-shadow .3s;background:light-dark(rgba(60,35,20,.1),rgba(0,0,0,.38));box-shadow:inset 0 1px 2px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4)),inset 0 -.5px 0 rgba(255,255,255,.12)}
+nav .lens{position:absolute;z-index:0;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:999px;pointer-events:none;transform-origin:50% 50%;transition:transform .6s cubic-bezier(.22,1,.36,1),background .3s,box-shadow .3s;background:light-dark(rgba(60,35,20,.1),rgba(0,0,0,.38));box-shadow:inset 0 1px 2px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4)),inset 0 -.5px 0 rgba(255,255,255,.12)}
 nav.press .lens{z-index:4;background:light-dark(rgba(255,255,255,.06),rgba(255,255,255,.025));box-shadow:0 0 0 .5px light-dark(rgba(40,20,10,.4),rgba(0,0,0,.85)),inset 0 0 0 .5px rgba(255,255,255,.28),0 8px 20px -12px rgba(0,0,0,.45)}
-nav.drag .lens{transition:transform 0s,scale .16s cubic-bezier(.2,.8,.3,1),background .3s,box-shadow .3s}
+nav.drag .lens{transition:transform 0s,scale .24s cubic-bezier(.22,1,.36,1),background .3s,box-shadow .3s}
 nav .lens::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;opacity:0;transition:opacity .25s;background:conic-gradient(from 0deg,transparent 0 7%,rgba(120,220,255,.55) 12%,transparent 18% 30%,rgba(255,90,90,.85) 37%,rgba(255,210,80,.95) 43%,rgba(130,255,160,.75) 49%,rgba(90,190,255,.95) 56%,rgba(190,120,255,.8) 62%,transparent 69% 80%,rgba(255,130,210,.55) 87%,transparent 93%);filter:blur(1.2px);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 nav.press .lens::before{opacity:0}
-@keyframes jelly{0%{scale:1 1}30%{scale:1.05 .96}60%{scale:.985 1.015}80%{scale:1.005 .995}88%{scale:.99 1.01}100%{scale:1 1}}
-@keyframes jelly2{0%{scale:1 1}32%{scale:.96 1.04}62%{scale:1.015 .985}82%{scale:.995 1.005}100%{scale:1 1}}
-nav.press .lens{animation:jelly .62s cubic-bezier(.3,.7,.4,1)}
-nav .lens.pop{animation:jelly2 .55s cubic-bezier(.3,.7,.4,1)}
+@keyframes jelly{0%{scale:1 1}35%{scale:1.035 .975}70%{scale:.995 1.005}88%{scale:.99 1.01}100%{scale:1 1}}
+@keyframes jelly2{0%{scale:1 1}40%{scale:.988 1.012}75%{scale:1.003 .997}100%{scale:1 1}}
+nav.press .lens{animation:jelly .8s cubic-bezier(.3,.7,.4,1)}
+nav .lens.pop{animation:jelly2 .7s cubic-bezier(.3,.7,.4,1)}
 @media (prefers-reduced-motion:reduce){nav.press .lens,nav .lens.pop{animation:none}}
 nav .lens::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:linear-gradient(to bottom,rgba(255,255,255,.22) 0,rgba(255,255,255,.04) 4%,transparent 9%,transparent 91%,rgba(255,255,255,.04) 96%,rgba(255,255,255,.18) 100%)}
 nav.press .lens::after{opacity:1}
@@ -190,7 +190,7 @@ h1{font-weight:700}
 @media (max-width:999px){
   nav.g{background:light-dark(rgba(250,250,252,.34),rgba(118,118,128,.24));-webkit-backdrop-filter:blur(1.5px) saturate(175%) brightness(1.08);backdrop-filter:blur(1.5px) saturate(175%) brightness(1.08);box-shadow:inset 0 0 0 .5px light-dark(rgba(255,255,255,.7),rgba(255,255,255,.22)),inset 0 1px 1px light-dark(rgba(255,255,255,.9),rgba(255,255,255,.28)),inset 0 -1px 1px light-dark(rgba(0,0,0,.06),rgba(0,0,0,.35)),0 10px 30px -10px rgba(0,0,0,.35)}
   .refr nav.g{-webkit-backdrop-filter:url(#lgp) blur(.8px) saturate(175%) brightness(1.08);backdrop-filter:url(#lgp) blur(.8px) saturate(175%) brightness(1.08)}
-  nav .lens{background:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.15));box-shadow:inset 0 0 0 .5px light-dark(rgba(255,255,255,.6),rgba(255,255,255,.12));will-change:transform;transition:transform .42s cubic-bezier(.25,1.1,.35,1),background .25s,box-shadow .25s}
+  nav .lens{background:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.15));box-shadow:inset 0 0 0 .5px light-dark(rgba(255,255,255,.6),rgba(255,255,255,.12));will-change:transform;transition:transform .52s cubic-bezier(.22,1,.36,1),background .25s,box-shadow .25s}
   nav button{font-weight:600}
   nav .acc,nav>button{will-change:transform}
 }
@@ -786,7 +786,7 @@ nv.addEventListener('pointerdown',e=>{if(!S||matchMedia('(min-width:1000px)').ma
 nv.addEventListener('pointermove',e=>{if(!dr)return;if(!dr.moved&&Math.abs(e.clientX-dr.x)<6)return;dr.moved=true;nv.classList.add('drag');lx=e.clientX;
   if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!dr)return;place(posAt(lx),true);wob(lx);const i=idx(lx);if(i!==li){li=i;nv.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i))}})});
 let vx=0,px0=null,pt0=0,stopT=0;
-function jig(l,cls){if(!l)return;l.style.scale='';l.classList.remove('pop');void l.offsetWidth;l.classList.add('pop');clearTimeout(l._pt);l._pt=setTimeout(()=>l.classList.remove('pop'),600)}
+function jig(l,cls){if(!l)return;l.style.scale='';l.classList.remove('pop');void l.offsetWidth;l.classList.add('pop');clearTimeout(l._pt);l._pt=setTimeout(()=>l.classList.remove('pop'),750)}
 function wob(x){const l=nv.querySelector('.lens');if(!l)return;const t=performance.now();if(px0!==null&&t>pt0){const v=(x-px0)/(t-pt0);vx=vx*.6+v*.4}px0=x;pt0=t;const st=Math.min(.07,Math.abs(vx)*.05);if(!l.classList.contains('pop'))l.style.scale=`${(1+st).toFixed(3)} ${(1-st*.55).toFixed(3)}`;clearTimeout(stopT);stopT=setTimeout(()=>{if(dr&&Math.abs(vx)>.12)jig(l);vx=0;px0=null;if(dr)l.style.scale=''},70)}
 const settle=()=>{nv.classList.remove('drag');clearTimeout(stopT);vx=0;px0=null;{const L=nv.querySelector('.lens');if(L)L.style.scale=''}const g=geo(),ti=TABS.findIndex(t=>t[0]===tab);place(ti*g.w,true);setTimeout(()=>{if(dr)return;nv.classList.remove('press');const l=nv.querySelector('.lens');if(l){l.style.transform=`translateX(${ti*100}%)`;jig(l)}},260)};
 const end=e=>{if(!dr)return;const moved=dr.moved;dr=null;skip=true;setTimeout(()=>skip=false,50);
