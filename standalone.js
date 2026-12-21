@@ -35,7 +35,10 @@
       const key = window.__aiKey.get(); if (!key) throw { code: 'na' };
       const parts = [{ text: prompt }];
       for (const im of o.images || []) parts.push({ inline_data: { mime_type: im.type || 'image/jpeg', data: await b64(im) } });
-      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }) });
+      // réflexion au minimum : réponse plus rapide (si le modèle refuse ce réglage, on réessaie sans)
+      const call = think => fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2, ...(think ? { thinkingConfig: { thinkingLevel: 'low' } } : {}) } }) });
+      let r = await call(true);
+      if (r.status === 400) { const t = await r.clone().text(); if (/thinking/i.test(t)) r = await call(false) }
       if (r.status === 429) throw { code: 'rate_limited' };
       if (r.status === 400 || r.status === 401 || r.status === 403) throw { code: 'key' };
       if (!r.ok) throw { code: 'http' };
