@@ -186,6 +186,14 @@ input,select,textarea{border-radius:10px;background:var(--sf);border-color:var(-
 .tag{border-radius:6px}
 h1{font-weight:700}
 #sh>div{border-radius:20px 20px 0 0}
+/* Barre d'onglets iPhone : verre façon iOS, peu de flou, plus de déformation */
+@media (max-width:999px){
+  nav.g{background:light-dark(rgba(250,250,252,.34),rgba(118,118,128,.24));-webkit-backdrop-filter:blur(1.5px) saturate(175%) brightness(1.08);backdrop-filter:blur(1.5px) saturate(175%) brightness(1.08);box-shadow:inset 0 0 0 .5px light-dark(rgba(255,255,255,.7),rgba(255,255,255,.22)),inset 0 1px 1px light-dark(rgba(255,255,255,.9),rgba(255,255,255,.28)),inset 0 -1px 1px light-dark(rgba(0,0,0,.06),rgba(0,0,0,.35)),0 10px 30px -10px rgba(0,0,0,.35)}
+  .refr nav.g{-webkit-backdrop-filter:url(#lgp) blur(.8px) saturate(175%) brightness(1.08);backdrop-filter:url(#lgp) blur(.8px) saturate(175%) brightness(1.08)}
+  nav .lens{background:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.15));box-shadow:inset 0 0 0 .5px light-dark(rgba(255,255,255,.6),rgba(255,255,255,.12));will-change:transform;transition:transform .42s cubic-bezier(.3,1.4,.5,1),background .25s,box-shadow .25s}
+  nav button{font-weight:600}
+  nav .acc,nav>button{will-change:transform}
+}
 /* ---------- Ordinateur : menu à gauche, contenu sur deux colonnes ---------- */
 @media (min-width:1000px){
   #app{max-width:1180px;margin:0 0 0 240px;padding:32px 40px 60px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;grid-auto-flow:row dense}
@@ -209,7 +217,7 @@ h1{font-weight:700}
 <div id="tm"></div>
 <div id="sh" role="dialog" aria-modal="true"><div class="g" id="shc"></div></div>
 <div class="st g" id="st"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="lgc" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="mc" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lgp" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="mp" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="30" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lga" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="-50" y="-50" width="2000" height="400" color-interpolation-filters="sRGB"><feImage id="ma" href="" x="0" y="0" width="60" height="50" preserveAspectRatio="none" result="m"/><feDisplacementMap id="mad" in="SourceGraphic" in2="m" scale="-16" xChannelSelector="R" yChannelSelector="G"/></filter><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".35"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="lgc" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="mc" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lgp" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="mp" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="56" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lga" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="-50" y="-50" width="2000" height="400" color-interpolation-filters="sRGB"><feImage id="ma" href="" x="0" y="0" width="60" height="50" preserveAspectRatio="none" result="m"/><feDisplacementMap id="mad" in="SourceGraphic" in2="m" scale="-16" xChannelSelector="R" yChannelSelector="G"/></filter><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".35"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></linearGradient></defs></svg>
 <script src="supabase.js"></script>
 <script src="config.js"></script>
 <script src="standalone.js"></script>
@@ -782,7 +790,9 @@ function jig(l,cls){if(!l)return;l.style.scale='';l.classList.remove('pop');void
 function wob(x){const l=nv.querySelector('.lens');if(!l)return;const t=performance.now();if(px0!==null&&t>pt0){const v=(x-px0)/(t-pt0);vx=vx*.6+v*.4}px0=x;pt0=t;const st=Math.min(.24,Math.abs(vx)*.16);if(!l.classList.contains('pop'))l.style.scale=`${(1+st).toFixed(3)} ${(1-st*.55).toFixed(3)}`;clearTimeout(stopT);stopT=setTimeout(()=>{if(dr&&Math.abs(vx)>.12)jig(l);vx=0;px0=null;if(dr)l.style.scale=''},70)}
 const settle=()=>{nv.classList.remove('drag');clearTimeout(stopT);vx=0;px0=null;{const L=nv.querySelector('.lens');if(L)L.style.scale=''}const g=geo(),ti=TABS.findIndex(t=>t[0]===tab);place(ti*g.w,true);setTimeout(()=>{if(dr)return;nv.classList.remove('press');const l=nv.querySelector('.lens');if(l){l.style.transform=`translateX(${ti*100}%)`;jig(l)}},260)};
 const end=e=>{if(!dr)return;const moved=dr.moved;dr=null;skip=true;setTimeout(()=>skip=false,50);
-  const v=TABS[idx(e.clientX)][0];if(v!==tab){tab=v;try{history.replaceState(null,'','#'+v)}catch(err){}if(v!=='muscu')picking=false;scrollTo(0,0);render()}else render();settle()};
+  const v=TABS[idx(e.clientX)][0];if(v!==tab){tab=v;try{history.replaceState(null,'','#'+v)}catch(err){}if(v!=='muscu')picking=false}settle();
+  /* la bulle part tout de suite, la page se redessine juste après : le glissement reste fluide */
+  nv.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',TABS[j][0]===tab));requestAnimationFrame(()=>setTimeout(()=>{scrollTo(0,0);render()},0))};
 nv.addEventListener('pointerup',end);nv.addEventListener('pointercancel',e=>{dr=null;settle();render()});
 nv.addEventListener('click',e=>{if(skip){e.stopPropagation();e.preventDefault()}},true);
 window.addEventListener('resize',()=>{const l=nv.querySelector('.lens');if(!dr&&l&&!nv.classList.contains('press'))l.style.transform=`translateX(${TABS.findIndex(t=>t[0]===tab)*100}%)`});}
