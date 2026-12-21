@@ -225,3 +225,49 @@ ${signup ? '' : '<button class="alt" type="button" data-k="fg">Mot de passe oubl
     },
   };
 })();
+
+// Tirer vers le bas en haut de page pour actualiser (comme dans les applis iPhone).
+(() => {
+  const TH = 72, MAX = 110;
+  let y0 = null, d = 0, busy = false, el = null;
+  const ui = () => {
+    if (el) return el;
+    el = document.createElement('div');
+    el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = 'position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);z-index:60;width:34px;height:34px;margin-left:-17px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sf,#1a1817);box-shadow:0 0 0 .5px var(--ln,rgba(128,128,128,.3)),0 4px 12px rgba(0,0,0,.2);opacity:0;transform:translateY(-44px);pointer-events:none;transition:none';
+    el.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff8a2a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>';
+    document.body.appendChild(el);
+    return el;
+  };
+  const blocked = t => document.getElementById('sh')?.classList.contains('on') || document.getElementById('wa-auth') ||
+    (t.closest && t.closest('nav,input,textarea,select,[contenteditable]'));
+  const show = (p, spin) => {
+    const e = ui(), k = Math.min(p / TH, 1);
+    e.style.transition = spin ? 'transform .2s,opacity .2s' : 'none';
+    e.style.opacity = String(k);
+    e.style.transform = `translateY(${Math.min(p, MAX) * .55 - 44 + (spin ? 0 : 0)}px) rotate(${spin ? 0 : k * 270}deg)`;
+    e.firstChild.style.animation = spin ? 'waspin .8s linear infinite' : '';
+  };
+  const st = document.createElement('style');
+  st.textContent = '@keyframes waspin{to{transform:rotate(360deg)}}';
+  document.head.appendChild(st);
+  addEventListener('touchstart', e => {
+    if (busy || e.touches.length !== 1 || (document.scrollingElement?.scrollTop || 0) > 0 || blocked(e.target)) { y0 = null; return }
+    y0 = e.touches[0].clientY; d = 0;
+  }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (y0 === null) return;
+    d = (e.touches[0].clientY - y0) * .6;
+    if (d <= 0 || (document.scrollingElement?.scrollTop || 0) > 0) { d = 0; show(0); return }
+    show(d);
+  }, { passive: true });
+  addEventListener('touchend', async () => {
+    if (y0 === null) return;
+    y0 = null;
+    if (d < TH) { const e = ui(); e.style.transition = 'transform .2s,opacity .2s'; e.style.opacity = '0'; e.style.transform = 'translateY(-44px)'; return }
+    busy = true; show(TH, true);
+    try { if (window.__sync) await Promise.race([window.__sync(), new Promise(r => setTimeout(r, 4000))]) } catch (e) {}
+    try { const r = await navigator.serviceWorker?.getRegistration(); await r?.update() } catch (e) {}
+    location.reload();
+  }, { passive: true });
+})();
