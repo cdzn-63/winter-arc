@@ -769,7 +769,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&rest)tick
 {let dr=null,skip=false,raf=0,lx=0,li=-1;const nv=$('#nav'),SX=1.32,SY=1.42,MAG=1.07;
 const geo=()=>{const r=nv.getBoundingClientRect(),s=nv.classList.contains('press')?1.045:1;return {r,W:r.width/s,H:r.height/s,w:(r.width/s-12)/5,s}};
 const idx=x=>{const g=geo();return Math.max(0,Math.min(4,Math.floor(((x-g.r.left)/g.s-6)/g.w)))};
-let lensQ=null,lensR=0;const MAPS={};function lensFx(x,y,w,h,r){const fe=document.getElementById('ma');if(!fe)return;const k=Math.round(w)+"x"+Math.round(h);if(!MAPS[k])MAPS[k]=lensMap(Math.round(w),Math.round(h),Math.round(r),Math.round(Math.min(w,h)*.42),1.6,.8);if(fe.getAttribute('href')!==MAPS[k])fe.setAttribute('href',MAPS[k]);const v=[x,y,w,h].map(n=>Math.round(n));if(fe._v&&fe._v.every((n,i)=>n===v[i]))return;fe._v=v;fe.setAttribute('x',v[0]);fe.setAttribute('y',v[1]);fe.setAttribute('width',v[2]);fe.setAttribute('height',v[3]);const fl=fe.parentNode;fl.setAttribute('x',v[0]-6);fl.setAttribute('y',v[1]-6);fl.setAttribute('width',v[2]+12);fl.setAttribute('height',v[3]+12);nv.classList.add('lgx')}
+let lensQ=null,lensR=0;const MAPS={};function lensFx(x,y,w,h,r){const fe=document.getElementById('ma');if(!fe)return;const k=Math.round(w)+"x"+Math.round(h);if(!MAPS[k])MAPS[k]=lensMap(Math.round(w),Math.round(h),Math.round(r),Math.round(Math.min(w,h)*.42),1.6,.8);if(fe.getAttribute('href')!==MAPS[k])fe.setAttribute('href',MAPS[k]);const v=[x,y,w,h].map(n=>Math.round(n));if(fe._v&&fe._v.every((n,i)=>n===v[i]))return;fe._v=v;fe.setAttribute('x',v[0]);fe.setAttribute('y',v[1]);fe.setAttribute('width',v[2]);fe.setAttribute('height',v[3]);nv.classList.add('lgx')}
 function place(pos,big){
   const g=geo(),l=nv.querySelector('.lens'),a=nv.querySelector('.acc');if(!l)return;
   const sx=big?SX:1,sy=big?SY:1;l.style.transform=`translateX(${pos}px) scale(${sx},${sy})`;
@@ -777,7 +777,7 @@ function place(pos,big){
     const L=cx+(cx-hw-cx)/m,R=cx+(cx+hw-cx)/m,T=cy-hh/m,B=cy+hh/m,rad=Math.min(hw,hh)/m;
     a.style.transformOrigin=`${cx}px ${cy}px`;a.style.transform=`scale(${m})`;
     a.style.clipPath=`inset(${Math.max(0,T)}px ${Math.max(0,g.W-R)}px ${Math.max(0,g.H-B)}px ${Math.max(0,L)}px round ${rad}px)`
-    if(big){lensQ=[L,T,R-L,B-T,rad];if(!lensR)lensR=requestAnimationFrame(()=>{lensR=0;lensFx(...lensQ)})}}
+    if(big)lensFx(L,T,R-L,B-T,rad)}
   if(big)nv.querySelectorAll(':scope>button').forEach((b,k)=>{const bl=6+k*g.w,cx=6+pos+g.w/2,hw=g.w*sx/2-1;b.style.setProperty('--ma',(cx-hw-bl).toFixed(1)+'px');b.style.setProperty('--mb',(cx+hw-bl).toFixed(1)+'px')});
 }
 const posAt=x=>{const g=geo();return Math.max(0,Math.min(4*g.w,(x-g.r.left)/g.s-6-g.w/2))};
