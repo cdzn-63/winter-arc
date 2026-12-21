@@ -30,16 +30,21 @@
   window.__aiKey = { get: () => { try { return localStorage.getItem(KEY) || '' } catch (e) { return '' } }, set: v => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY) } catch (e) {} } };
   const b64 = blob => new Promise(res => { const f = new FileReader(); f.onload = () => res(String(f.result).split(',')[1]); f.readAsDataURL(blob) });
   const sample = {
-    async limits() { return { images: !!window.__aiKey.get() } },
+    async limits() { return { images: !!(window.__aiKey.get() || window.__relay) } },
     async json(prompt, o = {}) {
-      const key = window.__aiKey.get(); if (!key) throw { code: 'na' };
+      const key = window.__aiKey.get(); if (!key && !window.__relay) throw { code: 'na' };
       const parts = [{ text: prompt }];
       for (const im of o.images || []) parts.push({ inline_data: { mime_type: im.type || 'image/jpeg', data: await b64(im) } });
       // réflexion au minimum : réponse plus rapide (si le modèle refuse ce réglage, on réessaie sans)
-      const call = think => fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2, ...(think ? { thinkingConfig: { thinkingLevel: 'low' } } : {}) } }) });
+      const payload = think => JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2, ...(think ? { thinkingConfig: { thinkingLevel: 'low' } } : {}) } });
+      // avec sa propre clé : direct ; sinon : relais du site (clé partagée, gardée dans Supabase)
+      const call = async think => key
+        ? fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: payload(think) })
+        : window.__relay(payload(think));
       let r = await call(true);
       if (r.status === 400) { const t = await r.clone().text(); if (/thinking/i.test(t)) r = await call(false) }
       if (r.status === 429) throw { code: 'rate_limited' };
+      if (r.status === 503 || r.status === 404) throw { code: 'na' };
       if (r.status === 400 || r.status === 401 || r.status === 403) throw { code: 'key' };
       if (!r.ok) throw { code: 'http' };
       const j = await r.json(), t = j?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
@@ -137,6 +142,7 @@
     urls.set(id, URL.createObjectURL(blob)); return { id };
   };
   window.__putBlob = putBlob;
+  window.__relay = async body => { const { data: { session } } = await sb.auth.getSession(); return fetch(CFG.url + '/functions/v1/gemini', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CFG.key, Authorization: 'Bearer ' + (session?.access_token || '') }, body }) };
   window.__getBlob = async id => { const { data } = await sb.storage.from('photos').download(me.id + '/' + id); return data || null };
 
   /* données laissées sur cet appareil par la version sans compte */
