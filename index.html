@@ -169,6 +169,37 @@ svg.i{width:22px;height:22px;fill:currentColor;stroke:none}
 .spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--ln);border-top-color:var(--ac);animation:rt 1s linear infinite;display:inline-block;vertical-align:middle}
 @keyframes rt{to{transform:rotate(360deg)}}
 ol.steps{margin:8px 0 0;padding-left:20px;font-size:15px;display:grid;gap:4px}
+/* ---------- Style sobre (21/12) : fond uni, cartes plates, orange seulement en accent. Le verre reste sur la barre d'onglets. ---------- */
+:root{--bg:light-dark(#f3f1ee,#0e0d0c);--sf:light-dark(#ffffff,#1a1817);--sf2:light-dark(#e9e5e0,#272321);--ln:light-dark(#e3dfda,#2e2a27);--mu:light-dark(#6f665f,#a39a92);--ink:light-dark(#191512,#f4f0ec)}
+#bgx{display:none}
+.card.g,.pill.g,.chip.g,.seg.g,.st.g,#sh>div.g{background:var(--sf);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:1px solid var(--ln)}
+.card.g::before,.card.g::after,.pill.g::before,.pill.g::after,.chip.g::before,.chip.g::after,.seg.g::before,.seg.g::after,.st.g::before,.st.g::after,#sh>div.g::before,#sh>div.g::after,.btn::before{display:none}
+.card{border-radius:18px;padding:18px}
+.pill.g,.chip.g{background:var(--sf2);border-color:transparent}
+.pill,.chip{border-radius:12px}
+.seg{border-radius:12px}.seg button{border-radius:9px}.seg button.on{background:var(--sf);box-shadow:0 0 0 1px var(--ln)}
+.seg.g{background:var(--sf2);border-color:transparent}
+.btn{background:var(--ac);color:#1b0c02;box-shadow:none;border-radius:12px}
+input,select,textarea{border-radius:10px;background:var(--sf);border-color:var(--ln)}
+.dt.on{background:var(--ac);box-shadow:none}
+.bar i{background:var(--ac)}
+.tag{border-radius:6px}
+h1{font-weight:700}
+#sh>div{border-radius:20px 20px 0 0}
+/* ---------- Ordinateur : menu à gauche, contenu sur deux colonnes ---------- */
+@media (min-width:1000px){
+  #app{max-width:1180px;margin:0 0 0 240px;padding:32px 40px 60px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;grid-auto-flow:row dense}
+  #app>:not(.card),#app>.gate{grid-column:1/-1}
+  #app>.card{margin:0}
+  nav,nav.press{left:0;top:0;bottom:0;transform:none;width:220px;border-radius:0;display:flex;flex-direction:column;gap:4px;padding:28px 14px;background:var(--sf);border-right:1px solid var(--ln);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  nav::before,nav::after,nav .lens,nav .acc{display:none}
+  nav button{grid-template-columns:26px 1fr;display:grid;justify-items:start;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;font-size:15px;text-align:left}
+  nav button:hover{background:var(--sf2)}
+  nav button.on{background:light-dark(#fff0e4,#2a1a0f)}
+  nav>button{-webkit-mask-image:none!important;mask-image:none!important}
+  .timer{left:calc(50% + 120px);bottom:24px}
+  #sh{align-items:center}#sh>div{border-radius:20px;max-height:80vh}
+}
 </style>
 </head>
 <body>
@@ -742,7 +773,7 @@ function place(pos,big){
   if(big)nv.querySelectorAll(':scope>button').forEach((b,k)=>{const bl=6+k*g.w,cx=6+pos+g.w/2,hw=g.w*sx/2-1;b.style.setProperty('--ma',(cx-hw-bl).toFixed(1)+'px');b.style.setProperty('--mb',(cx+hw-bl).toFixed(1)+'px')});
 }
 const posAt=x=>{const g=geo();return Math.max(0,Math.min(4*g.w,(x-g.r.left)/g.s-6-g.w/2))};
-nv.addEventListener('pointerdown',e=>{if(!S)return;dr={x:e.clientX,moved:false};li=-1;try{nv.setPointerCapture(e.pointerId)}catch(err){}
+nv.addEventListener('pointerdown',e=>{if(!S||matchMedia('(min-width:1000px)').matches)return;dr={x:e.clientX,moved:false};li=-1;try{nv.setPointerCapture(e.pointerId)}catch(err){}
   nv.classList.add('press');const g=geo(),ti=TABS.findIndex(t=>t[0]===tab);dr.from=ti*g.w;place(ti*g.w,true)});
 nv.addEventListener('pointermove',e=>{if(!dr)return;if(!dr.moved&&Math.abs(e.clientX-dr.x)<6)return;dr.moved=true;nv.classList.add('drag');lx=e.clientX;
   if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!dr)return;place(posAt(lx),true);wob(lx);const i=idx(lx);if(i!==li){li=i;nv.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i))}})});
