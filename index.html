@@ -162,6 +162,16 @@ svg.i{width:22px;height:22px;fill:currentColor;stroke:none}
 .cmp img{width:100%;border-radius:16px;aspect-ratio:3/4;object-fit:cover}
 .mac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .gate{text-align:center;padding:28px 18px}
+.qz{text-align:left;min-height:440px}.qz-top{display:flex;align-items:center;gap:10px;margin-bottom:18px}.qz-back{width:32px;height:32px;border-radius:50%;font-size:26px;line-height:1;color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}.qz-bar{flex:1;height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}.qz-bar i{display:block;height:100%;border-radius:9px;background:var(--ac);transition:width .35s ease}.qz-c{font-size:13px;font-weight:600;opacity:.6;min-width:34px;text-align:right}
+.qz-s{display:none}.qz-s.on{display:block;animation:qzin .38s cubic-bezier(.2,.8,.2,1)}.qz-s.bk{animation-name:qzbk}@keyframes qzin{from{opacity:0;transform:translateX(28px)}}@keyframes qzbk{from{opacity:0;transform:translateX(-28px)}}
+.qz-s h2{font-size:26px;letter-spacing:-.5px;line-height:1.15;margin:0}.qz-s p{margin:6px 0 0}.qz-b{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.qz-o{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:18px;color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent);border:2px solid transparent;transition:transform .15s,background .2s,border-color .2s}.qz-o:active{transform:scale(.97)}.qz-o.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.qz-e{font-size:30px;line-height:1;width:40px;text-align:center}.qz-t{display:flex;flex-direction:column;gap:2px}.qz-t b{font-size:17px}.qz-t small{font-size:13px;opacity:.65}
+.qz-in{font-size:22px;font-weight:600;padding:16px;border-radius:16px;text-align:center}
+.qz-n{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0}.qz-n>div{text-align:center}.qz-n b{display:block;font-size:56px;font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}.qz-n small{font-size:14px;opacity:.6}.qz-pm{width:52px;height:52px;border-radius:50%;font-size:28px;color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}.qz-pm:active{transform:scale(.92)}
+.qz-r{width:100%;accent-color:var(--ac);margin:4px 0 10px}
+.qz-hs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qz-h{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:18px;font-size:14px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent);border:2px solid transparent;transition:transform .15s,background .2s,border-color .2s}.qz-h span{font-size:28px}.qz-h:active{transform:scale(.96)}.qz-h.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.qz-sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.qz-sum>div{padding:16px;border-radius:18px;background:color-mix(in srgb,var(--ac) 14%,transparent);text-align:center}.qz-sum b{display:block;font-size:34px;font-weight:800;letter-spacing:-1px}.qz-sum small{font-size:13px;opacity:.7}
 .gate .btn{margin-top:16px}
 .st{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}
 .st{visibility:hidden}.st.on{opacity:1;visibility:visible}
@@ -586,18 +596,47 @@ function mTot(){const m=cache.meal;if(!m)return;$('#mk').textContent=Math.round(
 /* ---------- premier lancement sur le site : nouveau profil ---------- */
 const OB_H=[['musculation','Musculation','gym','purple',5,1],['sommeil','Sommeil','moon','blue',7,1],['hydratation','Hydratation','water','teal',7,1],['alimentation','Surplus calorique','food','orange',7,0],['creatine','Créatine','heart','purple',7,0],['revisions','Révisions','book','pink',5,0]];
 const OB_X={Push:[['Développé couché','Pectoraux'],['Développé incliné haltères','Pectoraux'],['Écarté à la poulie','Pectoraux'],['Développé militaire','Épaules'],['Élévations latérales','Épaules'],['Extension triceps à la poulie','Triceps']],Pull:[['Tractions','Dos'],['Tirage vertical','Dos'],['Rowing barre','Dos'],['Rowing haltère','Dos'],['Curl biceps','Biceps'],['Curl marteau','Biceps']],Leg:[['Squat','Quadriceps'],['Presse à cuisses','Quadriceps'],['Leg extension','Quadriceps'],['Leg curl','Ischios'],['Mollets debout','Mollets']]};
+
+const QZ_E={musculation:'🏋️',sommeil:'😴',hydratation:'💧',alimentation:'🍽️',creatine:'💊',revisions:'📚'};
+const qzO=(k,v,e,t,d,on)=>`<button class="qz-o${on?' on':''}" data-a="qzc" data-k="${k}" data-v="${v}"><span class="qz-e" aria-hidden="true">${e}</span><span class="qz-t"><b>${t}</b>${d?`<small>${d}</small>`:''}</span></button>`;
+const qzN=(k,min,max,step,val,unit)=>`<div class="qz-n"><button class="qz-pm" data-a="qzs" data-k="${k}" data-v="${-step}" aria-label="Moins">−</button><div><b id="qv-${k}">${val}</b><small>${unit}</small></div><button class="qz-pm" data-a="qzs" data-k="${k}" data-v="${step}" aria-label="Plus">+</button></div><input type="range" class="qz-r" id="qr-${k}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${unit}">`;
+function quizV(){
+  const st=[
+   ['Comment tu t’appelles ?','Pour te dire bonjour sur l’accueil.',`<input id="qz-name" class="qz-in" maxlength="40" autocomplete="given-name" placeholder="Ton prénom"><button class="btn w" data-a="qzn">Suivant</button>`],
+   ['Tu es…','Ça change le calcul de tes calories.',qzO('sex','m','🙋‍♂️','Un homme','',1)+qzO('sex','f','🙋‍♀️','Une femme','',0)],
+   ['Ton objectif ?','Tu pourras le changer quand tu veux.',qzO('goal','gain','💪','Prendre du muscle','Manger un peu plus que tes besoins',1)+qzO('goal','keep','⚖️','Garder mon poids','Rester stable en progressant',0)+qzO('goal','cut','🔥','Perdre du gras','Manger un peu moins, garder le muscle',0)],
+   ['Tu mesures combien ?','',qzN('h',130,220,1,175,'cm')+'<button class="btn w" data-a="qzn">Suivant</button>'],
+   ['Et tu pèses ?','Ton poids d’aujourd’hui, à peu près.',qzN('w',35,180,0.5,70,'kg')+'<button class="btn w" data-a="qzn">Suivant</button>'],
+   ['Tu vises quel poids ?','',qzN('gw',35,180,0.5,75,'kg')+'<button class="btn w" data-a="qzn">Suivant</button>'],
+   ['Tu es né(e) en ?','',qzN('y',1950,2014,1,2005,'année')+'<button class="btn w" data-a="qzn">Suivant</button>'],
+   ['Ta journée, hors salle ?','',qzO('act','low','🪑','Plutôt assis','Bureau, cours, peu de marche',0)+qzO('act','light','🚶','Je marche un peu','Quelques trajets à pied',1)+qzO('act','active','🏃','Je bouge beaucoup','Debout ou en mouvement',0)],
+   ['Tu te donnes combien de temps ?','',qzO('end','91','🗓️','3 mois','Un défi court et intense',0)+qzO('end','182','📅','6 mois','Le bon rythme pour voir du changement',1)+qzO('end','365','🏔️','1 an','Une vraie transformation',0)],
+   ['Qu’est-ce que tu veux suivre ?','Touche pour choisir. Tu en cocheras chaque jour sur l’accueil.',`<div class="qz-hs">${OB_H.map(h=>`<button class="qz-h${h[5]?' on':''}" data-a="qzh" data-v="${h[0]}" aria-pressed="${h[5]?'true':'false'}"><span aria-hidden="true">${QZ_E[h[0]]||'✅'}</span>${esc(h[1])}</button>`).join('')}</div><button class="btn w" data-a="qzn">Suivant</button>`],
+   ['<span id="qz-hi">C’est prêt !</span>','Voici ce que GoPeak te propose pour commencer.',`<div class="qz-sum"><div><b id="qz-k">–</b><small>kcal par jour</small></div><div><b id="qz-p">–</b><small>g de protéines</small></div></div><p class="mu sm" id="qz-why" style="margin:0 0 14px"></p><button class="btn w" data-a="obgo">C’est parti</button>`]
+  ];
+  const hid=`<input type="hidden" id="ob-name"><input type="hidden" id="ob-sex" value="m"><input type="hidden" id="ob-goal" value="gain"><input type="hidden" id="ob-h" value="175"><input type="hidden" id="ob-w" value="70"><input type="hidden" id="ob-gw" value="75"><input type="hidden" id="ob-birth" value="2005-01"><input type="hidden" id="ob-act" value="light"><input type="hidden" id="ob-end" value="${add(T(),182)}">${OB_H.map(h=>`<input type="checkbox" hidden data-obh="${h[0]}"${h[5]?' checked':''}>`).join('')}`;
+  return `<section class="card g gate col qz" id="qz" data-i="0">${hid}<div class="qz-top"><button class="qz-back" data-a="qzb" aria-label="Retour" hidden>‹</button><div class="qz-bar"><i style="width:${100/st.length}%"></i></div><span class="qz-c">1/${st.length}</span></div>${st.map((x,i)=>`<div class="qz-s${i?'':' on'}" data-i="${i}"><h2>${x[0]}</h2>${x[1]?`<p class="mu sm">${x[1]}</p>`:''}<div class="qz-b">${x[2]}</div></div>`).join('')}</section>`;
+}
+let qzGwTouched=false;
+function qzGo(n,back){
+  const q=$('#qz');if(!q)return;const all=q.querySelectorAll('.qz-s'),L=all.length;n=Math.max(0,Math.min(L-1,n));q.dataset.i=n;
+  all.forEach(x=>{const on=+x.dataset.i===n;x.classList.toggle('on',on);x.classList.toggle('bk',on&&!!back)});
+  q.querySelector('.qz-bar i').style.width=((n+1)/L*100)+'%';q.querySelector('.qz-c').textContent=(n+1)+'/'+L;q.querySelector('.qz-back').hidden=n===0;
+  const v=id=>$('#'+id).value;
+  if(all[n].querySelector('#qr-gw')&&!qzGwTouched){const w=+v('ob-w'),g=v('ob-goal'),gw=Math.round((w+(g==='gain'?5:g==='cut'?-5:0))*2)/2;qzSet('gw',gw)}
+  if(n===L-1){const w=+v('ob-w'),h=+v('ob-h'),ag=new Date().getFullYear()-(+v('ob-birth').slice(0,4)),f={low:1.4,light:1.55,active:1.72}[v('ob-act')],g=v('ob-goal');
+    const bmr=10*w+6.25*h-5*ag+(v('ob-sex')==='f'?-161:5),k=Math.round((bmr*f+(g==='cut'?-400:g==='keep'?0:300))/10)*10;
+    $('#qz-k').textContent=k.toLocaleString('fr-FR');$('#qz-p').textContent=Math.round(w*2);const nm=v('ob-name');$('#qz-hi').textContent=nm?`C’est prêt, ${nm} !`:'C’est prêt !';
+    $('#qz-why').textContent=`Pour ${g==='gain'?'prendre du muscle':g==='cut'?'perdre du gras':'garder ton poids'} en partant de ${String(w).replace('.',',')} kg. Tout se règle ensuite dans Paramètres.`}
+  const f=all[n].querySelector('.qz-in');if(f)setTimeout(()=>f.focus(),300);
+}
+function qzSet(k,val){const r=$('#qr-'+k);if(!r)return;val=Math.max(+r.min,Math.min(+r.max,Math.round(val/ +r.step)* +r.step));r.value=val;$('#qv-'+k).textContent=String(val).replace('.',',');
+  const map={h:'ob-h',w:'ob-w',gw:'ob-gw'};if(map[k])$('#'+map[k]).value=val;if(k==='y')$('#ob-birth').value=val+'-01'}
 function onboardV(){
   const lc=window.__hasLocalNow,acc=window.__account;
   return `<section style="padding-top:8vh;text-align:center"><h1 style="font-size:44px;letter-spacing:-1px" aria-label="GoPeak"><svg viewBox="0 0 256 110" width="1.84em" height=".79em" aria-hidden="true" style="vertical-align:-.06em;margin-right:.14em"><rect x="60" y="44" width="96" height="22" rx="11" fill="currentColor"/><path d="M100 16 A42 42 0 1 0 104 84 L104 66" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="55" r="40" fill="none" stroke="currentColor" stroke-width="18"/></svg>PEAK</h1><p class="mu" style="margin:8px 0 22px">${acc?`Connecté : ${esc(acc.email)}`:'Ta transformation, au même endroit.'}</p></section>
 ${lc?`<section class="card g gate col"><h2>Tes données sont sur cet iPhone</h2><p class="mu">Envoie-les dans ton compte pour les retrouver partout.</p><button class="btn w" data-a="oblocal">Envoyer mes données dans mon compte</button></section>`:''}
-<section class="card g gate col"><h2>Crée ton profil</h2><p class="mu sm">Ça sert à calculer tes calories et tes protéines. Tout se change ensuite dans Paramètres.</p>
-<div class="grid2"><label class="f">Prénom<input id="ob-name" maxlength="40" autocomplete="given-name"></label><label class="f">Sexe<select id="ob-sex"><option value="m">Homme</option><option value="f">Femme</option></select></label></div>
-<div class="grid2"><label class="f">Taille (cm)<input id="ob-h" inputmode="numeric" placeholder="178"></label><label class="f">Né(e) en<input id="ob-birth" type="month" value="2005-01"></label></div>
-<div class="grid2"><label class="f">Poids actuel (kg)<input id="ob-w" inputmode="decimal" placeholder="70"></label><label class="f">Poids visé (kg)<input id="ob-gw" inputmode="decimal" placeholder="75"></label></div>
-<div class="grid2"><label class="f">Objectif<select id="ob-goal"><option value="gain">Prendre du muscle</option><option value="keep">Garder mon poids</option><option value="cut">Perdre du gras</option></select></label><label class="f">Fin de l’objectif<input id="ob-end" type="date" value="${add(T(),182)}"></label></div>
-<label class="f">Activité hors salle<select id="ob-act"><option value="low">Faible, assis presque toute la journée</option><option value="light" selected>Modérée, je marche un peu</option><option value="active">Élevée, je bouge beaucoup</option></select></label>
-<p class="mu sm" style="margin-top:4px">Habitudes à suivre</p><div class="col" style="gap:2px">${OB_H.map(h=>`<label class="row" style="min-height:40px"><span>${esc(h[1])}</span><input type="checkbox" data-obh="${h[0]}" ${h[5]?'checked':''} style="width:22px;height:22px;accent-color:var(--ac)"></label>`).join('')}</div>
-<button class="btn w" data-a="obgo">C’est parti</button></section>
+${quizV()}
 <section class="card g gate col"><h2>Tu as un fichier de transfert ?</h2><label class="btn w" style="display:flex;align-items:center;justify-content:center;cursor:pointer">Choisir le fichier<input type="file" accept="application/json,.json" id="imp" hidden></label>${acc?'<button class="lnk" data-a="logout">Changer de compte</button>':''}</section>`;
 }
 function obBuild(){
@@ -672,6 +711,11 @@ document.addEventListener('click',async e=>{
   if(!b||b.disabled)return;
   const a=b.dataset.a,v=b.dataset.v;
   if(a==='seed'){try{const r=await fetch('seed.json');if(!r.ok)throw 0;doImport(await r.json())}catch(err){flash('Fichier de données introuvable',1)}return}
+  if(a==='qzn'){qzGo(+$('#qz').dataset.i+1);return}
+  if(a==='qzb'){qzGo(+$('#qz').dataset.i-1,1);return}
+  if(a==='qzc'){const k=b.dataset.k;b.parentNode.querySelectorAll('.qz-o').forEach(x=>x.classList.toggle('on',x===b));$('#ob-'+k).value=k==='end'?add(T(),+v):v;setTimeout(()=>qzGo(+$('#qz').dataset.i+1),220);return}
+  if(a==='qzs'){if(b.dataset.k==='gw')qzGwTouched=true;qzSet(b.dataset.k,+$('#qr-'+b.dataset.k).value+ +v);return}
+  if(a==='qzh'){const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.querySelector(`[data-obh="${v}"]`).checked=on;return}
   if(a==='obgo'){const o=obBuild();if(o)importTransfer(o);return}
   if(a==='oblocal'){b.disabled=true;const o=await window.__localTransfer();if(o)importTransfer(o);else{b.disabled=false;flash('Rien trouvé sur cet appareil',1)}return}
   if(a==='logout'){if(window.__account)window.__account.signOut();return}
@@ -745,6 +789,8 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('input',e=>{
   const t=e.target;
+  if(t.id&&t.id.startsWith('qr-')){const k=t.id.slice(3);if(k==='gw')qzGwTouched=true;qzSet(k,+t.value);return}
+  if(t.id==='qz-name'){$('#ob-name').value=t.value.trim();return}
   if(t.id==='pq'){const s=t.value.toLowerCase();document.querySelectorAll('.pk').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(s));return}
   if(draft&&t.dataset.f&&t.closest('#app')){if(t.dataset.d!==undefined)draft.entries[t.dataset.i].sets[t.dataset.s].dr[t.dataset.d][t.dataset.f]=t.value;else if(t.dataset.i!==undefined)draft.entries[t.dataset.i].sets[t.dataset.s][t.dataset.f]=t.value;else draft[t.dataset.f]=t.value;saveDraft();return}
   if(t.dataset.m&&cache.meal){cache.meal[t.dataset.m]=t.value;return}
