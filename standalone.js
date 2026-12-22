@@ -178,7 +178,9 @@
 #wa-auth input:focus{border-color:#ff7a1a}
 #wa-auth button{font:inherit;min-height:48px;border-radius:14px;border:0;cursor:pointer}
 #wa-auth .go{background:#ff7a1a;color:#1a0c03;font-weight:600}#wa-auth .alt{background:transparent;color:#ffb27a}
+#wa-auth .or{display:flex;align-items:center;gap:10px;margin:6px 0 2px;color:#9a8f86;font-size:13px}#wa-auth .or::before,#wa-auth .or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.14)}#wa-auth .sso{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#111;font-weight:600}
 #wa-auth .msg{min-height:20px;font-size:15px;color:#ffb27a}#wa-auth .msg.bad{color:#ff8d8d}`;
+  const PV = CFG.providers || {};
   const showLogin = () => new Promise(resolve => {
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     const w = document.createElement('div'); w.id = 'wa-auth';
@@ -190,7 +192,7 @@
 <div class="msg" role="status"></div>
 <button class="go" type="submit">${signup ? 'Créer mon compte' : 'Se connecter'}</button>
 <button class="alt" type="button" data-k="sw">${signup ? 'J’ai déjà un compte' : 'Créer un compte'}</button>
-${signup ? '' : '<button class="alt" type="button" data-k="fg">Mot de passe oublié ?</button>'}</form>`;
+${signup ? '' : '<button class="alt" type="button" data-k="fg">Mot de passe oublié ?</button>'}${PV.google || PV.apple || PV.phone ? `<div class="or"><span>ou</span></div>${PV.apple ? '<button class="sso" type="button" data-k="apple"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Continuer avec Apple</button>' : ''}${PV.google ? '<button class="sso" type="button" data-k="google"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.1-4 1.1-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>Continuer avec Google</button>' : ''}${PV.phone ? '<button class="sso" type="button" data-k="phone"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 1.5h8A2.5 2.5 0 0 1 18.5 4v16a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 20V4A2.5 2.5 0 0 1 8 1.5zm2 17.5a.8.8 0 0 0 0 1.6h4a.8.8 0 0 0 0-1.6z"/></svg>Avec mon numéro de téléphone</button>' : ''}` : ''}</form>`;
     };
     draw(); document.body.appendChild(w);
     const msg = (t, bad) => { const m = w.querySelector('.msg'); m.textContent = t; m.classList.toggle('bad', !!bad) };
@@ -198,6 +200,15 @@ ${signup ? '' : '<button class="alt" type="button" data-k="fg">Mot de passe oubl
     w.addEventListener('click', async ev => {
       const k = ev.target.closest('button')?.dataset.k; if (!k) return;
       if (k === 'sw') { signup = !signup; draw(); return }
+      if (k === 'google' || k === 'apple') { msg('Ouverture…'); const { error } = await sb.auth.signInWithOAuth({ provider: k, options: { redirectTo: location.origin + location.pathname } }); if (error) msg(fr(error), 1); return }
+      if (k === 'phone') {
+        const ph = (prompt('Ton numéro de téléphone (ex : 06 12 34 56 78)') || '').replace(/[\s.-]/g, ''); if (!ph) return;
+        const num = ph.startsWith('+') ? ph : ph.startsWith('0') ? '+33' + ph.slice(1) : '+' + ph;
+        msg('Envoi du code par SMS…'); let { error } = await sb.auth.signInWithOtp({ phone: num }); if (error) { msg(fr(error), 1); return }
+        const code = (prompt('Code reçu par SMS') || '').trim(); if (!code) { msg(''); return }
+        const r = await sb.auth.verifyOtp({ phone: num, token: code, type: 'sms' }); if (r.error || !r.data.session) { msg('Code incorrect ou expiré.', 1); return }
+        w.remove(); st.remove(); resolve(r.data.session.user); return
+      }
       if (k === 'fg') { const e = w.querySelector('[name=e]').value.trim(); if (!e) { msg('Écris ton email au-dessus.', 1); return } const { error } = await sb.auth.resetPasswordForEmail(e, { redirectTo: location.origin + location.pathname }); msg(error ? fr(error) : 'Si ce compte existe, un lien t’a été envoyé par mail.', !!error) }
     });
     w.addEventListener('submit', async ev => {
@@ -223,7 +234,7 @@ ${signup ? '' : '<button class="alt" type="button" data-k="fg">Mot de passe oubl
     let { data: { session } } = await sb.auth.getSession();
     if (recovery && session) { await askNewPassword(); history.replaceState(null, '', location.pathname) }
     me = session?.user || await showLogin();
-    window.__account = { email: me.email, signOut: async () => { await flush().catch(() => {}); try { localStorage.removeItem('wa-pending') } catch (e) {} await sb.auth.signOut(); location.reload() } };
+    window.__account = { email: me.email || me.phone || (me.user_metadata && me.user_metadata.email) || '', signOut: async () => { await flush().catch(() => {}); try { localStorage.removeItem('wa-pending') } catch (e) {} await sb.auth.signOut(); location.reload() } };
     await loadAll();
   })();
   window.__blobReady = window.__authReady.then(loadPhotos).catch(() => {});
