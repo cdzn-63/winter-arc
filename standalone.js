@@ -43,8 +43,15 @@
         : window.__relay(payload(think));
       let r = await call(true);
       if (r.status === 400) { const t = await r.clone().text(); if (/thinking/i.test(t)) r = await call(false) }
+      // Gemini est parfois saturé (500/503) ou limité (429) quelques secondes : on réessaie 2 fois
+      for (let n = 0; n < 2 && [429, 500, 502, 503, 504].includes(r.status); n++) {
+        if (r.status === 503 && !key) { const t = await r.clone().text(); if (/nokey/.test(t)) break }
+        await new Promise(w => setTimeout(w, 1500 * (n + 1))); r = await call(true);
+      }
       if (r.status === 429) throw { code: 'rate_limited' };
-      if (r.status === 503 || r.status === 404) throw { code: 'na' };
+      if (r.status === 503 && !key && /nokey/.test(await r.clone().text())) throw { code: 'na' };
+      if (r.status === 404) throw { code: 'na' };
+      if (r.status >= 500) throw { code: 'busy' };
       if (r.status === 400 || r.status === 401 || r.status === 403) throw { code: 'key' };
       if (!r.ok) throw { code: 'http' };
       const j = await r.json(), t = j?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';

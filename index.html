@@ -553,7 +553,7 @@ async function aiFoods(text){
   const r=await sample.json(`Tu aides une appli de suivi nutritionnel (prise de masse, France). L’utilisateur décrit ce qu’il a mangé : « ${text.slice(0,600)} ». Sépare chaque aliment. Si la quantité est donnée (grammes, ml, pièces, cuillères, bol…), convertis-la en grammes ; sinon prends une portion habituelle pour un jeune homme. Donne des valeurs nutritionnelles typiques pour 100 g (marques françaises courantes si une marque est citée). Réponds uniquement en JSON : {"title": "nom court du repas en français", "items": [{"name": "aliment en français, avec la quantité dite si utile", "grams": nombre, "kcal100": nombre, "protein100": nombre, "carbs100": nombre, "fat100": nombre}]}. Si ce n’est pas de la nourriture, renvoie {"title":"","items":[]}.`,{modelTier:'default'});
   return r&&Array.isArray(r.items)?{title:String(r.title||'').slice(0,120),items:r.items.slice(0,20).map(it=>({name:String(it.name||'Aliment').slice(0,80),grams:Math.max(0,Math.round(+it.grams||0)),kcal100:+it.kcal100||0,protein100:+it.protein100||0,carbs100:+it.carbs100||0,fat100:+it.fat100||0}))}:{title:'',items:[]};
 }
-const aiErr=e=>flash(e&&e.code==='rate_limited'?'Trop de demandes, réessaie dans un instant':e&&e.code==='key'?'Clé Gemini refusée : vérifie-la dans Profil':e&&e.code==='na'?(SA?'Ajoute ta clé Gemini dans Profil':'Calcul automatique indisponible, saisis les valeurs'):'Calcul impossible, réessaie',1);
+const aiErr=e=>flash(e&&e.code==='rate_limited'?'Trop de demandes, réessaie dans un instant':e&&e.code==='key'?'Clé Gemini refusée : vérifie-la dans Profil':e&&e.code==='busy'?'Le service d\'analyse est saturé, réessaie dans une minute':e&&e.code==='parse'?'Réponse de l\'IA illisible, réessaie':e&&e.code==='na'?(SA?'Ajoute ta clé Gemini dans Profil':'Calcul automatique indisponible, saisis les valeurs'):'Calcul impossible, réessaie',1);
 async function mealText(text){
   text=(text||'').trim();if(!text)return;
   const m={id:uid(),date:mday,kind:guessKind(),title:'',photo:'',items:[]};
@@ -573,7 +573,7 @@ async function mealPhoto(file){
       if(r&&Array.isArray(r.items)){m.title=String(r.title||'').slice(0,120);m.items=r.items.slice(0,20).map((it,i)=>({id:m.id+'-'+i,name:String(it.name||'Aliment').slice(0,80),grams:Math.max(0,Math.round(+it.grams||0)),kcal100:+it.kcal100||0,protein100:+it.protein100||0,carbs100:+it.carbs100||0,fat100:+it.fat100||0}))}
       if(!m.items.length)flash('Je n’ai pas reconnu d’aliment, ajoute-les à la main',1);
     }else flash(SA?'Ajoute ta clé Gemini dans Profil pour analyser les photos':'Analyse de photo indisponible, saisis les aliments',1);
-  }catch(e){e&&(e.code==='rate_limited'||e.code==='key')?aiErr(e):flash('Analyse impossible, saisis les aliments',1)}
+  }catch(e){e&&(e.code==='rate_limited'||e.code==='key'||e.code==='busy'||e.code==='parse')?aiErr(e):flash('Analyse impossible, saisis les aliments',1)}
   busyAI=false;render();mealSheet(m);
 }
 function guessKind(){const h=new Date().getHours();return h<11?'breakfast':h<15?'lunch':h<18?'snack':'dinner'}
