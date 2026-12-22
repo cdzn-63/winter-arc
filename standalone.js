@@ -42,7 +42,7 @@
         ? fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: payload(think, model) })
         : window.__relay(payload(think, model));
       // si un modèle est saturé, on passe au suivant
-      const MODELS = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest'];
+      const MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
       let r;
       for (const model of MODELS) {
         r = await call(true, model);
