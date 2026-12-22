@@ -1,4 +1,4 @@
-/* Winter Arc hors de Claude.
+/* GoPeak hors de Claude.
    Avec config.js (Supabase) : chaque personne a un compte, ses données et ses photos sont dans son compte.
    Sans config.js : données sur l'appareil (IndexedDB).
    IA des repas : Gemini, avec la clé gratuite de chaque personne, gardée sur son appareil. */
@@ -184,7 +184,7 @@
     const w = document.createElement('div'); w.id = 'wa-auth';
     let signup = false;
     const draw = () => {
-      w.innerHTML = `<form novalidate><h1>Winter Arc</h1><p>${signup ? 'Crée ton compte : tes données te suivent sur tous tes appareils.' : 'Connecte-toi pour retrouver tes données.'}</p>
+      w.innerHTML = `<form novalidate><h1 aria-label="GoPeak" style="color:#ff7a1a"><svg viewBox="0 0 256 110" width="1.84em" height=".79em" aria-hidden="true" style="vertical-align:-.06em;margin-right:.14em;color:#ff7a1a"><rect x="60" y="44" width="96" height="22" rx="11" fill="currentColor"/><path d="M100 16 A42 42 0 1 0 104 84 L104 66" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="55" r="40" fill="none" stroke="currentColor" stroke-width="18"/></svg>PEAK</h1><p>${signup ? 'Crée ton compte : tes données te suivent sur tous tes appareils.' : 'Connecte-toi pour retrouver tes données.'}</p>
 <input name="e" type="email" autocomplete="email" inputmode="email" placeholder="Email" required aria-label="Email">
 <input name="p" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}" placeholder="Mot de passe${signup ? ' (8 caractères min.)' : ''}" required minlength="${signup ? 8 : 1}" aria-label="Mot de passe">
 <div class="msg" role="status"></div>
