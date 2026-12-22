@@ -190,7 +190,7 @@
 <div class="msg" role="status"></div>
 <button class="go" type="submit">${signup ? 'Créer mon compte' : 'Se connecter'}</button>
 <button class="alt" type="button" data-k="sw">${signup ? 'J’ai déjà un compte' : 'Créer un compte'}</button>
-${signup ? '' : '<button class="alt" type="button" data-k="fg">Mot de passe oublié ?</button>'}</form>`;
+${signup ? '' : '<button class="alt" type="button" data-k="fg">Mot de passe oublié ?</button><button class="alt" type="button" data-k="guest">Essayer sans compte</button>'}</form>`;
     };
     draw(); document.body.appendChild(w);
     const msg = (t, bad) => { const m = w.querySelector('.msg'); m.textContent = t; m.classList.toggle('bad', !!bad) };
@@ -198,6 +198,12 @@ ${signup ? '' : '<button class="alt" type="button" data-k="fg">Mot de passe oubl
     w.addEventListener('click', async ev => {
       const k = ev.target.closest('button')?.dataset.k; if (!k) return;
       if (k === 'sw') { signup = !signup; draw(); return }
+      if (k === 'guest') {
+        msg('Ouverture du mode essai…');
+        const { data, error } = await sb.auth.signInAnonymously();
+        if (error || !data.session) { msg(/disabled|not enabled/i.test(String(error?.message)) ? 'Le mode essai n’est pas encore activé.' : fr(error), 1); return }
+        w.remove(); st.remove(); resolve(data.session.user); return
+      }
       if (k === 'fg') { const e = w.querySelector('[name=e]').value.trim(); if (!e) { msg('Écris ton email au-dessus.', 1); return } const { error } = await sb.auth.resetPasswordForEmail(e, { redirectTo: location.origin + location.pathname }); msg(error ? fr(error) : 'Si ce compte existe, un lien t’a été envoyé par mail.', !!error) }
     });
     w.addEventListener('submit', async ev => {
