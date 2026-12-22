@@ -53,7 +53,7 @@
       if (r.status === 404) throw { code: 'na' };
       if (r.status >= 500) throw { code: 'busy' };
       if (r.status === 400 || r.status === 401 || r.status === 403) throw { code: 'key' };
-      if (!r.ok) throw { code: 'http' };
+      if (!r.ok) throw { code: 'http', status: r.status };
       const j = await r.json(), t = j?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
       try { return JSON.parse(t) } catch (e) { const m = t.match(/\{[\s\S]*\}/); if (m) return JSON.parse(m[0]); throw { code: 'parse' } }
     },

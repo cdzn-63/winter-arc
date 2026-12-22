@@ -573,7 +573,7 @@ async function mealPhoto(file){
       if(r&&Array.isArray(r.items)){m.title=String(r.title||'').slice(0,120);m.items=r.items.slice(0,20).map((it,i)=>({id:m.id+'-'+i,name:String(it.name||'Aliment').slice(0,80),grams:Math.max(0,Math.round(+it.grams||0)),kcal100:+it.kcal100||0,protein100:+it.protein100||0,carbs100:+it.carbs100||0,fat100:+it.fat100||0}))}
       if(!m.items.length)flash('Je n’ai pas reconnu d’aliment, ajoute-les à la main',1);
     }else flash(SA?'Ajoute ta clé Gemini dans Profil pour analyser les photos':'Analyse de photo indisponible, saisis les aliments',1);
-  }catch(e){e&&(e.code==='rate_limited'||e.code==='key'||e.code==='busy'||e.code==='parse')?aiErr(e):flash('Analyse impossible, saisis les aliments',1)}
+  }catch(e){e&&(e.code==='rate_limited'||e.code==='key'||e.code==='busy'||e.code==='parse')?aiErr(e):e&&e.code==='na'?flash(SA?'IA non configurée : colle ta clé Gemini dans Profil > IA des repas':'Analyse de photo indisponible, saisis les aliments',1):flash('Analyse impossible ('+(e&&(e.status||e.code)||(e&&e.message||'erreur')).toString().slice(0,40)+'), saisis les aliments',1)}
   busyAI=false;render();mealSheet(m);
 }
 function guessKind(){const h=new Date().getHours();return h<11?'breakfast':h<15?'lunch':h<18?'snack':'dinner'}
