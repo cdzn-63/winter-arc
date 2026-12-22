@@ -208,7 +208,7 @@ h1{font-weight:700}
   .timer{left:calc(50% + 120px);bottom:24px}
   #sh{align-items:center}#sh>div{border-radius:20px;max-height:80vh}
 }
-</style>
+.brand{font-weight:800;font-size:22px;letter-spacing:-.5px;line-height:1;margin:2px 0 6px;color:var(--ink)}</style>
 </head>
 <body>
 <div id="bgx" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
@@ -342,7 +342,7 @@ function homeV(){
   const t=T(),st=S.core.settings,dur=diff(st.start,st.end)+1,el=Math.min(dur,Math.max(1,diff(st.start,t)+1)),pl=planFor(t);
   const dn=S.sessions.filter(x=>x.date===t).sort((a,b)=>(a.endTime||'').localeCompare(b.endTime||'')).at(-1),tw=S.weights.find(x=>x.date===t),w=week(mon(t)),done=w.habits.filter(h=>(w.checks[h.id]||[]).includes(t)).length;
   const lw=lastW(),g=st.weightGoal,first=[...S.weights].sort(byDate)[0];
-  let h=`<section class="hero" style="margin:8px 0 18px">${ringSvg(el/dur,el,'jour')}<div><p class="mu">${esc(F(t,{weekday:'long',day:'numeric',month:'long'}))}</p><h1>Jour ${el} sur ${dur}</h1><p class="mu">Encore ${dur-el} jours, jusqu’au ${esc(F(st.end,{day:'numeric',month:'long'}))}.</p></div></section>`;
+  let h=`<div class="brand" aria-label="GoPeak"><svg viewBox="0 0 256 110" width="1.84em" height=".79em" aria-hidden="true" style="vertical-align:-.06em;margin-right:.14em"><rect x="60" y="44" width="96" height="22" rx="11" fill="currentColor"/><path d="M100 16 A42 42 0 1 0 104 84 L104 66" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="55" r="40" fill="none" stroke="currentColor" stroke-width="18"/></svg>PEAK</div><section class="hero" style="margin:8px 0 18px">${ringSvg(el/dur,el,'jour')}<div><p class="mu">${esc(F(t,{weekday:'long',day:'numeric',month:'long'}))}</p><h1>Jour ${el} sur ${dur}</h1><p class="mu">Encore ${dur-el} jours, jusqu’au ${esc(F(st.end,{day:'numeric',month:'long'}))}.</p></div></section>`;
   h+=`<section class="card g"><div class="row"><div><p class="mu sm">${draft?'Séance en cours':'Aujourd’hui · '+esc(DAYS[P(t).getDay()])}</p><h2>${esc(draft?draft.title:pl==='Repos'?'Jour de repos':pl)}</h2></div>${draft?`<span class="tag">${draft.entries.reduce((n,e)=>n+e.sets.filter(x=>x.done).length,0)} séries</span>`:''}</div><div style="margin-top:14px">`+
     (draft?`<button class="btn w" data-a="go" data-v="muscu">Reprendre la séance</button>`:dn?`<button class="pill g" style="width:100%" data-a="ses" data-v="${esc(dn.id)}">✓ ${esc(dn.title)} faite${dn.endTime?' à '+esc(dn.endTime):''} · voir le détail</button>`:pl!=='Repos'?`<button class="btn w" data-a="start" data-v="${esc(pl)}">Commencer ${esc(pl)}</button>`:`<button class="pill g w" style="width:100%" data-a="pickstart">Faire une séance quand même</button>`)+`</div></section>`;
   h+=`<section class="card g"><div class="row"><div><p class="mu sm">Poids du jour</p><p class="big">${tw?num(tw.value):'—'}<span class="mu" style="font-size:20px;font-weight:600"> kg</span></p></div><button class="pill g" data-a="wsheet">${tw?'Modifier':'Ajouter'}</button></div>`;
