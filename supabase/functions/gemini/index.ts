@@ -5,6 +5,7 @@ const CORS = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
+const MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest"];
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
@@ -24,11 +25,11 @@ Deno.serve(async (req) => {
 
   const raw = await req.text();
   if (raw.length > 8_000_000) return json({ error: "too_big" }, 413);
-  let body: { contents?: unknown; generationConfig?: unknown };
+  let body: { contents?: unknown; generationConfig?: unknown; model?: string };
   try { body = JSON.parse(raw); } catch { return json({ error: "bad" }, 400); }
 
   const r = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
+    `https://generativelanguage.googleapis.com/v1beta/models/${MODELS.includes(body.model ?? "") ? body.model : MODELS[0]}:generateContent`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },

@@ -36,17 +36,23 @@
       const parts = [{ text: prompt }];
       for (const im of o.images || []) parts.push({ inline_data: { mime_type: im.type || 'image/jpeg', data: await b64(im) } });
       // réflexion au minimum : réponse plus rapide (si le modèle refuse ce réglage, on réessaie sans)
-      const payload = think => JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2, ...(think ? { thinkingConfig: { thinkingLevel: 'low' } } : {}) } });
+      const payload = (think, model) => JSON.stringify({ model, contents: [{ parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2, ...(think ? { thinkingConfig: { thinkingLevel: 'low' } } : {}) } });
       // avec sa propre clé : direct ; sinon : relais du site (clé partagée, gardée dans Supabase)
-      const call = async think => key
-        ? fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: payload(think) })
-        : window.__relay(payload(think));
-      let r = await call(true);
-      if (r.status === 400) { const t = await r.clone().text(); if (/thinking/i.test(t)) r = await call(false) }
-      // Gemini est parfois saturé (500/503) ou limité (429) quelques secondes : on réessaie 2 fois
-      for (let n = 0; n < 2 && [429, 500, 502, 503, 504].includes(r.status); n++) {
-        if (r.status === 503 && !key) { const t = await r.clone().text(); if (/nokey/.test(t)) break }
-        await new Promise(w => setTimeout(w, 1500 * (n + 1))); r = await call(true);
+      const call = async (think, model) => key
+        ? fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: payload(think, model) })
+        : window.__relay(payload(think, model));
+      // si un modèle est saturé, on passe au suivant
+      const MODELS = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest'];
+      let r;
+      for (const model of MODELS) {
+        r = await call(true, model);
+        if (r.status === 400) { const t = await r.clone().text(); if (/thinking/i.test(t)) r = await call(false, model) }
+        if ([429, 500, 502, 503, 504].includes(r.status)) {
+          if (r.status === 503 && !key && /nokey/.test(await r.clone().text())) break;
+          await new Promise(w => setTimeout(w, 1200)); r = await call(true, model);
+          if (r.status === 400) { const t = await r.clone().text(); if (/thinking/i.test(t)) r = await call(false, model) }
+        }
+        if (r.ok || ![404, 429, 500, 502, 503, 504].includes(r.status)) break;
       }
       if (r.status === 429) throw { code: 'rate_limited' };
       if (r.status === 503 && !key && /nokey/.test(await r.clone().text())) throw { code: 'na' };
