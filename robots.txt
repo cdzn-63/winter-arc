@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://gopeak-app.vercel.app/sitemap.xml
