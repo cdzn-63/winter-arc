@@ -1,5 +1,5 @@
 // Garde l'appli disponible hors connexion ; la page se met à jour dès qu'il y a du réseau.
-const C = 'winter-arc-v27', FILES = ['./', 'index.html', 'standalone.js', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const C = 'winter-arc-v28', FILES = ['./', 'index.html', 'standalone.js', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES))); self.skipWaiting() });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x))))); self.clients.claim() });
 self.addEventListener('fetch', e => {
