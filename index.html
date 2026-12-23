@@ -242,6 +242,15 @@ h1{font-weight:700}
 .mv .mva{animation:mvA 2.6s ease-in-out infinite}.mv .mvb{animation:mvB 2.6s ease-in-out infinite}.mv.still .mva{animation:none}
 @keyframes mvA{0%,38%{opacity:1}50%,88%{opacity:.12}100%{opacity:1}}@keyframes mvB{0%,38%{opacity:.12}50%,88%{opacity:1}100%{opacity:.12}}
 @media (prefers-reduced-motion:reduce){.mv .mva{animation:none;opacity:.25}.mv .mvb{animation:none}}
+
+.cel{position:fixed;inset:0;z-index:90;pointer-events:none;display:grid;place-items:center}
+.cel-b{background:var(--ink);color:var(--bg);padding:16px 24px;border-radius:22px;text-align:center;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);animation:celb 1.2s cubic-bezier(.2,.9,.3,1.2) both}
+.cel-b b{display:block;font-size:22px;letter-spacing:-.3px}.cel-b span{display:block;font-size:14px;opacity:.75;margin-top:2px}
+.cel i{position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:2px;animation:conf 1.6s cubic-bezier(.15,.7,.3,1) both}
+@keyframes celb{0%{opacity:0;transform:scale(.7)}18%{opacity:1;transform:scale(1.04)}28%{transform:scale(1)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.96) translateY(-8px)}}
+@keyframes conf{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + 140px)) rotate(var(--r))}}
+.ck.on.pop{animation:pop .35s}
+@media (prefers-reduced-motion:reduce){.cel-b{animation:fadein .2s both}.ck.on.pop{animation:none}}
 @keyframes cin{from{opacity:0;transform:translateY(14px) scale(.985)}}
 @keyframes ringin{from{stroke-dasharray:0 260}}
 @keyframes growx{from{width:0}}@keyframes growy{from{height:0}}
@@ -750,6 +759,18 @@ async function exAI(id){
   }catch(e){aiErr(e)}
   busyAI=false;exSheet(id);
 }
+/* ---------- célébrations ---------- */
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function celebrate(big,small,conf){
+  document.querySelectorAll('.cel').forEach(e=>e.remove());
+  const o=document.createElement('div');o.className='cel';o.setAttribute('aria-hidden','true');
+  let h=`<div class="cel-b"><b>${esc(big)}</b>${small?`<span>${esc(small)}</span>`:''}</div>`;
+  if(conf&&!RM()){const cs=['#ff3b30','#ff3b30','#111','#bbb','#ff8a80'];for(let i=0;i<conf;i++){const a=Math.random()*Math.PI*2,d=110+Math.random()*170,x=Math.cos(a)*d,y=Math.sin(a)*d-60,r=Math.random()*720-360;
+    h+=`<i style="--x:${x.toFixed(0)}px;--y:${y.toFixed(0)}px;--r:${r.toFixed(0)}deg;background:${cs[i%cs.length]};animation-delay:${(Math.random()*.08).toFixed(2)}s;${i%3?'':'border-radius:50%;'}"></i>`}}
+  o.innerHTML=h;document.body.appendChild(o);setTimeout(()=>o.remove(),conf?1900:1300);
+  try{navigator.vibrate&&navigator.vibrate(conf?[30,40,30]:20)}catch(e){}
+}
+function bestW(id,skipDate){let b=0;for(const s of S.sessions)for(const e of s.entries)if(e.exerciseId===id)for(const x of e.sets)b=Math.max(b,sW(x));return b}
 /* ---------- records et progression ---------- */
 const sW=x=>Math.max(x.weight||0,x.leftWeight||0,x.rightWeight||0);
 const MG=[['avant bras','Avant-bras'],['pec','Pectoraux'],['triceps','Triceps'],['biceps','Biceps'],['epaul','Épaules'],['deltoid','Épaules'],['dos','Dos'],['dorsal','Dos'],['trap','Dos'],['lomb','Dos'],['abdo','Abdos'],['oblique','Abdos'],['tronc','Abdos'],['quadri','Jambes'],['ischio','Jambes'],['fess','Jambes'],['mollet','Jambes'],['jambe','Jambes'],['cuisse','Jambes'],['adduct','Jambes'],['abduct','Jambes']];
@@ -951,7 +972,7 @@ function start(title){
   const base=title?[...S.sessions].filter(s=>s.title===title).sort(byDate).at(-1)||(S.core.templates||[]).find(t=>t.name===title):null;
   draft={title:title||'Séance libre',date:T(),notes:'',startedAt:nowHM(),entries:(base?base.entries:[]).map(e=>{const ex=exById(e.exerciseId)||{};const pv=prevOf(e.exerciseId,T());const src=pv?pv.e:e;return {exerciseId:e.exerciseId,name:ex.name||e.name,mode:ex.mode||e.mode||'bilateral',loadMode:ex.loadMode||e.loadMode||'total',sets:ex.ldm?[0,1,2].map(i=>{const s=mkSets(src)[i]||mkSets(src).at(-1)||{w:'',r:''};return {...s,r:'',done:false}}):mkSets(src)}})};
   draft.entries.forEach(e=>e.sets.forEach(x=>{if(x.r===''&&x.ph)x.r=String(x.ph);if(x.lr===''&&x.ph)x.lr=String(x.ph);if(x.rr==='')x.rr=x.lr||''}));
-  tab='muscu';picking=false;saveDraft();render();scrollTo(0,0);
+  tab='muscu';picking=false;saveDraft();render();scrollTo(0,0);celebrate('C’est parti','',0);
 }
 function addEn(id){const ex=exById(id);if(!ex)return;const pv=prevOf(id,draft.date);draft.entries.push({exerciseId:id,name:ex.name,mode:ex.mode||'bilateral',loadMode:ex.loadMode||'total',sets:pv?mkSets(pv.e).map(x=>({...x,r:x.ph?String(x.ph):'',lr:x.ph?String(x.ph):'',rr:x.ph?String(x.ph):''})):[{w:'',r:'',done:false}]})}
 const n=v=>{const x=Number(String(v).replace(',','.'));return isFinite(x)?x:NaN};
@@ -964,7 +985,7 @@ function finish(){
   const s={id:d.editId||uid(),title:(d.title.trim()||'Séance').slice(0,80),date:d.date,notes:(d.notes||'').slice(0,500),entries:es,muscles:[],startTime:old?old.startTime:d.startedAt,endTime:old?old.endTime:nowHM(),endsNextDay:false};
   S.sessions=S.sessions.filter(x=>x.id!==s.id);S.sessions.push(s);saveSes(s);
   if(!d.editId&&d.date===T()){const w=week(mon(T()),true),c=w.checks.musculation||(w.checks.musculation=[]);if(w.habits.some(h=>h.id==='musculation')&&!c.includes(T())){c.push(T());saveWeeks()}}
-  draft=null;stopRest();saveDraft();sub='seances';render();flash(old?'Séance modifiée':'Séance enregistrée');scrollTo(0,0);
+  draft=null;stopRest();saveDraft();sub='seances';render();scrollTo(0,0);if(old)flash('Séance modifiée');else{const ns=es.reduce((t,e)=>t+e.sets.length,0);celebrate('Séance terminée',`${ns} série${ns>1?'s':''} · bravo`,46)}
 }
 
 /* ---------- rest timer ---------- */
@@ -1150,7 +1171,7 @@ async function doImport(O,merge){
 /* ---------- render ---------- */
 let lastVK='',enterT;
 function render(){
-  const m=$('#app');{const vk=mode+'|'+tab+'|'+sub;if(vk!==lastVK){lastVK=vk;m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');clearTimeout(enterT);enterT=setTimeout(()=>m.classList.remove('enter'),1400)}}
+  const m=$('#app');{const vk=mode+'|'+tab+'|'+sub+'|'+(draft?1:0);if(vk!==lastVK){lastVK=vk;m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');clearTimeout(enterT);enterT=setTimeout(()=>m.classList.remove('enter'),1400)}}
   if(mode!=='ok'){$('#nav').hidden=true;
     m.innerHTML=mode==='load'?'<p class="gate mu">Chargement de tes données…</p>':mode==='err'?'<section class="card g gate"><h2>Lecture impossible</h2><p class="mu" style="margin-top:8px">Tes données n’ont pas pu être chargées. Rien n’a été modifié : recharge la page dans un instant.</p></section>':mode==='anon'?'<section class="card g gate"><h2>Connecte-toi</h2><p class="mu" style="margin-top:8px">Ouvre cette page connecté à ton compte Claude pour retrouver tes données.</p></section>':mode==='importing'?'<section class="card g gate"><span class="spin"></span><h2 style="margin-top:12px">Import de tes données…</h2><p class="mu" id="ip" style="margin-top:6px"></p></section>':SA?onboardV():
     `<section style="padding-top:12vh;text-align:center"><h1 style="font-size:44px;letter-spacing:-1px" aria-label="GoPeak"><svg viewBox="0 0 256 110" width="1.84em" height=".79em" aria-hidden="true" style="vertical-align:-.06em;margin-right:.14em"><rect x="60" y="44" width="96" height="22" rx="11" fill="currentColor"/><path d="M100 16 A42 42 0 1 0 104 84 L104 66" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="55" r="40" fill="none" stroke="currentColor" stroke-width="18"/></svg><span class="pk">PEAK</span></h1><p class="mu" style="margin:8px 0 26px">Ta transformation, au même endroit.</p></section><section class="card g gate"><h2>Récupère tes données</h2><p class="mu" style="margin-top:8px">Tes séances, pesées, habitudes et repas de l’ancien site, enregistrés le 15 décembre.</p><button class="btn w" data-a="seed">Importer mes données</button><label class="lnk" style="display:inline-flex;align-items:center;margin-top:8px;cursor:pointer">Choisir un autre fichier JSON<input type="file" accept="application/json,.json" id="imp" hidden></label></section>`;
@@ -1194,7 +1215,7 @@ document.addEventListener('click',async e=>{
   if(a==='tgok'){tgSave();tg=null;tuOff();render();flash('Objectifs enregistrés');return}
   if(a==='tuagain'){S.core.prefs.tuto='todo';tu=null;tg=null;saveCore();render();return}
   if(a==='go'){tab=v;try{history.replaceState(null,'','#'+v)}catch(err){}if(v!=='muscu')picking=false;scrollTo(0,0)}
-  else if(a==='chk'){const w=week(b.dataset.w,true),c=w.checks[b.dataset.h]||(w.checks[b.dataset.h]=[]),i=c.indexOf(b.dataset.d);i<0?c.push(b.dataset.d):c.splice(i,1);saveWeeks();render();if(i<0)document.querySelector(`.dt[data-h="${CSS.escape(b.dataset.h)}"][data-d="${b.dataset.d}"]`)?.classList.add('pop');return}
+  else if(a==='chk'){const w=week(b.dataset.w,true),c=w.checks[b.dataset.h]||(w.checks[b.dataset.h]=[]),i=c.indexOf(b.dataset.d);i<0?c.push(b.dataset.d):c.splice(i,1);saveWeeks();render();if(i<0&&b.dataset.d===T()){const act=w.habits.filter(h=>!h.archivedAt);if(act.length>1&&act.every(h=>(w.checks[h.id]||[]).includes(T())))celebrate('Journée parfaite','Toutes tes habitudes sont cochées',40)}if(i<0)document.querySelector(`.dt[data-h="${CSS.escape(b.dataset.h)}"][data-d="${b.dataset.d}"]`)?.classList.add('pop');return}
   else if(a==='wk')wkv=add(wkv,7*+v);
   else if(a==='wsheet'){wSheet(v);return}
   else if(a==='wdel'){S.weights=S.weights.filter(x=>x.date!==v);saveWeights();close()}
@@ -1220,7 +1241,7 @@ document.addEventListener('click',async e=>{
     close();tab='muscu';saveDraft();scrollTo(0,0)}
   else if(a==='exo'){exSheet(v);return}
   else if(a==='exai'){exAI(v);return}
-  else if(a==='done'){const x=draft.entries[b.dataset.i].sets[b.dataset.s];x.done=!x.done;if(x.done&&!draft.editId)startRest();saveDraft()}
+  else if(a==='done'){const en=draft.entries[b.dataset.i],x=en.sets[b.dataset.s];x.done=!x.done;if(x.done&&!draft.editId)startRest();saveDraft();if(x.done){const I=b.dataset.i,J=b.dataset.s;requestAnimationFrame(()=>{const c=document.querySelector(`.ck[data-i="${I}"][data-s="${J}"]`);if(c)c.classList.add('pop')});const w=Math.max(n(x.w)||0,n(x.lw)||0,n(x.rw)||0),bw=bestW(en.exerciseId);if(!draft.editId&&bw>0&&w>bw)celebrate('Nouveau record',`${en.name.slice(0,40)} · ${kg(w)}`,28)}}
   else if(a==='addset'){const en=draft.entries[b.dataset.i],l=en.sets.at(-1)||{w:'',r:''};en.sets.push({...l,dr:[],done:false});saveDraft()}
   else if(a==='adddrop'){const en=draft.entries[b.dataset.i],x=en.sets.at(-1);if(!x)return;x.dr=x.dr||[];const l=x.dr.at(-1);const w=n(l?l.w:x.w);x.dr.push({w:w>0?String(Math.round(w*0.8*2)/2).replace('.',','):'',r:''});saveDraft()}
   else if(a==='rmdrop'){const x=draft.entries[b.dataset.i].sets[b.dataset.s];(x.dr||[]).splice(b.dataset.d,1);saveDraft()}
