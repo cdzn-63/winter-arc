@@ -529,6 +529,11 @@ function mineV(){
 }
 /* ---------- fiches d'exercices ---------- */
 const EXI=[
+ [['developpe','assis'],'Épaules, triceps',['Assis dos droit contre le dossier, haltères à hauteur des oreilles.','Pousse au-dessus de la tête sans claquer les haltères.','Redescends lentement jusqu’aux oreilles.'],['Cambrer le dos.','Descendre trop peu.']],
+ [['reverse fly'],'Arrière des épaules, haut du dos',['Assis face à la machine, poitrine contre le dossier, bras tendus devant.','Ouvre les bras vers l’arrière en serrant les omoplates.','Reviens lentement devant.'],['Hausser les épaules.','Prendre de l’élan avec le buste.']],
+ [['tirage horizontal'],'Dos (milieu), biceps',['Assis, pieds calés, dos droit, bras tendus.','Tire la poignée vers le ventre en serrant les omoplates.','Reviens lentement sans arrondir le dos.'],['Se balancer d’avant en arrière.','Hausser les épaules.']],
+ [['barre au front'],'Triceps',['Allongé sur un banc, barre au-dessus du front, bras tendus.','Plie les coudes pour descendre la barre vers le front, coudes fixes.','Tends les bras pour remonter.'],['Coudes qui s’écartent.','Bouger les épaules pendant le mouvement.']],
+ [['hip thrust'],'Fessiers, ischios',['Haut du dos contre un banc, barre sur les hanches, pieds à plat.','Monte les hanches jusqu’à aligner épaules, hanches et genoux.','Serre les fessiers en haut, puis redescends lentement.'],['Cambrer le bas du dos en haut.','Pieds trop loin ou trop près des fesses.']],
  [['incline','couche'],'Haut des pectoraux, épaules avant, triceps',['Banc incliné à 30-45°, omoplates serrées et collées au banc.','Descends la barre ou les haltères vers le haut de la poitrine.','Pousse vers le haut sans verrouiller les coudes.'],['Banc trop incliné : ça devient un exercice d’épaules.','Décoller les fesses du banc.']],
  [['incline','halteres'],'Haut des pectoraux, épaules avant, triceps',['Banc incliné à 30-45°, haltères au-dessus des épaules.','Descends lentement, coudes à 45° du buste.','Pousse en rapprochant légèrement les haltères en haut.'],['Banc trop incliné.','Descendre trop vite sans contrôle.']],
  [['incline'],'Haut des pectoraux, épaules avant, triceps',['Banc incliné à 30-45°, omoplates serrées.','Descends la charge vers le haut de la poitrine.','Pousse vers le haut sans verrouiller les coudes.'],['Banc trop incliné.','Décoller les fesses du banc.']],
@@ -686,18 +691,24 @@ const MV={
  preacher:{eq:'<path d="M58 42 L80 58 L77 62 L55 46 Z"/><rect x="64" y="60" width="4" height="26"/><rect x="40" y="64" width="22" height="4" rx="2"/><rect x="46" y="68" width="4" height="18"/>',w:1,
   A:{h:[56,30],n:[55,38],p:[50,62],k:[66,64],a:[66,86],e:[71,50],w:[83,61]},
   B:{h:[56,30],n:[55,38],p:[50,62],k:[66,64],a:[66,86],e:[71,50],w:[66,37]}},
+ hipthrust:{eq:'<rect x="18" y="60" width="24" height="5" rx="2"/><rect x="22" y="65" width="4" height="21"/><rect x="34" y="65" width="4" height="21"/>',wp:1,
+  A:{h:[33,55],n:[40,59],p:[57,75],k:[72,63],a:[77,86],e:[46,64],w:[54,70]},
+  B:{h:[33,55],n:[40,59],p:[59,59],k:[75,58],a:[77,86],e:[48,58],w:[56,56]}},
+ skull:{eq:'<rect x="30" y="60" width="62" height="5" rx="2"/><rect x="36" y="65" width="4" height="21"/><rect x="82" y="65" width="4" height="21"/>',w:1,
+  A:{h:[86,54],n:[79,57],p:[52,57],k:[38,50],a:[34,86],e:[77,44],w:[88,49]},
+  B:{h:[86,54],n:[79,57],p:[52,57],k:[38,50],a:[34,86],e:[78,44],w:[79,31]}},
  plank:{eq:'',
   A:{h:[93,68],n:[86,72],p:[58,73],k:[41,76],a:[24,80],e:[86,84],w:[97,84]},
   B:{h:[93,68],n:[86,72],p:[58,73],k:[41,76],a:[24,80],e:[86,84],w:[97,84]}}
 };
 const MVK=[[['chaise romaine','releve de jambe','releve jambe'],'legraise'],[['gainage','planche'],'plank'],[['crunch','cruch','abdo','oblique'],'crunch'],[['mollet','molet'],'calf'],[['fente'],'lunge'],
  [['leg extension','extension jambe','leg ext','extension des jambes'],'legext'],[['leg curl','curl jambe','ischio'],'legcurl'],[['leg press','presse'],'legpress'],[['squat','hack'],'squat'],
- [['souleve','deadlift','roumain'],'deadlift'],[['adducteur','aducteur'],'adductor'],[['abducteur'],'abductor'],[['avant bras'],'forearm'],
+ [['souleve','deadlift','roumain'],'deadlift'],[['hip thrust','pont fessier'],'hipthrust'],[['adducteur','aducteur'],'adductor'],[['abducteur'],'abductor'],[['avant bras','poignet'],'forearm'],
  [['traction','pull up'],'pullup'],[['tirage vertical','tirage poitrine','pulldown','lat pull','dos a la pullie','dos a la poulie','tirage nuque'],'pulldown'],
  [['seated row','row poignee','row assis','rowing assis','tirage horizontal'],'cablerow'],[['rowing','row','tirage'],'row'],[['dips'],'dips'],[['pompe'],'pushup'],
  [['frontale','front raise'],'frontraise'],[['dos fly','reverse fly','oiseau machine'],'revfly'],[['elevation','oiseau'],'lateral'],
- [['triceps+basse','triceps+unilat','triceps+nuque','triceps+overhead'],'ohtri'],[['triceps','barre front','pushdown','kickback','extension'],'triceps'],[['pupitre','preacher','larry scott'],'preacher'],[['curl','biceps','marteau'],'curl'],
- [['militaire','epaule','arnold','overhead'],'ohp'],[['pec fly','pec deck','butterfly'],'machfly'],[['ecart+haute','fly+haute'],'cablefly'],[['ecart+basse','fly+basse'],'cableflyup'],[['ecart+pull','ecart+poul','fly+pull','fly+poul','crossover'],'cablefly'],
+ [['triceps+basse','triceps+unilat','triceps+dessus','triceps+nuque','triceps+overhead'],'ohtri'],[['barre front','barre au front','skull'],'skull'],[['triceps','pushdown','kickback','extension'],'triceps'],[['pupitre','preacher','larry scott'],'preacher'],[['curl','biceps','marteau'],'curl'],
+ [['militaire','epaule','arnold','overhead','developpe+assis'],'ohp'],[['pec fly','pec deck','butterfly'],'machfly'],[['ecart+haute','fly+haute'],'cablefly'],[['ecart+basse','fly+basse'],'cableflyup'],[['ecart+pull','ecart+poul','fly+pull','fly+poul','crossover'],'cablefly'],
  [['fly','ecart','pull over'],'fly'],[['incline','incliner'],'incline'],[['couche','developpe','bench','pec'],'bench']];
 MV.abductor={eq:MV.adductor.eq,front:1,A:MV.adductor.B,B:MV.adductor.A};
 function mvOf(name){const n=exNorm(name);for(const [ks,t] of MVK)if(ks.some(k=>k.split('+').every(w=>n.includes(w))))return t;return null}
@@ -706,7 +717,7 @@ function mvPose(q,d){const L=(a,b)=>q[a]&&q[b]?`<line x1="${q[a][0]}" y1="${q[a]
   s+=L('w','hd');s+=q.s?L('n','s')+L('s','e')+L('e','w')+L('n','s2')+L('s2','e2')+L('e2','w2'):L('n','e')+L('e','w');
   s+=`<line x1="${q.n[0]}" y1="${q.n[1]}" x2="${(q.n[0]*.4+q.h[0]*.6).toFixed(1)}" y2="${(q.n[1]*.4+q.h[1]*.6).toFixed(1)}"/><circle cx="${q.h[0]}" cy="${q.h[1]}" r="5.5" stroke="none" fill="currentColor"/>`;
   let x='';if(d.w){x+=`<circle cx="${q.w[0]}" cy="${q.w[1]}" r="4.2"/>`;if(q.w2)x+=`<circle cx="${q.w2[0]}" cy="${q.w2[1]}" r="4.2"/>`}
-  if(d.hd)x+=`<circle cx="${q.hd[0]}" cy="${q.hd[1]}" r="3.6"/>`;if(d.plate)x+=`<rect x="${q.a[0]+1}" y="${q.a[1]-11}" width="4" height="20" rx="1.5" transform="rotate(-20 ${q.a[0]+3} ${q.a[1]})"/>`;if(d.wn)x+=`<circle cx="${q.n[0]-1}" cy="${q.n[1]+1}" r="5"/>`;
+  if(d.hd)x+=`<circle cx="${q.hd[0]}" cy="${q.hd[1]}" r="3.6"/>`;if(d.plate)x+=`<rect x="${q.a[0]+1}" y="${q.a[1]-11}" width="4" height="20" rx="1.5" transform="rotate(-20 ${q.a[0]+3} ${q.a[1]})"/>`;if(d.wp)x+=`<circle cx="${q.p[0]}" cy="${q.p[1]-4}" r="5"/>`;if(d.wn)x+=`<circle cx="${q.n[0]-1}" cy="${q.n[1]+1}" r="5"/>`;
   if(d.bar)x+=`<rect x="${q.w[0]-16}" y="${q.w[1]-1.5}" width="32" height="3" rx="1.5"/><line x1="${q.w[0]}" y1="${q.w[1]}" x2="60" y2="-8" stroke="var(--ac)" stroke-width="1"/>`;
   if(d.cable)x+=`<line x1="${d.cable[0]}" y1="${d.cable[1]}" x2="${q.w[0]}" y2="${q.w[1]}" stroke="var(--ac)" stroke-width="1"/><rect x="${q.w[0]-2.5}" y="${q.w[1]-2.5}" width="5" height="5" rx="1.5"/>`;
   return `<g class="mvf" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">${s}</g><g fill="var(--ac)" stroke="none">${x}</g>`}
@@ -996,6 +1007,14 @@ function mTot(){const m=cache.meal;if(!m)return;$('#mk').textContent=Math.round(
 const OB_H=[['musculation','Musculation','gym','purple',5,1],['sommeil','Sommeil','moon','blue',7,1],['hydratation','Hydratation','water','teal',7,0],['alimentation','Objectif alimentation','food','orange',7,1],['creatine','Créatine','heart','purple',7,0],['revisions','Révisions','book','pink',5,0]];
 const OB_X={Push:[['Développé couché','Pectoraux'],['Développé incliné haltères','Pectoraux'],['Écarté à la poulie','Pectoraux'],['Développé militaire','Épaules'],['Élévations latérales','Épaules'],['Extension triceps à la poulie','Triceps']],Pull:[['Tractions','Dos'],['Tirage vertical','Dos'],['Rowing barre','Dos'],['Rowing haltère','Dos'],['Curl biceps','Biceps'],['Curl marteau','Biceps']],Leg:[['Squat','Quadriceps'],['Presse à cuisses','Quadriceps'],['Leg extension','Quadriceps'],['Leg curl','Ischios'],['Mollets debout','Mollets']]};
 
+const CAT=[['Développé couché','Pectoraux'],['Développé incliné haltères','Pectoraux'],['Développé incliné à la machine','Pectoraux'],['Écarté à la poulie','Pectoraux'],['Pec fly à la machine','Pectoraux'],['Dips','Triceps'],['Pompes','Pectoraux'],
+ ['Développé militaire','Épaules'],['Développé haltères assis','Épaules'],['Élévations latérales','Épaules'],['Élévations frontales','Épaules'],['Reverse fly à la machine','Épaules'],
+ ['Tractions','Dos'],['Tirage vertical','Dos'],['Tirage horizontal à la poulie','Dos'],['Rowing barre','Dos'],['Rowing haltère','Dos'],['Soulevé de terre','Dos'],
+ ['Curl biceps','Biceps'],['Curl barre','Biceps'],['Curl marteau','Biceps'],['Curl pupitre à la machine','Biceps'],
+ ['Extension triceps à la poulie','Triceps'],['Extension triceps au-dessus de la tête','Triceps'],['Barre au front','Triceps'],
+ ['Squat','Quadriceps'],['Presse à cuisses','Quadriceps'],['Fentes','Quadriceps'],['Leg extension','Quadriceps'],['Leg curl','Ischios'],['Soulevé de terre roumain','Ischios'],['Hip thrust','Fessiers'],
+ ['Adducteurs à la machine','Adducteurs'],['Abducteurs à la machine','Fessiers'],['Mollets debout','Mollets'],
+ ['Crunch','Abdos'],['Crunch à la machine','Abdos'],['Relevé de jambes','Abdos'],['Gainage (secondes)','Abdos'],['Curl poignets','Avant-bras']];
 const QZ_BASE=['musculation','sommeil','alimentation'];
 const QZ_E={musculation:'🏋️',sommeil:'😴',hydratation:'💧',alimentation:'🍽️',creatine:'💊',revisions:'📚'};
 const qzO=(k,v,e,t,d,on)=>`<button class="qz-o${on?' on':''}" data-a="qzc" data-k="${k}" data-v="${v}"><span class="qz-e" aria-hidden="true">${e}</span><span class="qz-t"><b>${t}</b>${d?`<small>${d}</small>`:''}</span></button>`;
@@ -1065,6 +1084,7 @@ function obBuild(){
   if(!(w>=30&&w<=250)){flash('Indique ton poids actuel en kg',1);return null}
   const exercises=[],templates=[];
   for(const [tn,list] of Object.entries(OB_X)){const entries=[];for(const [nm,mu] of list){const x={id:uid(),name:nm,muscle:mu,muscles:[],mode:'bilateral',loadMode:'total',progression:{enabled:true,repMin:8,repMax:12,targetRir:2,increment:2.5},ldm:false};exercises.push(x);entries.push({exerciseId:x.id,name:nm,sets:[{weight:0,reps:10},{weight:0,reps:10},{weight:0,reps:10}],muscles:[],mode:'bilateral',loadMode:'total'})}templates.push({id:uid(),name:tn,entries})}
+  for(const [nm,mu] of CAT)if(!exercises.some(x=>x.name===nm))exercises.push({id:uid(),name:nm,muscle:mu,muscles:[],mode:'bilateral',loadMode:'total',progression:{enabled:true,repMin:8,repMax:12,targetRir:2,increment:2.5},ldm:false});
   const habits=OB_H.filter(x=>$(`[data-obh="${x[0]}"]`)?.checked).map(x=>({id:x[0],name:x[1],detail:'',icon:x[2],color:x[3],target:x[4],activeFrom:mon(T()),archivedAt:null}));
   document.querySelectorAll('.qz-chip.on:not([data-k])').forEach((c,k)=>habits.push({id:uid(),name:c.dataset.n.slice(0,40),detail:'',icon:'heart',color:['orange','blue','teal','pink','purple'][k%5],target:+c.dataset.t||7,activeFrom:mon(T()),archivedAt:null}));
   const core={version:2,settings:{name:v('ob-name').slice(0,40),start:T(),end:v('ob-end')||add(T(),182),weightGoal:gw>0?gw:w},profile:{height:Math.round(h),birth:v('ob-birth')||'2005-01',activity:v('ob-act')||'light',sex:v('ob-sex')||'m',goal:v('ob-goal')||'gain',place:v('ob-place')||'gym'},prefs:{theme:'auto',rest:90,shortcut:false,tuto:'todo'},nutrition:{},habits,exercises,templates,plan:{0:'Leg',1:'Repos',2:'Pull',3:'Push',4:'Repos',5:'Pull',6:'Push'}};
