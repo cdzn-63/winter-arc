@@ -370,7 +370,7 @@ let tu=null,tg=null,qzTest=false;
 const TU_S=[
  [null,'👋','Bienvenue sur GoPeak','Petit tour en 30 secondes pour bien démarrer.'],
  ['home','🏠','Accueil','Ton jour du défi, ta séance du jour, ton poids et tes habitudes. Touche un rond pour cocher une habitude.'],
- ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. Dans Programmes, choisis un programme tout prêt adapté à ton profil, ou fais-en créer un sur mesure par l’IA.'],
+ ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. Dans Programmes, crée tes propres séances (tes exercices, tes jours), ou suis si tu veux un programme tout prêt ou fait sur mesure par l’IA.'],
  ['repas','🍽️','Alimentation','Prends ton assiette en photo ou écris ce que tu as mangé : les calories et les protéines sont calculées pour toi.'],
  ['corps','📈','Suivi','Ta courbe de poids, ta progression et tes photos pour voir ton évolution.'],
  ['profil','⚙️','Paramètres','Ton objectif, tes habitudes et le thème clair ou sombre : tout se change ici.'],
@@ -463,7 +463,7 @@ function progV(){
   const best=progBest(),pl=S.core.profile.place||'gym';
   const others=PROGS.filter(p=>p!==best).sort((a,b)=>(b.place===pl)-(a.place===pl));
   const ai=S.core.aiProg;
-  let h=`<p class="mu sm" style="margin:0 0 12px">Choisis un programme : il remplit tes séances et ton planning. Tes anciennes séances restent dans l’historique.</p>`;
+  let h=`<h2 style="margin:20px 4px 4px">Ou suis un programme</h2><p class="mu sm" style="margin:0 4px 12px">Facultatif : un programme remplit tes séances et ton planning. Ton historique reste intact.</p>`;
   h+=progCard(best,true);
   h+=`<section class="card g"><h2>Programme sur mesure</h2><p class="mu sm" style="margin:4px 0 10px">L’IA crée un programme selon ton profil (${pl==='home'?'maison':pl==='both'?'salle et maison':'salle'}, ${progGoalDays()} jours/semaine). Ajoute des précisions si tu veux.</p><textarea id="pgx" rows="2" maxlength="300" placeholder="Ex : seulement des haltères, mal au genou, focus pectoraux…" aria-label="Précisions pour l’IA"></textarea><button class="pill g" style="width:100%;margin-top:10px" data-a="progai" ${busyAI?'disabled':''}>${busyAI?'Création en cours…':ai?'Refaire un programme':'Créer mon programme'}</button></section>`;
   if(ai)h+=progCard(ai,false);
@@ -485,6 +485,40 @@ async function progAI(extra){
     saveCore();
   }catch(e){aiErr(e)}
   busyAI=false;render();
+}
+/* ---------- séances perso (sans programme) ---------- */
+let tplEd=null;
+function tplOpen(id){scrollTo(0,0);const t=id&&S.core.templates.find(x=>x.id===id);tplEd=t?{id:t.id,old:t.name,name:t.name,ex:t.entries.map(e=>e.exerciseId),days:Object.entries(S.core.plan||{}).filter(([d,v])=>v===t.name).map(([d])=>+d)}:{id:null,old:'',name:'',ex:[],days:[]};render()}
+function tplSave(){
+  const e=tplEd,C=S.core,name=(e.name||'').trim().slice(0,40);
+  if(!name){flash('Donne un nom à ta séance',1);return}
+  if(!e.ex.length){flash('Choisis au moins un exercice',1);return}
+  if(C.templates.some(t=>t.name===name&&t.id!==e.id)){flash('Une séance porte déjà ce nom',1);return}
+  const old=e.id&&C.templates.find(t=>t.id===e.id);
+  const entries=e.ex.map(id=>{const x=exById(id);const pe=old&&old.entries.find(q=>q.exerciseId===id);return pe||{exerciseId:id,name:x.name,sets:[{weight:0,reps:10},{weight:0,reps:10},{weight:0,reps:10}],muscles:[],mode:'bilateral',loadMode:'total'}});
+  if(old){old.name=name;old.entries=entries}else C.templates.push({id:uid(),name,entries});
+  const plan={...(C.plan||{})};for(let d=0;d<7;d++){if(plan[d]===e.old||plan[d]===name)plan[d]='Repos';if(e.days.includes(d))plan[d]=name}C.plan=plan;
+  if(C.program&&!e.id)C.program=null;
+  tplEd=null;saveCore();flash('Séance enregistrée');render();scrollTo(0,0);
+}
+function tplEdV(){
+  const e=tplEd,sel=new Set(e.ex);
+  const last=id=>(hist(id).at(-1)?.s.date)||'',all=[...S.core.exercises].sort((a,b)=>last(b.id).localeCompare(last(a.id))||a.name.localeCompare(b.name));
+  return `<section class="card g"><h2>${e.id?'Modifier la séance':'Nouvelle séance'}</h2>
+  <input id="tpn" value="${esc(e.name)}" maxlength="40" placeholder="Nom (ex : Pecs dos)" aria-label="Nom de la séance" style="margin-top:12px">
+  <p class="mu sm" style="margin:16px 0 8px">Quels jours ?</p><div class="pds">${[1,2,3,4,5,6,0].map(d=>`<button class="pd ${e.days.includes(d)?'on':''}" data-a="tdd" data-v="${d}" aria-pressed="${e.days.includes(d)}" aria-label="${DAYS[d]}">${DAYS[d].slice(0,1)}</button>`).join('')}</div>
+  <p class="mu sm" style="margin:16px 0 8px">Exercices${e.ex.length?` (${e.ex.length}, dans l’ordre choisi)`:''}</p>
+  ${e.ex.length?`<div class="col" style="gap:4px;margin-bottom:10px">${e.ex.map((id,i)=>`<div class="li sm"><span>${i+1}. ${esc(exById(id)?.name||'')}</span><button class="lnk" data-a="tex" data-v="${id}" aria-label="Retirer">Retirer</button></div>`).join('')}</div>`:''}
+  <div class="row"><input id="tnx" maxlength="60" placeholder="Chercher ou créer un exercice" aria-label="Chercher un exercice"><button class="pill g" data-a="texadd">Créer</button></div>
+  <div class="chips" id="tch" style="gap:8px;margin-top:10px">${all.filter(x=>!sel.has(x.id)).map((x,i)=>`<button class="chip g" data-a="tex" data-v="${x.id}" data-n="${esc(x.name.toLowerCase())}" ${i>=12?'hidden':''}>+ ${esc(x.name)}</button>`).join('')}</div>
+  <button class="btn" style="width:100%;margin-top:16px" data-a="tplsave">Enregistrer</button>
+  <div class="row" style="margin-top:8px;justify-content:space-between"><button class="lnk" data-a="tplx">Annuler</button>${e.id?'<button class="lnk" style="color:var(--bad)" data-a="tpldel">Supprimer la séance</button>':''}</div></section>`;
+}
+function mineV(){
+  const T_=S.core.templates||[],pr=S.core.program;
+  return `<section class="card g"><h2>Mes séances</h2><p class="mu sm" style="margin:4px 0 10px">${pr?`Tu suis le programme « ${esc(pr.name)} ». Tu peux aussi créer tes propres séances.`:'Pas besoin de programme : crée tes séances, choisis tes exercices et tes jours.'}</p>
+  ${T_.map(t=>{const d=[1,2,3,4,5,6,0].filter(x=>(S.core.plan||{})[x]===t.name).map(x=>DAYS[x].slice(0,3)).join(', ');return `<button class="li" data-a="tpled" data-v="${t.id}"><span><b>${esc(t.name)}</b><br><span class="mu sm">${t.entries.length} exercices${d?' · '+d:' · pas de jour'}</span></span><span class="mu">›</span></button>`}).join('')}
+  <button class="pill g" style="width:100%;margin-top:10px" data-a="tplnew">+ Nouvelle séance</button>${pr?'<button class="lnk" style="margin-top:10px" data-a="progstop">Arrêter le programme</button>':''}</section>`;
 }
 /* ---------- views ---------- */
 function ringSvg(p,label,sub){const R=40,C=2*Math.PI*R;return `<svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="${R}" stroke="var(--ln)"/><circle cx="48" cy="48" r="${R}" stroke="url(#rg)" stroke-linecap="round" stroke-dasharray="${C*Math.min(1,Math.max(0,p))} ${C}" transform="rotate(-90 48 48)"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#ff3b30"/><stop offset="1" stop-color="#ff3b30"/></linearGradient></defs><text x="48" y="${sub?47:54}" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">${label}</text>${sub?`<text x="48" y="64" text-anchor="middle" font-size="11" fill="var(--mu)">${sub}</text>`:''}</svg>`}
@@ -516,7 +550,7 @@ function muscuV(){
   let h=`<h1>Muscu</h1><div class="seg g">${segs.map(([k,t])=>`<button class="${sub===k?'on':''}" data-a="sub" data-v="${k}">${t}</button>`).join('')}</div>`;
   if(sub==='exos')return h+exosV();
   if(sub==='plan')return h+planV();
-  if(sub==='prog')return h+progV();
+  if(sub==='prog')return h+(tplEd?tplEdV():mineV()+progV());
   const pl=planFor(T());
   h+=`<section class="card g"><h2>Commencer</h2><div class="chips" style="gap:8px;margin-top:12px">${titles().slice(0,8).map(t=>`<button class="chip g" data-a="start" data-v="${esc(t)}" ${t===pl?'style="color:var(--ac)"':''}>${esc(t)}</button>`).join('')}<button class="chip g" data-a="start" data-v="">Séance libre</button></div></section>`;
   const L=[...S.sessions].sort(byDate).reverse();
@@ -902,7 +936,16 @@ document.addEventListener('click',async e=>{
   else if(a==='wk')wkv=add(wkv,7*+v);
   else if(a==='wsheet'){wSheet(v);return}
   else if(a==='wdel'){S.weights=S.weights.filter(x=>x.date!==v);saveWeights();close()}
-  else if(a==='sub')sub=v;
+  else if(a==='sub'){sub=v;tplEd=null}
+  else if(a==='tplnew'){tplOpen(null);return}
+  else if(a==='tpled'){tplOpen(v);return}
+  else if(a==='tdd'){const d=+v,i=tplEd.days.indexOf(d);i<0?tplEd.days.push(d):tplEd.days.splice(i,1)}
+  else if(a==='tex'){const i=tplEd.ex.indexOf(v);i<0?tplEd.ex.push(v):tplEd.ex.splice(i,1)}
+  else if(a==='texadd'){const nm=($('#tnx')?.value||'').trim().slice(0,60);if(!nm)return;let x=S.core.exercises.find(e=>e.name.toLowerCase()===nm.toLowerCase());if(!x){x={id:uid(),name:nm,muscle:'',muscles:[],mode:'bilateral',loadMode:'total',progression:{enabled:true,repMin:8,repMax:12,targetRir:2,increment:2.5},ldm:false};S.core.exercises.push(x)}if(!tplEd.ex.includes(x.id))tplEd.ex.push(x.id)}
+  else if(a==='tplsave'){tplSave();return}
+  else if(a==='tplx'){tplEd=null}
+  else if(a==='tpldel'){const t=S.core.templates.find(x=>x.id===tplEd.id);if(t){S.core.templates=S.core.templates.filter(x=>x!==t);for(const d in S.core.plan)if(S.core.plan[d]===t.name)S.core.plan[d]='Repos';saveCore()}tplEd=null;flash('Séance supprimée')}
+  else if(a==='progstop'){S.core.program=null;saveCore();flash('Programme arrêté : tes séances restent')}
   else if(a==='progi'){const p=PROGS.find(x=>x.id===v);if(p)progInstall(p)}
   else if(a==='progaii'){if(S.core.aiProg)progInstall(S.core.aiProg)}
   else if(a==='progai'){progAI(($('#pgx')?.value||'').trim());return}
@@ -967,6 +1010,8 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('input',e=>{
   const t=e.target;
+  if(t.id==='tpn'&&tplEd){tplEd.name=t.value;return}
+  if(t.id==='tnx'){const q=t.value.trim().toLowerCase();let k=0;document.querySelectorAll('#tch .chip').forEach(c=>{const ok=q?c.dataset.n.includes(q):k<12;c.hidden=!(ok&&k<30);if(ok)k++});return}
   if(t.id&&t.id.startsWith('qr-')){const k=t.id.slice(3);if(k==='gw')qzGwTouched=true;qzSet(k,+t.value);return}
   if(t.id==='qz-name'){$('#ob-name').value=t.value.trim();return}
   if(t.id==='pq'){const s=t.value.toLowerCase();document.querySelectorAll('.pk').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(s));return}
