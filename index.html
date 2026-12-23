@@ -234,6 +234,8 @@ h1{font-weight:700}
 }
 .brand{font-weight:800;font-size:22px;letter-spacing:-.5px;line-height:1;margin:26px 0 10px;color:var(--ink)}@media (min-width:1000px){.brand{margin-top:0}}:root{--bg:light-dark(#f4f4f4,#000000);--sf:light-dark(#ffffff,#141414);--sf2:light-dark(#e8e8e8,#232323);--ln:light-dark(#e0e0e0,#2a2a2a);--mu:light-dark(#6b6b6b,#a0a0a0);--ink:light-dark(#111111,#f2f2f2)}
 .bar i{background:var(--ac3)}.pill.g{background:color-mix(in srgb,var(--ac3) 14%,transparent);color:var(--ac3)}nav button.on{color:var(--ac3)}
+.pds{display:flex;gap:6px;margin:12px 0 4px}.pd{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--sf2);color:var(--mu)}.pd.on{background:var(--ac3);color:var(--bg)}.pg details{margin-top:8px}.pgs{margin-top:12px}.pgs b{display:block;margin-bottom:4px}
+.seg button{font-size:14px;letter-spacing:-.2px;padding:0 4px}
 </style>
 </head>
 <body>
@@ -329,7 +331,7 @@ const ldmSets=e=>work(e).filter(x=>x.ldm);
 const ldmTot=e=>ldmSets(e).reduce((n,x)=>n+(x.reps||0),0);
 const ldmScore=e=>ldmSets(e).reduce((n,x)=>n+(x.weight||0)*(x.reps||0),0);
 const setLab=(e,x)=>{const ps=e&&e.loadMode==='per_side'?'/côté':'';return (x.leftWeight!==undefined&&x.rightWeight!==undefined&&(x.leftWeight!==x.rightWeight||x.leftReps!==x.rightReps)?`G ${num(x.leftWeight)}×${x.leftReps} · D ${num(x.rightWeight)}×${x.rightReps}`:`${num(x.weight)}${ps}×${x.reps}${x.ldm?' max':''}`)+((x.drops||[]).length?' ↘ '+x.drops.map(z=>num(z.weight)+'×'+z.reps).join(' ↘ '):'')};
-function titles(){const s=new Set(['Push','Pull','Leg']);(S.core.templates||[]).forEach(t=>s.add(t.name));S.sessions.forEach(x=>s.add(x.title));return [...s]}
+function titles(){const s=new Set(S.core.program?[]:['Push','Pull','Leg']);Object.values(S.core.plan||{}).forEach(x=>x!=='Repos'&&s.add(x));(S.core.templates||[]).forEach(t=>s.add(t.name));S.sessions.forEach(x=>s.add(x.title));return [...s]}
 const planFor=d=>(S.core.plan||{})[P(d).getDay()]||'Repos';
 function age(){const b=S.core.profile.birth;if(!b)return 17;const [y,m]=b.split('-').map(Number),n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m)a--;return a}
 const lastW=()=>{const w=[...S.weights].sort(byDate).at(-1);return w?w.value:63};
@@ -368,7 +370,7 @@ let tu=null,tg=null,qzTest=false;
 const TU_S=[
  [null,'👋','Bienvenue sur GoPeak','Petit tour en 30 secondes pour bien démarrer.'],
  ['home','🏠','Accueil','Ton jour du défi, ta séance du jour, ton poids et tes habitudes. Touche un rond pour cocher une habitude.'],
- ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. Tes programmes Push, Pull et Legs sont déjà prêts.'],
+ ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. Dans Programmes, choisis un programme tout prêt adapté à ton profil, ou fais-en créer un sur mesure par l’IA.'],
  ['repas','🍽️','Alimentation','Prends ton assiette en photo ou écris ce que tu as mangé : les calories et les protéines sont calculées pour toi.'],
  ['corps','📈','Suivi','Ta courbe de poids, ta progression et tes photos pour voir ton évolution.'],
  ['profil','⚙️','Paramètres','Ton objectif, tes habitudes et le thème clair ou sombre : tout se change ici.'],
@@ -408,6 +410,82 @@ function tgSave(){
 }
 function sleepSync(){const pr=S.core.prefs,bed=tmS(tmM(pr.wake)-(+pr.sleepH||8)*60),w=week(mon(T()),true);for(const h of [S.core.habits.find(x=>x.id==='sommeil'),w.habits.find(x=>x.id==='sommeil')])if(h)h.detail=bed;saveWeeks()}
 
+/* ---------- programmes d'entraînement ---------- */
+const PROGS=[
+ {id:'fb3',name:'Full body',place:'gym',days:3,level:'Débutant',desc:'Tout le corps à chaque séance, 3 fois par semaine. Idéal pour démarrer ou reprendre.',
+  sessions:[{name:'Full body A',ex:[['Squat','Quadriceps',3,'6-10'],['Développé couché','Pectoraux',3,'6-10'],['Rowing barre','Dos',3,'8-12'],['Développé militaire','Épaules',2,'8-12'],['Curl biceps','Biceps',2,'10-15'],['Gainage (secondes)','Abdos',3,'30-60']]},
+   {name:'Full body B',ex:[['Soulevé de terre roumain','Ischios',3,'8-10'],['Tirage vertical','Dos',3,'8-12'],['Développé incliné haltères','Pectoraux',3,'8-12'],['Fentes','Quadriceps',2,'10-12'],['Élévations latérales','Épaules',3,'12-15'],['Extension triceps à la poulie','Triceps',2,'10-15']]}],
+  plan:{1:'Full body A',3:'Full body B',5:'Full body A'}},
+ {id:'hb4',name:'Haut / Bas',place:'gym',days:4,level:'Intermédiaire',desc:'Haut du corps et bas du corps en alternance, chaque muscle 2 fois par semaine.',
+  sessions:[{name:'Haut A',ex:[['Développé couché','Pectoraux',4,'6-10'],['Rowing barre','Dos',4,'6-10'],['Développé militaire','Épaules',3,'8-12'],['Tirage vertical','Dos',3,'8-12'],['Curl biceps','Biceps',2,'10-12'],['Extension triceps à la poulie','Triceps',2,'10-12']]},
+   {name:'Bas A',ex:[['Squat','Quadriceps',4,'6-10'],['Soulevé de terre roumain','Ischios',3,'8-10'],['Presse à cuisses','Quadriceps',3,'10-12'],['Leg curl','Ischios',3,'10-12'],['Mollets debout','Mollets',3,'12-15']]},
+   {name:'Haut B',ex:[['Développé incliné haltères','Pectoraux',4,'8-12'],['Tractions','Dos',4,'6-10'],['Élévations latérales','Épaules',3,'12-15'],['Rowing haltère','Dos',3,'8-12'],['Curl marteau','Biceps',2,'10-12'],['Dips','Triceps',2,'8-12']]},
+   {name:'Bas B',ex:[['Soulevé de terre','Dos',3,'4-6'],['Fentes','Quadriceps',3,'10-12'],['Leg extension','Quadriceps',3,'12-15'],['Leg curl','Ischios',3,'10-12'],['Gainage (secondes)','Abdos',3,'30-60']]}],
+  plan:{1:'Haut A',2:'Bas A',4:'Haut B',5:'Bas B'}},
+ {id:'ppl3',name:'Push Pull Leg',place:'gym',days:3,level:'Intermédiaire',desc:'Poussée, tirage, jambes : une séance par groupe, 3 fois par semaine.',sessions:'PPL',plan:{1:'Push',3:'Pull',5:'Leg'}},
+ {id:'ppl6',name:'Push Pull Leg ×2',place:'gym',days:6,level:'Avancé',desc:'Le Push Pull Leg deux fois par semaine, pour s’entraîner presque tous les jours.',sessions:'PPL',plan:{1:'Push',2:'Pull',3:'Leg',4:'Push',5:'Pull',6:'Leg'}},
+ {id:'pdc3',name:'Poids du corps',place:'home',days:3,level:'Débutant',desc:'Sans matériel, à la maison. Augmente les répétitions au fil des semaines.',
+  sessions:[{name:'Corps A',ex:[['Pompes','Pectoraux',4,'8-20'],['Squats','Quadriceps',4,'15-25'],['Rowing inversé sous une table','Dos',3,'8-15'],['Pont fessier','Fessiers',3,'15-20'],['Dips sur chaise','Triceps',3,'8-15'],['Gainage (secondes)','Abdos',3,'30-60']]},
+   {name:'Corps B',ex:[['Pompes inclinées','Pectoraux',3,'10-20'],['Fentes','Quadriceps',3,'10-15'],['Superman','Dos',3,'12-15'],['Squat bulgare','Quadriceps',3,'8-12'],['Pompes diamant','Triceps',3,'6-15'],['Mountain climbers (secondes)','Abdos',3,'30-45']]}],
+  plan:{1:'Corps A',3:'Corps B',5:'Corps A'}},
+ {id:'hal4',name:'Haltères à la maison',place:'home',days:4,level:'Intermédiaire',desc:'Haut et bas du corps avec une paire d’haltères, 4 fois par semaine.',
+  sessions:[{name:'Haut maison',ex:[['Développé haltères au sol','Pectoraux',4,'8-12'],['Rowing haltère','Dos',4,'8-12'],['Développé épaules haltères','Épaules',3,'8-12'],['Élévations latérales','Épaules',3,'12-15'],['Curl haltères','Biceps',3,'10-12'],['Extension triceps haltère','Triceps',3,'10-12']]},
+   {name:'Bas maison',ex:[['Goblet squat','Quadriceps',4,'10-15'],['Soulevé de terre roumain haltères','Ischios',4,'8-12'],['Fentes haltères','Quadriceps',3,'10-12'],['Pont fessier','Fessiers',3,'12-15'],['Mollets debout','Mollets',3,'15-20'],['Gainage (secondes)','Abdos',3,'30-60']]}],
+  plan:{1:'Haut maison',2:'Bas maison',4:'Haut maison',5:'Bas maison'}}
+];
+const progSes=p=>p.sessions==='PPL'?Object.entries(OB_X).map(([n,l])=>({name:n,ex:l.map(([a,m])=>[a,m,3,'8-12'])})):p.sessions;
+function progGoalDays(){const mu=S.core.habits.find(h=>h.id==='musculation');return mu&&+mu.target?Math.min(6,Math.max(2,+mu.target)):3}
+function progBest(){const pl=S.core.profile.place||'gym',d=progGoalDays();return [...PROGS].sort((a,b)=>sc(b)-sc(a))[0];function sc(p){return (pl==='both'||p.place===pl?10:0)-Math.abs(p.days-d)*2}}
+function progInstall(p){
+  const C=S.core;C.exercises=C.exercises||[];C.templates=C.templates||[];
+  for(const s of progSes(p)){
+    const entries=s.ex.map(([nm,mu,sets,reps])=>{
+      const [lo,hi]=String(reps).split('-').map(Number),r=lo||10;
+      let x=C.exercises.find(e=>e.name.toLowerCase()===String(nm).toLowerCase());
+      if(!x){x={id:uid(),name:String(nm).slice(0,60),muscle:String(mu||'').slice(0,30),muscles:[],mode:'bilateral',loadMode:'total',progression:{enabled:true,repMin:r,repMax:hi||r+4,targetRir:2,increment:2.5},ldm:false};C.exercises.push(x)}
+      return {exerciseId:x.id,name:x.name,sets:Array.from({length:Math.max(1,Math.min(6,+sets||3))},()=>({weight:0,reps:r})),muscles:[],mode:'bilateral',loadMode:'total'}});
+    const t=C.templates.find(t=>t.name===s.name);t?t.entries=entries:C.templates.push({id:uid(),name:s.name,entries});
+  }
+  const plan={};for(let d=0;d<7;d++)plan[d]=p.plan[d]||'Repos';C.plan=plan;
+  C.program={id:p.id,name:p.name,since:T()};
+  const mu=C.habits.find(h=>h.id==='musculation'),n=Object.values(plan).filter(x=>x!=='Repos').length;
+  if(mu){mu.target=n;const w=week(mon(T()),true);const c=(w.habits||[]).find(h=>h.id==='musculation');if(c)c.target=n;saveWeeks&&saveWeeks()}
+  saveCore();sub='seances';setTimeout(()=>flash(`Programme « ${p.name} » installé`),50);
+}
+function progCard(p,best){
+  const cur=S.core.program&&S.core.program.id===p.id,ses=progSes(p);
+  const days=[1,2,3,4,5,6,0].map(d=>`<span class="pd ${p.plan[d]?'on':''}">${DAYS[d].slice(0,1)}</span>`).join('');
+  return `<section class="card g pg">${best?'<span class="tag">Recommandé pour toi</span>':''}<h2 style="margin-top:${best?8:0}px">${esc(p.name)}</h2><p class="mu sm" style="margin:4px 0 10px">${p.place==='home'?'Maison':'Salle'} · ${p.days} jours/semaine${p.level?' · '+esc(p.level):''}</p><p class="sm">${esc(p.desc||'')}</p><div class="pds">${days}</div>
+  <details><summary class="lnk">Voir les ${ses.length} séances</summary>${ses.map(s=>`<div class="pgs"><b>${esc(s.name)}</b>${s.ex.map(e=>`<div class="li sm"><span>${esc(e[0])}</span><span class="mu">${e[2]} × ${esc(String(e[3]))}</span></div>`).join('')}</div>`).join('')}</details>
+  ${cur?'<p class="mu sm" style="margin-top:12px">✓ Ton programme actuel</p>':`<button class="btn" style="width:100%;margin-top:12px" data-a="${p.ai?'progaii':'progi'}" data-v="${p.id}">Choisir ce programme</button>`}</section>`;
+}
+function progV(){
+  const best=progBest(),pl=S.core.profile.place||'gym';
+  const others=PROGS.filter(p=>p!==best).sort((a,b)=>(b.place===pl)-(a.place===pl));
+  const ai=S.core.aiProg;
+  let h=`<p class="mu sm" style="margin:0 0 12px">Choisis un programme : il remplit tes séances et ton planning. Tes anciennes séances restent dans l’historique.</p>`;
+  h+=progCard(best,true);
+  h+=`<section class="card g"><h2>Programme sur mesure</h2><p class="mu sm" style="margin:4px 0 10px">L’IA crée un programme selon ton profil (${pl==='home'?'maison':pl==='both'?'salle et maison':'salle'}, ${progGoalDays()} jours/semaine). Ajoute des précisions si tu veux.</p><textarea id="pgx" rows="2" maxlength="300" placeholder="Ex : seulement des haltères, mal au genou, focus pectoraux…" aria-label="Précisions pour l’IA"></textarea><button class="pill g" style="width:100%;margin-top:10px" data-a="progai" ${busyAI?'disabled':''}>${busyAI?'Création en cours…':ai?'Refaire un programme':'Créer mon programme'}</button></section>`;
+  if(ai)h+=progCard(ai,false);
+  h+=`<h2 style="margin:20px 4px 10px">Autres programmes</h2>`+others.map(p=>progCard(p,false)).join('');
+  return h;
+}
+async function progAI(extra){
+  if(!sample){aiErr({code:'na'});return}
+  const pr=S.core.profile,d=progGoalDays(),pl=pr.place==='home'?'à la maison (peu ou pas de matériel)':pr.place==='both'?'parfois à la salle, parfois à la maison':'en salle de musculation';
+  const goal={gain:'prendre du muscle',keep:'rester en forme',cut:'perdre du gras'}[pr.goal]||'prendre du muscle';
+  busyAI=true;render();
+  try{
+    const r=await sample.json(`Tu es coach de musculation. Crée un programme d’entraînement hebdomadaire en français pour : ${pr.sex==='f'?'une femme':'un homme'} de ${age()} ans, objectif ${goal}, ${d} séances par semaine, ${pl}.${extra?` Précisions de l’utilisateur : « ${extra.slice(0,300)} ».`:''} 4 à 7 exercices par séance, noms d’exercices courants en français. Réponds uniquement en JSON : {"name":"nom court du programme","desc":"une phrase","sessions":[{"name":"nom court de la séance","ex":[["exercice","muscle principal",séries,"répétitions ex 8-12"]]}],"plan":{"1":"nom de séance du lundi","2":"…"}} — dans plan, les clés vont de 0 (dimanche) à 6 (samedi), et les jours sans séance sont absents.`,{modelTier:'default'});
+    if(!r||!Array.isArray(r.sessions)||!r.sessions.length)throw {code:'parse'};
+    const sessions=r.sessions.slice(0,7).map(s=>({name:String(s.name||'Séance').slice(0,40),ex:(Array.isArray(s.ex)?s.ex:[]).slice(0,10).filter(e=>Array.isArray(e)&&e[0]).map(e=>[String(e[0]).slice(0,60),String(e[1]||'').slice(0,30),Math.max(1,Math.min(6,+e[2]||3)),String(e[3]||'8-12').slice(0,10)])})).filter(s=>s.ex.length);
+    const names=sessions.map(s=>s.name),plan={};for(const [k,v] of Object.entries(r.plan||{})){const dd=+k;if(dd>=0&&dd<=6&&names.includes(v))plan[dd]=v}
+    if(!Object.keys(plan).length)sessions.forEach((s,i)=>plan[[1,3,5,2,4,6,0][i]]=s.name);
+    S.core.aiProg={id:'ai',ai:true,name:String(r.name||'Mon programme').slice(0,40),desc:String(r.desc||'').slice(0,200),place:pr.place==='home'?'home':'gym',days:Object.keys(plan).length,level:'Sur mesure',sessions,plan};
+    saveCore();
+  }catch(e){aiErr(e)}
+  busyAI=false;render();
+}
 /* ---------- views ---------- */
 function ringSvg(p,label,sub){const R=40,C=2*Math.PI*R;return `<svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="${R}" stroke="var(--ln)"/><circle cx="48" cy="48" r="${R}" stroke="url(#rg)" stroke-linecap="round" stroke-dasharray="${C*Math.min(1,Math.max(0,p))} ${C}" transform="rotate(-90 48 48)"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#ff3b30"/><stop offset="1" stop-color="#ff3b30"/></linearGradient></defs><text x="48" y="${sub?47:54}" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">${label}</text>${sub?`<text x="48" y="64" text-anchor="middle" font-size="11" fill="var(--mu)">${sub}</text>`:''}</svg>`}
 
@@ -434,10 +512,11 @@ function weekGrid(){
 
 function muscuV(){
   if(draft)return draftV();
-  const segs=[['seances','Séances'],['exos','Exercices'],['plan','Planning']];
+  const segs=[['seances','Séances'],['prog','Programmes'],['exos','Exercices'],['plan','Planning']];
   let h=`<h1>Muscu</h1><div class="seg g">${segs.map(([k,t])=>`<button class="${sub===k?'on':''}" data-a="sub" data-v="${k}">${t}</button>`).join('')}</div>`;
   if(sub==='exos')return h+exosV();
   if(sub==='plan')return h+planV();
+  if(sub==='prog')return h+progV();
   const pl=planFor(T());
   h+=`<section class="card g"><h2>Commencer</h2><div class="chips" style="gap:8px;margin-top:12px">${titles().slice(0,8).map(t=>`<button class="chip g" data-a="start" data-v="${esc(t)}" ${t===pl?'style="color:var(--ac)"':''}>${esc(t)}</button>`).join('')}<button class="chip g" data-a="start" data-v="">Séance libre</button></div></section>`;
   const L=[...S.sessions].sort(byDate).reverse();
@@ -824,6 +903,9 @@ document.addEventListener('click',async e=>{
   else if(a==='wsheet'){wSheet(v);return}
   else if(a==='wdel'){S.weights=S.weights.filter(x=>x.date!==v);saveWeights();close()}
   else if(a==='sub')sub=v;
+  else if(a==='progi'){const p=PROGS.find(x=>x.id===v);if(p)progInstall(p)}
+  else if(a==='progaii'){if(S.core.aiProg)progInstall(S.core.aiProg)}
+  else if(a==='progai'){progAI(($('#pgx')?.value||'').trim());return}
   else if(a==='start'){start(v);return}
   else if(a==='pickstart'){tab='muscu';sub='seances'}
   else if(a==='ses'){sesSheet(v);return}
