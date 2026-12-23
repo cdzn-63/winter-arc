@@ -242,6 +242,21 @@ h1{font-weight:700}
 .mv .mva{animation:mvA 2.6s ease-in-out infinite}.mv .mvb{animation:mvB 2.6s ease-in-out infinite}.mv.still .mva{animation:none}
 @keyframes mvA{0%,38%{opacity:1}50%,88%{opacity:.12}100%{opacity:1}}@keyframes mvB{0%,38%{opacity:.12}50%,88%{opacity:1}100%{opacity:.12}}
 @media (prefers-reduced-motion:reduce){.mv .mva{animation:none;opacity:.25}.mv .mvb{animation:none}}
+@keyframes cin{from{opacity:0;transform:translateY(14px) scale(.985)}}
+@keyframes ringin{from{stroke-dasharray:0 260}}
+@keyframes growx{from{width:0}}@keyframes growy{from{height:0}}
+@keyframes fadein{from{opacity:0}}
+#app.enter>*>.card,#app.enter>.card,#app.enter>section,#app.enter .rv-row{animation:cin .45s cubic-bezier(.2,.8,.2,1) both}
+#app.enter>*:nth-child(2),#app.enter>*>.card:nth-child(2){animation-delay:.05s}#app.enter>*:nth-child(3),#app.enter>*>.card:nth-child(3){animation-delay:.1s}
+#app.enter>*:nth-child(4),#app.enter>*>.card:nth-child(4){animation-delay:.15s}#app.enter>*:nth-child(5),#app.enter>*>.card:nth-child(5){animation-delay:.2s}
+#app.enter>*:nth-child(n+6),#app.enter>*>.card:nth-child(n+6){animation-delay:.25s}
+#app.enter .ring circle+circle{animation:ringin 1s cubic-bezier(.3,.8,.3,1) .15s both}
+#app.enter .bar i{animation:growx .9s cubic-bezier(.3,.8,.3,1) .2s both}
+#app.enter .vt i{animation:growy .8s cubic-bezier(.3,.8,.3,1) .2s both}
+#app.enter .mb i{animation:growx .8s cubic-bezier(.3,.8,.3,1) .2s both}
+.btn,.pill,.chip,.qz-o,.dt,[data-a="exo"],[data-a="tpled"]{transition:transform .15s cubic-bezier(.3,.7,.4,1)}
+.btn:active,.pill:active,.chip:active,.qz-o:active,[data-a="exo"]:active,[data-a="tpled"]:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){#app.enter *{animation:none!important}.btn:active,.pill:active,.chip:active,.qz-o:active{transform:none}}
 .bmap{display:flex;justify-content:center;gap:28px;margin:2px 0 12px}.bmap figure{margin:0;text-align:center}.bmap svg{height:210px;display:block}.bmap figcaption{font-size:12px;color:var(--mu);margin-top:4px}
 </style>
 </head>
@@ -1133,8 +1148,9 @@ async function doImport(O,merge){
 }
 
 /* ---------- render ---------- */
+let lastVK='',enterT;
 function render(){
-  const m=$('#app');
+  const m=$('#app');{const vk=mode+'|'+tab+'|'+sub;if(vk!==lastVK){lastVK=vk;m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');clearTimeout(enterT);enterT=setTimeout(()=>m.classList.remove('enter'),1400)}}
   if(mode!=='ok'){$('#nav').hidden=true;
     m.innerHTML=mode==='load'?'<p class="gate mu">Chargement de tes données…</p>':mode==='err'?'<section class="card g gate"><h2>Lecture impossible</h2><p class="mu" style="margin-top:8px">Tes données n’ont pas pu être chargées. Rien n’a été modifié : recharge la page dans un instant.</p></section>':mode==='anon'?'<section class="card g gate"><h2>Connecte-toi</h2><p class="mu" style="margin-top:8px">Ouvre cette page connecté à ton compte Claude pour retrouver tes données.</p></section>':mode==='importing'?'<section class="card g gate"><span class="spin"></span><h2 style="margin-top:12px">Import de tes données…</h2><p class="mu" id="ip" style="margin-top:6px"></p></section>':SA?onboardV():
     `<section style="padding-top:12vh;text-align:center"><h1 style="font-size:44px;letter-spacing:-1px" aria-label="GoPeak"><svg viewBox="0 0 256 110" width="1.84em" height=".79em" aria-hidden="true" style="vertical-align:-.06em;margin-right:.14em"><rect x="60" y="44" width="96" height="22" rx="11" fill="currentColor"/><path d="M100 16 A42 42 0 1 0 104 84 L104 66" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="55" r="40" fill="none" stroke="currentColor" stroke-width="18"/></svg><span class="pk">PEAK</span></h1><p class="mu" style="margin:8px 0 26px">Ta transformation, au même endroit.</p></section><section class="card g gate"><h2>Récupère tes données</h2><p class="mu" style="margin-top:8px">Tes séances, pesées, habitudes et repas de l’ancien site, enregistrés le 15 décembre.</p><button class="btn w" data-a="seed">Importer mes données</button><label class="lnk" style="display:inline-flex;align-items:center;margin-top:8px;cursor:pointer">Choisir un autre fichier JSON<input type="file" accept="application/json,.json" id="imp" hidden></label></section>`;
