@@ -647,23 +647,63 @@ const MV={
  crunch:{eq:'',
   A:{h:[94,79],n:[87,80],p:[60,80],k:[46,68],a:[34,82],e:[80,78],w:[73,77]},
   B:{h:[88,63],n:[83,69],p:[60,80],k:[46,68],a:[34,82],e:[78,64],w:[72,70]}},
+ incline:{eq:'<path d="M46 66 L78 38 L81 41 L49 69 Z"/><rect x="34" y="64" width="16" height="4" rx="2"/><rect x="46" y="68" width="4" height="18"/>',w:1,
+  A:{h:[79,36],n:[73,43],p:[50,62],k:[36,60],a:[32,86],e:[64,53],w:[71,43]},
+  B:{h:[79,36],n:[73,43],p:[50,62],k:[36,60],a:[32,86],e:[76,30],w:[78,17]}},
+ frontraise:{eq:'',w:1,
+  A:P_({e:[61,38],w:[62,51]}),
+  B:P_({e:[74,26],w:[87,27]})},
+ legpress:{eq:'<path d="M20 40 L28 35 L48 65 L43 71 Z"/><rect x="40" y="68" width="14" height="4" rx="2"/><rect x="45" y="72" width="4" height="14"/>',plate:1,
+  A:{h:[27,37],n:[32,45],p:[46,66],k:[59,49],a:[69,64],e:[38,58],w:[46,66]},
+  B:{h:[27,37],n:[32,45],p:[46,66],k:[65,58],a:[84,53],e:[38,58],w:[46,66]}},
+ legraise:{eq:'<rect x="47" y="16" width="5" height="42" rx="2"/><rect x="58" y="38" width="22" height="4" rx="2"/><rect x="47" y="58" width="5" height="28"/>',
+  A:{h:[57,13],n:[56,21],p:[56,49],k:[57,66],a:[56,82],e:[64,36],w:[77,36]},
+  B:{h:[57,13],n:[56,21],p:[56,49],k:[72,47],a:[89,47],e:[64,36],w:[77,36]}},
+ cablerow:{eq:'<rect x="32" y="74" width="22" height="4" rx="2"/><rect x="40" y="78" width="4" height="8"/><rect x="80" y="60" width="4" height="22" rx="2"/>',cable:[104,54],
+  A:{h:[52,38],n:[50,46],p:[46,72],k:[62,64],a:[79,72],e:[63,49],w:[76,51]},
+  B:{h:[49,38],n:[48,46],p:[46,72],k:[62,64],a:[79,72],e:[37,54],w:[50,57]}},
+ ohtri:{eq:'',cable:[40,86],
+  A:P_({e:[63,11],w:[53,18]}),
+  B:P_({e:[63,11],w:[64,-2]})},
+ machfly:{eq:'<rect x="48" y="56" width="24" height="5" rx="2"/><rect x="57" y="61" width="6" height="25"/><rect x="55" y="18" width="10" height="38" rx="3"/>',front:1,
+  A:{h:[60,19],n:[60,27],p:[60,54],s:[53,29],s2:[67,29],e:[40,31],w:[40,17],e2:[80,31],w2:[80,17],k:[53,62],a:[52,84],k2:[67,62],a2:[68,84]},
+  B:{h:[60,19],n:[60,27],p:[60,54],s:[53,29],s2:[67,29],e:[52,34],w:[57,21],e2:[68,34],w2:[63,21],k:[53,62],a:[52,84],k2:[67,62],a2:[68,84]}},
+ revfly:{eq:'<rect x="48" y="56" width="24" height="5" rx="2"/><rect x="57" y="61" width="6" height="25"/>',front:1,w:1,
+  A:{h:[60,19],n:[60,27],p:[60,54],s:[53,29],s2:[67,29],e:[54,34],w:[57,33],e2:[66,34],w2:[63,33],k:[53,62],a:[52,84],k2:[67,62],a2:[68,84]},
+  B:{h:[60,19],n:[60,27],p:[60,54],s:[53,29],s2:[67,29],e:[40,30],w:[27,30],e2:[80,30],w2:[93,30],k:[53,62],a:[52,84],k2:[67,62],a2:[68,84]}},
+ cablefly:{eq:'<rect x="14" y="-8" width="4" height="94" rx="2"/><rect x="102" y="-8" width="4" height="94" rx="2"/>',front:1,w:1,
+  A:{h:[60,17],n:[60,25],p:[60,51],s:[53,27],s2:[67,27],e:[42,22],w:[30,15],e2:[78,22],w2:[90,15],k:[56,68],a:[55,86],k2:[64,68],a2:[65,86]},
+  B:{h:[60,17],n:[60,25],p:[60,51],s:[53,27],s2:[67,27],e:[51,39],w:[57,49],e2:[69,39],w2:[63,49],k:[56,68],a:[55,86],k2:[64,68],a2:[65,86]}},
+ cableflyup:{eq:'<rect x="14" y="-8" width="4" height="94" rx="2"/><rect x="102" y="-8" width="4" height="94" rx="2"/>',front:1,w:1,
+  A:{h:[60,17],n:[60,25],p:[60,51],s:[53,27],s2:[67,27],e:[43,38],w:[33,47],e2:[77,38],w2:[87,47],k:[56,68],a:[55,86],k2:[64,68],a2:[65,86]},
+  B:{h:[60,17],n:[60,25],p:[60,51],s:[53,27],s2:[67,27],e:[51,30],w:[57,20],e2:[69,30],w2:[63,20],k:[56,68],a:[55,86],k2:[64,68],a2:[65,86]}},
+ adductor:{eq:'<rect x="42" y="52" width="36" height="5" rx="2"/><rect x="57" y="57" width="6" height="29"/><rect x="55" y="14" width="10" height="38" rx="3"/>',front:1,
+  A:{h:[60,17],n:[60,25],p:[60,51],s:[53,27],s2:[67,27],e:[49,40],w:[46,52],e2:[71,40],w2:[74,52],k:[43,62],a:[40,84],k2:[77,62],a2:[80,84]},
+  B:{h:[60,17],n:[60,25],p:[60,51],s:[53,27],s2:[67,27],e:[49,40],w:[46,52],e2:[71,40],w2:[74,52],k:[55,62],a:[55,84],k2:[65,62],a2:[65,84]}},
+ forearm:{eq:'<rect x="40" y="64" width="26" height="4" rx="2"/><rect x="44" y="68" width="4" height="18"/>',hd:1,
+  A:{h:[73,36],n:[67,42],p:[50,62],k:[70,62],a:[71,86],e:[70,60],w:[83,60],hd:[87,67]},
+  B:{h:[73,36],n:[67,42],p:[50,62],k:[70,62],a:[71,86],e:[70,60],w:[83,60],hd:[87,52]}},
  plank:{eq:'',
   A:{h:[93,68],n:[86,72],p:[58,73],k:[41,76],a:[24,80],e:[86,84],w:[97,84]},
   B:{h:[93,68],n:[86,72],p:[58,73],k:[41,76],a:[24,80],e:[86,84],w:[97,84]}}
 };
-const MVK=[[['gainage','planche'],'plank'],[['crunch','cruch','abdo','releve de jambe','oblique'],'crunch'],[['mollet','molet'],'calf'],[['fente'],'lunge'],
- [['leg extension','extension jambe','leg ext','extension des jambes'],'legext'],[['leg curl','curl jambe','ischio'],'legcurl'],[['squat','presse','leg press','hack'],'squat'],
- [['souleve','deadlift','roumain'],'deadlift'],[['traction','pull up'],'pullup'],[['tirage vertical','tirage poitrine','pulldown','lat pull','dos a la pullie','dos a la poulie','tirage nuque'],'pulldown'],
- [['rowing','row','tirage horizontal','tirage'],'row'],[['dips'],'dips'],[['pompe'],'pushup'],[['elevation','oiseau','dos fly','reverse fly'],'lateral'],
- [['triceps','barre front','pushdown','kickback','extension'],'triceps'],[['curl','biceps','marteau'],'curl'],
- [['militaire','epaule','arnold','overhead'],'ohp'],[['fly','ecart','pec deck','pull over'],'fly'],[['couche','developpe','bench','incline','pec'],'bench']];
-function mvOf(name){const n=exNorm(name);for(const [ks,t] of MVK)if(ks.some(k=>n.includes(k)))return t;return null}
+const MVK=[[['chaise romaine','releve de jambe','releve jambe'],'legraise'],[['gainage','planche'],'plank'],[['crunch','cruch','abdo','oblique'],'crunch'],[['mollet','molet'],'calf'],[['fente'],'lunge'],
+ [['leg extension','extension jambe','leg ext','extension des jambes'],'legext'],[['leg curl','curl jambe','ischio'],'legcurl'],[['leg press','presse'],'legpress'],[['squat','hack'],'squat'],
+ [['souleve','deadlift','roumain'],'deadlift'],[['adducteur','aducteur'],'adductor'],[['abducteur'],'abductor'],[['avant bras'],'forearm'],
+ [['traction','pull up'],'pullup'],[['tirage vertical','tirage poitrine','pulldown','lat pull','dos a la pullie','dos a la poulie','tirage nuque'],'pulldown'],
+ [['seated row','row poignee','row assis','rowing assis','tirage horizontal'],'cablerow'],[['rowing','row','tirage'],'row'],[['dips'],'dips'],[['pompe'],'pushup'],
+ [['frontale','front raise'],'frontraise'],[['dos fly','reverse fly','oiseau machine'],'revfly'],[['elevation','oiseau'],'lateral'],
+ [['triceps+basse','triceps+unilat','triceps+nuque','triceps+overhead'],'ohtri'],[['triceps','barre front','pushdown','kickback','extension'],'triceps'],[['curl','biceps','marteau'],'curl'],
+ [['militaire','epaule','arnold','overhead'],'ohp'],[['pec fly','pec deck','butterfly'],'machfly'],[['ecart+haute','fly+haute'],'cablefly'],[['ecart+basse','fly+basse'],'cableflyup'],[['ecart+pull','ecart+poul','fly+pull','fly+poul','crossover'],'cablefly'],
+ [['fly','ecart','pull over'],'fly'],[['incline','incliner'],'incline'],[['couche','developpe','bench','pec'],'bench']];
+MV.abductor={eq:MV.adductor.eq,front:1,A:MV.adductor.B,B:MV.adductor.A};
+function mvOf(name){const n=exNorm(name);for(const [ks,t] of MVK)if(ks.some(k=>k.split('+').every(w=>n.includes(w))))return t;return null}
 function mvPose(q,d){const L=(a,b)=>q[a]&&q[b]?`<line x1="${q[a][0]}" y1="${q[a][1]}" x2="${q[b][0]}" y2="${q[b][1]}"/>`:'';
   let s=L('n','p')+L('p','k')+L('k','a')+L(q.k2?'p':'_','k2')+L('k2','a2');
-  s+=q.s?L('n','s')+L('s','e')+L('e','w')+L('n','s2')+L('s2','e2')+L('e2','w2'):L('n','e')+L('e','w');
+  s+=L('w','hd');s+=q.s?L('n','s')+L('s','e')+L('e','w')+L('n','s2')+L('s2','e2')+L('e2','w2'):L('n','e')+L('e','w');
   s+=`<line x1="${q.n[0]}" y1="${q.n[1]}" x2="${(q.n[0]*.4+q.h[0]*.6).toFixed(1)}" y2="${(q.n[1]*.4+q.h[1]*.6).toFixed(1)}"/><circle cx="${q.h[0]}" cy="${q.h[1]}" r="5.5" stroke="none" fill="currentColor"/>`;
   let x='';if(d.w){x+=`<circle cx="${q.w[0]}" cy="${q.w[1]}" r="4.2"/>`;if(q.w2)x+=`<circle cx="${q.w2[0]}" cy="${q.w2[1]}" r="4.2"/>`}
-  if(d.wn)x+=`<circle cx="${q.n[0]-1}" cy="${q.n[1]+1}" r="5"/>`;
+  if(d.hd)x+=`<circle cx="${q.hd[0]}" cy="${q.hd[1]}" r="3.6"/>`;if(d.plate)x+=`<rect x="${q.a[0]+1}" y="${q.a[1]-11}" width="4" height="20" rx="1.5" transform="rotate(-20 ${q.a[0]+3} ${q.a[1]})"/>`;if(d.wn)x+=`<circle cx="${q.n[0]-1}" cy="${q.n[1]+1}" r="5"/>`;
   if(d.bar)x+=`<rect x="${q.w[0]-16}" y="${q.w[1]-1.5}" width="32" height="3" rx="1.5"/><line x1="${q.w[0]}" y1="${q.w[1]}" x2="60" y2="-8" stroke="var(--ac)" stroke-width="1"/>`;
   if(d.cable)x+=`<line x1="${d.cable[0]}" y1="${d.cable[1]}" x2="${q.w[0]}" y2="${q.w[1]}" stroke="var(--ac)" stroke-width="1"/><rect x="${q.w[0]-2.5}" y="${q.w[1]-2.5}" width="5" height="5" rx="1.5"/>`;
   return `<g class="mvf" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">${s}</g><g fill="var(--ac)" stroke="none">${x}</g>`}
