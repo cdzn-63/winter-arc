@@ -236,6 +236,7 @@ h1{font-weight:700}
 .bar i{background:var(--ac3)}.pill.g{background:color-mix(in srgb,var(--ac3) 14%,transparent);color:var(--ac3)}nav button.on{color:var(--ac3)}
 .pds{display:flex;gap:6px;margin:12px 0 4px}.pd{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--sf2);color:var(--mu)}.pd.on{background:var(--ac3);color:var(--bg)}.pg details{margin-top:8px}.pgs{margin-top:12px}.pgs b{display:block;margin-bottom:4px}
 .seg button{font-size:14px;letter-spacing:-.2px;padding:0 4px}
+.exf{margin-top:12px;padding:14px;border-radius:14px;background:var(--sf2)}.exf ol,.exf ul{margin:4px 0 0;padding-left:20px;font-size:15px}.exf li{margin:3px 0}.exh{font-weight:700;font-size:15px;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -370,7 +371,7 @@ let tu=null,tg=null,qzTest=false;
 const TU_S=[
  [null,'👋','Bienvenue sur GoPeak','Petit tour en 30 secondes pour bien démarrer.'],
  ['home','🏠','Accueil','Ton jour du défi, ta séance du jour, ton poids et tes habitudes. Touche un rond pour cocher une habitude.'],
- ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. Dans Programmes, crée tes propres séances (tes exercices, tes jours), ou suis si tu veux un programme tout prêt ou fait sur mesure par l’IA.'],
+ ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. Touche « Fiche » pour voir comment bien faire un exercice. Dans Programmes, crée tes propres séances (tes exercices, tes jours), ou suis si tu veux un programme tout prêt ou fait sur mesure par l’IA.'],
  ['repas','🍽️','Alimentation','Prends ton assiette en photo ou écris ce que tu as mangé : les calories et les protéines sont calculées pour toi.'],
  ['corps','📈','Suivi','Ta courbe de poids, ta progression et tes photos pour voir ton évolution.'],
  ['profil','⚙️','Paramètres','Ton objectif, tes habitudes et le thème clair ou sombre : tout se change ici.'],
@@ -520,6 +521,74 @@ function mineV(){
   ${T_.map(t=>{const d=[1,2,3,4,5,6,0].filter(x=>(S.core.plan||{})[x]===t.name).map(x=>DAYS[x].slice(0,3)).join(', ');return `<button class="li" data-a="tpled" data-v="${t.id}"><span><b>${esc(t.name)}</b><br><span class="mu sm">${t.entries.length} exercices${d?' · '+d:' · pas de jour'}</span></span><span class="mu">›</span></button>`}).join('')}
   <button class="pill g" style="width:100%;margin-top:10px" data-a="tplnew">+ Nouvelle séance</button>${pr?'<button class="lnk" style="margin-top:10px" data-a="progstop">Arrêter le programme</button>':''}</section>`;
 }
+/* ---------- fiches d'exercices ---------- */
+const EXI=[
+ [['incline','couche'],'Haut des pectoraux, épaules avant, triceps',['Banc incliné à 30-45°, omoplates serrées et collées au banc.','Descends la barre ou les haltères vers le haut de la poitrine.','Pousse vers le haut sans verrouiller les coudes.'],['Banc trop incliné : ça devient un exercice d’épaules.','Décoller les fesses du banc.']],
+ [['incline','halteres'],'Haut des pectoraux, épaules avant, triceps',['Banc incliné à 30-45°, haltères au-dessus des épaules.','Descends lentement, coudes à 45° du buste.','Pousse en rapprochant légèrement les haltères en haut.'],['Banc trop incliné.','Descendre trop vite sans contrôle.']],
+ [['incline'],'Haut des pectoraux, épaules avant, triceps',['Banc incliné à 30-45°, omoplates serrées.','Descends la charge vers le haut de la poitrine.','Pousse vers le haut sans verrouiller les coudes.'],['Banc trop incliné.','Décoller les fesses du banc.']],
+ [['couche'],'Pectoraux, épaules avant, triceps',['Allongé, omoplates serrées, pieds bien à plat.','Descends la barre au milieu de la poitrine, coudes à 45°.','Pousse vers le haut en gardant le dos légèrement cambré.'],['Faire rebondir la barre sur la poitrine.','Coudes trop écartés (à 90°), mauvais pour les épaules.']],
+ [['developpe','sol'],'Pectoraux, triceps',['Allongé au sol, haltères au-dessus de la poitrine.','Descends jusqu’à ce que les coudes touchent le sol.','Pousse vers le haut en contrôlant.'],['Laisser tomber les coudes au sol.','Cambrer fort le dos.']],
+ [['pec fly'],'Pectoraux',['Assis à la machine, bras légèrement fléchis.','Ramène les bras devant toi en serrant les pectoraux.','Reviens lentement en sentant l’étirement.'],['Pousser avec les bras au lieu de serrer.','Aller trop loin en arrière.']],
+ [['ecart'],'Pectoraux',['Bras légèrement fléchis, buste stable.','Ouvre les bras en arc de cercle jusqu’à sentir l’étirement.','Referme en serrant les pectoraux.'],['Plier puis tendre les coudes (ça devient un développé).','Charge trop lourde.']],
+ [['dips'],'Pectoraux bas, triceps',['Bras tendus, buste légèrement penché en avant.','Descends jusqu’à avoir les coudes à 90°.','Remonte en poussant fort.'],['Descendre trop bas : mauvais pour les épaules.','Balancer les jambes.']],
+ [['pompes','diamant'],'Triceps, pectoraux',['Mains rapprochées sous la poitrine, index et pouces qui se touchent.','Descends en gardant le corps gainé.','Pousse en gardant les coudes près du corps.'],['Fesses en l’air ou dos creusé.','Amplitude trop courte.']],
+ [['pompes'],'Pectoraux, épaules avant, triceps',['Mains un peu plus larges que les épaules, corps bien droit.','Descends la poitrine près du sol, coudes à 45°.','Pousse en gardant le gainage.'],['Dos creusé ou fesses en l’air.','Descendre à moitié.']],
+ [['militaire'],'Épaules, triceps',['Debout ou assis, barre au niveau des clavicules.','Pousse au-dessus de la tête en serrant les abdos.','Redescends lentement aux clavicules.'],['Cambrer fort le bas du dos.','Pousser la barre devant le visage au lieu de au-dessus.']],
+ [['epaules','halteres'],'Épaules, triceps',['Assis dos droit, haltères à hauteur des oreilles.','Pousse au-dessus de la tête sans claquer les haltères.','Redescends lentement.'],['Cambrer le dos.','Descendre trop peu.']],
+ [['elevation','frontale'],'Épaules avant',['Debout, haltères ou poulie devant les cuisses.','Monte bras presque tendus jusqu’à hauteur des épaules.','Redescends lentement.'],['Se balancer pour monter.','Monter plus haut que les épaules.']],
+ [['elevation'],'Épaules (faisceau latéral)',['Debout, légère flexion des coudes.','Monte les bras sur les côtés jusqu’à hauteur des épaules.','Redescends lentement, sans laisser tomber.'],['Hausser les épaules (trapèzes).','Prendre de l’élan avec le buste.']],
+ [['traction'],'Dos (grand dorsal), biceps',['Mains un peu plus larges que les épaules, bras tendus.','Tire en amenant la poitrine vers la barre, omoplates serrées.','Redescends jusqu’en bas en contrôlant.'],['Demi-répétitions.','Se balancer.']],
+ [['tirage','vertical'],'Dos (grand dorsal), biceps',['Assis, cuisses calées, bras tendus.','Tire la barre vers le haut de la poitrine, buste légèrement penché.','Remonte lentement jusqu’à bras tendus.'],['Tirer derrière la nuque.','Se pencher trop en arrière.']],
+ [['rowing','inverse'],'Dos, biceps',['Allongé sous une table solide, mains sur le bord.','Tire la poitrine vers la table, corps gainé.','Redescends en contrôlant.'],['Bassin qui tombe.','Table pas assez solide : vérifie avant.']],
+ [['rowing'],'Dos (milieu, grand dorsal), biceps',['Buste penché, dos bien droit, genoux fléchis.','Tire vers le bas du ventre en serrant les omoplates.','Redescends lentement.'],['Dos arrondi.','Se relever pour tricher.']],
+ [['seated row'],'Dos (milieu), biceps',['Assis, dos droit, bras tendus.','Tire la poignée vers le ventre en serrant les omoplates.','Reviens lentement sans arrondir le dos.'],['Se pencher d’avant en arrière.','Hausser les épaules.']],
+ [['row'],'Dos, biceps',['Dos droit, buste stable.','Tire en serrant les omoplates.','Reviens lentement.'],['Dos arrondi.','Tirer avec les bras seulement.']],
+ [['pull over'],'Grand dorsal, pectoraux',['Allongé, haltère ou barre au-dessus de la poitrine, bras presque tendus.','Descends derrière la tête en arc de cercle.','Ramène au-dessus de la poitrine.'],['Plier beaucoup les coudes.','Descendre trop loin.']],
+ [['souleve','roumain'],'Ischios, fessiers, bas du dos',['Debout, charge devant les cuisses, genoux légèrement fléchis.','Descends en poussant les fesses en arrière, dos droit.','Remonte en serrant les fessiers.'],['Dos arrondi.','Plier trop les genoux (ça devient un squat).']],
+ [['souleve'],'Dos, fessiers, ischios',['Barre au-dessus du milieu des pieds, dos droit.','Pousse dans le sol et redresse-toi en gardant la barre contre les jambes.','Redescends en contrôlant.'],['Dos arrondi : danger.','Barre loin du corps.']],
+ [['superman'],'Bas du dos, fessiers',['Allongé sur le ventre, bras devant.','Lève bras et jambes en même temps, regard vers le sol.','Tiens 1 à 2 secondes et redescends.'],['Lever la tête vers le haut.','Aller trop vite.']],
+ [['avant bras'],'Avant-bras',['Avant-bras posés, poignets dans le vide.','Monte la charge avec les poignets.','Redescends lentement.'],['Charge trop lourde.','Utiliser les bras.']],
+ [['curl','marteau'],'Biceps, avant-bras',['Debout, haltères en prise neutre (pouces vers le haut).','Monte en gardant les coudes collés au corps.','Redescends lentement.'],['Balancer le buste.','Décoller les coudes.']],
+ [['curl','jambe'],'Ischios',['Machine réglée, genoux dans l’axe.','Ramène les talons vers les fesses.','Reviens lentement.'],['Décoller les hanches.','Aller trop vite.']],
+ [['leg curl'],'Ischios',['Machine réglée, genoux dans l’axe.','Ramène les talons vers les fesses.','Reviens lentement.'],['Décoller les hanches.','Aller trop vite.']],
+ [['curl'],'Biceps',['Debout, coudes collés au corps.','Monte la charge en contractant les biceps.','Redescends lentement jusqu’à bras tendus.'],['Balancer le buste.','Ne pas descendre complètement.']],
+ [['triceps'],'Triceps',['Coudes fixes près du corps.','Tends les bras complètement.','Reviens lentement.'],['Coudes qui bougent.','Pencher le buste pour tricher.']],
+ [['squat','bulgare'],'Quadriceps, fessiers',['Pied arrière posé sur un banc ou une chaise.','Descends le genou arrière vers le sol, buste droit.','Remonte en poussant sur le pied avant.'],['Genou avant qui rentre vers l’intérieur.','Pied avant trop près du banc.']],
+ [['goblet'],'Quadriceps, fessiers',['Haltère tenu contre la poitrine, pieds largeur d’épaules.','Descends entre les genoux, dos droit.','Remonte en poussant dans les talons.'],['Talons qui décollent.','Dos arrondi.']],
+ [['squat'],'Quadriceps, fessiers',['Pieds largeur d’épaules, pointes un peu ouvertes.','Descends les fesses en arrière, cuisses au moins parallèles au sol.','Remonte en poussant dans les talons.'],['Genoux qui rentrent vers l’intérieur.','Dos arrondi ou talons qui décollent.']],
+ [['presse'],'Quadriceps, fessiers',['Dos bien collé au dossier, pieds largeur d’épaules.','Descends jusqu’à avoir les genoux à 90°.','Pousse sans verrouiller les genoux.'],['Bas du dos qui décolle.','Verrouiller les genoux en haut.']],
+ [['leg press'],'Quadriceps, fessiers',['Dos bien collé au dossier, pieds largeur d’épaules.','Descends jusqu’à avoir les genoux à 90°.','Pousse sans verrouiller les genoux.'],['Bas du dos qui décolle.','Verrouiller les genoux en haut.']],
+ [['extension'],'Quadriceps',['Assis, genoux alignés avec l’axe de la machine.','Tends les jambes complètement.','Redescends lentement.'],['Donner des à-coups.','Charge trop lourde.']],
+ [['fente'],'Quadriceps, fessiers',['Grand pas en avant, buste droit.','Descends le genou arrière près du sol.','Pousse sur le pied avant pour remonter.'],['Genou avant qui dépasse beaucoup les orteils.','Buste penché en avant.']],
+ [['pont','fessier'],'Fessiers, ischios',['Allongé sur le dos, pieds à plat, genoux fléchis.','Monte le bassin en serrant les fessiers.','Tiens 1 seconde et redescends.'],['Cambrer le bas du dos.','Pousser avec les orteils.']],
+ [['adducteur'],'Adducteurs (intérieur des cuisses)',['Assis, dos collé au dossier.','Serre les jambes ensemble.','Reviens lentement.'],['Donner des à-coups.','Charge trop lourde.']],
+ [['aducteur'],'Adducteurs (intérieur des cuisses)',['Assis, dos collé au dossier.','Serre les jambes ensemble.','Reviens lentement.'],['Donner des à-coups.','Charge trop lourde.']],
+ [['abducteur'],'Fessiers (moyen fessier)',['Assis, dos collé au dossier.','Écarte les jambes.','Reviens lentement.'],['Donner des à-coups.','Se pencher en avant.']],
+ [['mollet'],'Mollets',['Debout, l’avant du pied sur une marche.','Monte sur la pointe des pieds le plus haut possible.','Redescends talons sous la marche.'],['Amplitude trop courte.','Rebondir en bas.']],
+ [['molet'],'Mollets',['Debout, l’avant du pied sur une marche.','Monte sur la pointe des pieds le plus haut possible.','Redescends talons sous la marche.'],['Amplitude trop courte.','Rebondir en bas.']],
+ [['gainage'],'Abdos, tout le tronc',['Sur les avant-bras et les pointes de pieds.','Corps bien droit de la tête aux talons, abdos et fessiers serrés.','Respire calmement et tiens.'],['Fesses trop hautes ou bassin qui tombe.','Bloquer la respiration.']],
+ [['mountain'],'Abdos, cardio',['En position de pompe, bras tendus.','Ramène un genou vers la poitrine, puis l’autre, vite.','Garde les hanches basses.'],['Fesses en l’air.','Mains trop en avant.']],
+ [['releve','jambe'],'Abdos (bas)',['Suspendu ou allongé, jambes tendues.','Monte les jambes en enroulant le bassin.','Redescends lentement.'],['Se balancer.','Cambrer le dos.']],
+ [['oblique'],'Obliques',['Buste stable, abdos serrés.','Tourne ou penche le buste sur le côté.','Reviens lentement et change de côté.'],['Aller trop vite.','Tirer avec la nuque.']],
+ [['crunch'],'Abdos',['Allongé, genoux fléchis, mains près des tempes.','Enroule le haut du dos en soufflant.','Redescends lentement.'],['Tirer sur la nuque.','Décoller le bas du dos.']],
+ [['cruch'],'Abdos',['Allongé, genoux fléchis, mains près des tempes.','Enroule le haut du dos en soufflant.','Redescends lentement.'],['Tirer sur la nuque.','Décoller le bas du dos.']],
+ [['squats'],'Quadriceps, fessiers',['Pieds largeur d’épaules.','Descends les fesses en arrière.','Remonte en poussant dans les talons.'],['Genoux qui rentrent.','Talons qui décollent.']],
+ [['dos'],'Dos',['Dos droit, poitrine sortie.','Tire en serrant les omoplates.','Reviens lentement.'],['Dos arrondi.','Tirer avec les bras seulement.']]
+];
+const exNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-_]/g,' ');
+function exInfo(x){if(x.info&&x.info.s)return x.info;const n=exNorm(x.name);const r=EXI.find(([k])=>k.every(w=>n.includes(w)));return r?{m:r[1],s:r[2],e:r[3]}:null}
+function exInfoH(x){const f=exInfo(x);
+  if(!f)return `<section class="exf"><p class="mu sm">Pas encore de fiche pour cet exercice.</p><button class="pill g" style="width:100%;margin-top:8px" data-a="exai" data-v="${esc(x.id)}" ${busyAI?'disabled':''}>${busyAI?'Création…':'Créer la fiche avec l’IA'}</button></section>`;
+  return `<section class="exf"><p class="sm"><b>Muscles :</b> ${esc(f.m)}</p><p class="exh">Comment faire</p><ol>${f.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p class="exh">À éviter</p><ul>${f.e.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`}
+async function exAI(id){
+  const x=exById(id);if(!x)return;if(!sample){aiErr({code:'na'});return}
+  busyAI=true;exSheet(id);
+  try{const r=await sample.json(`Tu es coach de musculation. Fiche courte en français pour l’exercice « ${x.name.slice(0,60)} ». Réponds uniquement en JSON : {"m":"muscles travaillés, courts, séparés par des virgules","s":["3 étapes d’exécution, une phrase chacune"],"e":["2 erreurs fréquentes à éviter"]}`,{modelTier:'default'});
+    if(!r||!Array.isArray(r.s)||!r.s.length)throw {code:'parse'};
+    x.info={m:String(r.m||'').slice(0,120),s:r.s.slice(0,5).map(t=>String(t).slice(0,200)),e:(Array.isArray(r.e)?r.e:[]).slice(0,3).map(t=>String(t).slice(0,200))};saveCore();
+  }catch(e){aiErr(e)}
+  busyAI=false;exSheet(id);
+}
 /* ---------- views ---------- */
 function ringSvg(p,label,sub){const R=40,C=2*Math.PI*R;return `<svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="${R}" stroke="var(--ln)"/><circle cx="48" cy="48" r="${R}" stroke="url(#rg)" stroke-linecap="round" stroke-dasharray="${C*Math.min(1,Math.max(0,p))} ${C}" transform="rotate(-90 48 48)"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#ff3b30"/><stop offset="1" stop-color="#ff3b30"/></linearGradient></defs><text x="48" y="${sub?47:54}" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">${label}</text>${sub?`<text x="48" y="64" text-anchor="middle" font-size="11" fill="var(--mu)">${sub}</text>`:''}</svg>`}
 
@@ -581,7 +650,7 @@ function draftV(){
       else{const rec=Math.max(0,...hist(e.exerciseId).filter(z=>z.s.id!==d.editId).map(z=>eMax(z.e)));info=`Dernière fois (${esc(F(pv.s.date,{day:'numeric',month:'short'}))}) : ${esc(work(pv.e).map(x=>setLab(pv.e,x)).join(', '))} · record ${kg(rec)}`}
     }
     const today=ld?e.sets.filter(x=>x.done).reduce((n,x)=>n+(+String(x.r).replace(',','.')||0),0):0;
-    return `<section class="card g"><div class="row"><h3>${esc(e.name)}</h3><button class="lnk dng" data-a="rmen" data-i="${i}">Retirer</button></div><p class="mu sm" style="margin-top:4px">${ld?'<span class="tag">4 lentes · 6 demi · max</span> ':''}${info}</p>${e.mode!=='unilateral'?`<button class="tg ${e.loadMode==='per_side'?'on':''}" data-a="lmode" data-i="${i}" aria-pressed="${e.loadMode==='per_side'}">${e.loadMode==='per_side'?'✓ ':''}Poids par côté</button>`:''}${hint?`<p class="hint">${hint}${ld&&today?` Aujourd’hui : <b>${today}</b>.`:''}</p>`:''}`+
+    return `<section class="card g"><div class="row"><h3>${esc(e.name)}</h3><span class="row" style="gap:4px;flex:none"><button class="lnk" data-a="exo" data-v="${esc(e.exerciseId)}" aria-label="Fiche de l’exercice">Fiche</button><button class="lnk dng" data-a="rmen" data-i="${i}">Retirer</button></span></div><p class="mu sm" style="margin-top:4px">${ld?'<span class="tag">4 lentes · 6 demi · max</span> ':''}${info}</p>${e.mode!=='unilateral'?`<button class="tg ${e.loadMode==='per_side'?'on':''}" data-a="lmode" data-i="${i}" aria-pressed="${e.loadMode==='per_side'}">${e.loadMode==='per_side'?'✓ ':''}Poids par côté</button>`:''}${hint?`<p class="hint">${hint}${ld&&today?` Aujourd’hui : <b>${today}</b>.`:''}</p>`:''}`+
       e.sets.map((x,j)=>setRow(e,x,i,j,ld)).join('')+`<div class="row"><button class="lnk" data-a="addset" data-i="${i}">+ Ajouter une série</button>${e.mode!=='unilateral'&&e.sets.length?`<button class="lnk" data-a="adddrop" data-i="${i}">+ Dégressive</button>`:''}</div></section>`;
   }).join('');
   h+=pickV();
@@ -667,7 +736,7 @@ function sesSheet(id){
 function exSheet(id){
   const x=exById(id);if(!x)return;const h=hist(id),lh=h.filter(z=>ldmTot(z.e));
   const useL=x.ldm&&lh.length>=2,v=useL?lh.map(z=>ldmScore(z.e)):h.map(z=>eMax(z.e)),rec=Math.max(0,...h.map(z=>eMax(z.e)));
-  sheet(`<h2>${esc(x.name)}</h2><p class="mu sm">${esc(x.muscle||'')}${h.length?` · ${h.length} séances · record ${kg(rec)}`:''}</p>
+  sheet(`<h2>${esc(x.name)}</h2><p class="mu sm">${esc(x.muscle||'')}${h.length?` · ${h.length} séances · record ${kg(rec)}`:''}</p>${exInfoH(x)}
 <p class="mu sm" style="margin-top:12px">${useL?'Score 4·6·max (charge × reps max)':'Charge max par séance'}</p>${lchart(v.slice(-20))}
 <label class="row" style="min-height:48px;margin-top:8px"><span>Méthode 4 lentes · 6 demi · max</span><input type="checkbox" data-ex="${esc(id)}" data-k="ldm" ${x.ldm?'checked':''} style="width:24px;height:24px;accent-color:var(--ac)"></label>
 <div class="grid2"><label class="f">Écart entre plaques (kg)<input data-ex="${esc(id)}" data-k="inc" inputmode="decimal" placeholder="facultatif" value="${esc(x.inc||'')}"></label><label class="f">Unilatéral<select data-ex="${esc(id)}" data-k="mode"><option value="bilateral" ${x.mode!=='unilateral'?'selected':''}>Non</option><option value="unilateral" ${x.mode==='unilateral'?'selected':''}>Oui (G/D)</option></select></label></div>
@@ -957,6 +1026,7 @@ document.addEventListener('click',async e=>{
     draft={editId:s.id,title:s.title,date:s.date,notes:s.notes||'',entries:s.entries.map(e=>({exerciseId:e.exerciseId,name:e.name,mode:e.mode,loadMode:e.loadMode,sets:e.sets.map(x=>e.mode==='unilateral'?{lw:x.leftWeight??x.weight,lr:x.leftReps??x.reps,rw:x.rightWeight??x.weight,rr:x.rightReps??x.reps,done:x.completed!==false}:{w:x.weight,r:x.reps,dr:(x.drops||[]).map(z=>({w:z.weight,r:z.reps})),done:x.completed!==false})}))};
     close();tab='muscu';saveDraft();scrollTo(0,0)}
   else if(a==='exo'){exSheet(v);return}
+  else if(a==='exai'){exAI(v);return}
   else if(a==='done'){const x=draft.entries[b.dataset.i].sets[b.dataset.s];x.done=!x.done;if(x.done&&!draft.editId)startRest();saveDraft()}
   else if(a==='addset'){const en=draft.entries[b.dataset.i],l=en.sets.at(-1)||{w:'',r:''};en.sets.push({...l,dr:[],done:false});saveDraft()}
   else if(a==='adddrop'){const en=draft.entries[b.dataset.i],x=en.sets.at(-1);if(!x)return;x.dr=x.dr||[];const l=x.dr.at(-1);const w=n(l?l.w:x.w);x.dr.push({w:w>0?String(Math.round(w*0.8*2)/2).replace('.',','):'',r:''});saveDraft()}
