@@ -237,6 +237,7 @@ h1{font-weight:700}
 .pds{display:flex;gap:6px;margin:12px 0 4px}.pd{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--sf2);color:var(--mu)}.pd.on{background:var(--ac3);color:var(--bg)}.pg details{margin-top:8px}.pgs{margin-top:12px}.pgs b{display:block;margin-bottom:4px}
 .seg button{font-size:14px;letter-spacing:-.2px;padding:0 4px}
 .exf{margin-top:12px;padding:14px;border-radius:14px;background:var(--sf2)}.exf ol,.exf ul{margin:4px 0 0;padding-left:20px;font-size:15px}.exf li{margin:3px 0}.exh{font-weight:700;font-size:15px;margin:10px 0 0}
+.rv{font-weight:700;white-space:nowrap}.vb{display:flex;gap:6px;align-items:flex-end}.vc{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}.vc span{font-size:11px;color:var(--mu)}.vt{width:100%;height:110px;display:flex;align-items:flex-end;background:var(--sf2);border-radius:8px;overflow:hidden}.vt i{display:block;width:100%;background:var(--ac3);border-radius:8px 8px 0 0}.mb{display:grid;grid-template-columns:110px 1fr 30px;gap:10px;align-items:center;margin:8px 0;font-size:15px}.mb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mb b{text-align:right}.mt{height:10px;border-radius:5px;background:var(--sf2);overflow:hidden}.mt i{display:block;height:100%;background:var(--ac3);border-radius:5px}
 </style>
 </head>
 <body>
@@ -373,7 +374,7 @@ const TU_S=[
  ['home','🏠','Accueil','Ton jour du défi, ta séance du jour, ton poids et tes habitudes. Touche un rond pour cocher une habitude.'],
  ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. Touche « Fiche » pour voir comment bien faire un exercice. Dans Programmes, crée tes propres séances (tes exercices, tes jours), ou suis si tu veux un programme tout prêt ou fait sur mesure par l’IA.'],
  ['repas','🍽️','Alimentation','Prends ton assiette en photo ou écris ce que tu as mangé : les calories et les protéines sont calculées pour toi.'],
- ['corps','📈','Suivi','Ta courbe de poids, ta progression et tes photos pour voir ton évolution.'],
+ ['corps','📈','Suivi','Ta courbe de poids, tes records, ton volume d’entraînement par semaine et par muscle, et tes photos pour voir ton évolution.'],
  ['profil','⚙️','Paramètres','Ton objectif, tes habitudes et le thème clair ou sombre : tout se change ici.'],
  [null,'🎯','Fixons tes objectifs','Quelques réglages rapides pour que tes habitudes collent à ta vie.']
 ];
@@ -589,6 +590,28 @@ async function exAI(id){
   }catch(e){aiErr(e)}
   busyAI=false;exSheet(id);
 }
+/* ---------- records et progression ---------- */
+const sW=x=>Math.max(x.weight||0,x.leftWeight||0,x.rightWeight||0);
+const MG=[['avant bras','Avant-bras'],['pec','Pectoraux'],['triceps','Triceps'],['biceps','Biceps'],['epaul','Épaules'],['deltoid','Épaules'],['dos','Dos'],['dorsal','Dos'],['trap','Dos'],['lomb','Dos'],['abdo','Abdos'],['oblique','Abdos'],['tronc','Abdos'],['quadri','Jambes'],['ischio','Jambes'],['fess','Jambes'],['mollet','Jambes'],['jambe','Jambes'],['cuisse','Jambes'],['adduct','Jambes'],['abduct','Jambes']];
+function mGroup(x){if(!x)return 'Autre';for(const t of [x.muscle,exInfo(x)?.m]){const n=exNorm(t);if(!n)continue;const g=MG.find(([k])=>n.includes(k));if(g)return g[1]}return 'Autre'}
+function recV(){
+  const ses=[...S.sessions].sort(byDate);if(!ses.length)return `<section class="card g"><h2>Muscu</h2><p class="mu sm" style="margin-top:6px">Tes records et ta progression apparaîtront ici après ta première séance.</p></section>`;
+  const t=T(),best={};
+  for(const s of ses)for(const e of s.entries)for(const x of work(e)){const w=sW(x);if(!w)continue;const b=best[e.exerciseId];if(!b||w>b.w||(w===b.w&&(x.reps||0)>b.r))best[e.exerciseId]={w,r:x.reps||0,d:s.date,last:s.date};if(best[e.exerciseId])best[e.exerciseId].last=s.date}
+  const recs=Object.entries(best).map(([id,b])=>({id,x:exById(id),...b})).filter(r=>r.x).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,6);
+  const wk=[];for(let i=7;i>=0;i--){const m=add(mon(t),-7*i);wk.push({m,v:0,n:0})}
+  for(const s of ses){const k=wk.find(w=>s.date>=w.m&&s.date<add(w.m,7));if(!k)continue;k.n++;for(const e of s.entries)for(const x of work(e))k.v+=sW(x)*(x.reps||0)*(e.loadMode==='per_side'?2:1)}
+  const mx=Math.max(1,...wk.map(w=>w.v));
+  const mus={};for(const s of ses){if(diff(s.date,t)>28)continue;for(const e of s.entries){const m=mGroup(exById(e.exerciseId));mus[m]=(mus[m]||0)+work(e).length}}
+  const ml=Object.entries(mus).sort((a,b)=>b[1]-a[1]).slice(0,8),mm=Math.max(1,...ml.map(x=>x[1]));
+  const month=ses.filter(s=>diff(s.date,t)<=30).length,newPR=recs.filter(r=>diff(r.d,t)<=7).length;
+  let h=`<section class="card g"><h2>Derniers records</h2><p class="mu sm" style="margin:4px 0 6px">${ses.length} séances au total · ${month} ces 30 derniers jours${newPR?` · ${newPR} nouveau${newPR>1?'x':''} record${newPR>1?'s':''} cette semaine`:''}</p>
+  ${recs.map(r=>`<button class="li" data-a="exo" data-v="${esc(r.id)}"><span><b>${esc(r.x.name)}</b><br><span class="mu sm">${esc(F(r.d,{day:'numeric',month:'short'}))}${diff(r.d,t)<=7?' · <span style="color:var(--ac);font-weight:700">Nouveau</span>':''}</span></span><span class="rv">${num(r.w)} kg${r.r?` <span class="mu">× ${r.r}</span>`:''}</span></button>`).join('')}</section>`;
+  h+=`<section class="card g"><h2>Volume par semaine</h2><p class="mu sm" style="margin:4px 0 12px">Charge totale soulevée (kg × répétitions). Cette semaine : <b>${num(Math.round(wk.at(-1).v/100)/10)} t</b> en ${wk.at(-1).n} séance${wk.at(-1).n>1?'s':''}.</p>
+  <div class="vb">${wk.map((w,i)=>`<div class="vc"><div class="vt"><i style="height:${Math.round(w.v/mx*100)}%;${i===7?'background:var(--ac)':''}"></i></div><span>${esc(F(w.m,{day:'numeric',month:'numeric'}))}</span></div>`).join('')}</div></section>`;
+  if(ml.length)h+=`<section class="card g"><h2>Séries par muscle</h2><p class="mu sm" style="margin:4px 0 10px">Ces 4 dernières semaines.</p>${ml.map(([m,n])=>`<div class="mb"><span>${esc(m)}</span><div class="mt"><i style="width:${Math.round(n/mm*100)}%"></i></div><b>${n}</b></div>`).join('')}</section>`;
+  return h;
+}
 /* ---------- views ---------- */
 function ringSvg(p,label,sub){const R=40,C=2*Math.PI*R;return `<svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="${R}" stroke="var(--ln)"/><circle cx="48" cy="48" r="${R}" stroke="url(#rg)" stroke-linecap="round" stroke-dasharray="${C*Math.min(1,Math.max(0,p))} ${C}" transform="rotate(-90 48 48)"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#ff3b30"/><stop offset="1" stop-color="#ff3b30"/></linearGradient></defs><text x="48" y="${sub?47:54}" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">${label}</text>${sub?`<text x="48" y="64" text-anchor="middle" font-size="11" fill="var(--mu)">${sub}</text>`:''}</svg>`}
 
@@ -687,7 +710,7 @@ function repasV(){
 
 function corpsV(){
   const ws=[...S.weights].sort(byDate),g=S.core.settings.weightGoal,ph=[...S.photos].sort(byDate).reverse(),sl=slope();
-  let h=`<h1>Suivi</h1><section class="card g"><div class="row"><div><p class="mu sm">Poids actuel</p><p class="big">${ws.length?num(ws.at(-1).value):'—'}<span class="mu" style="font-size:20px"> kg</span></p></div><button class="pill g" data-a="wsheet">Pesée</button></div><p class="mu sm" style="margin-top:6px">Objectif ${kg(g)}${sl!==null?` · tendance ${sl>=0?'+':''}${num(sl)} kg/semaine`:''}</p>${wchart(ws.slice(-60),g)}</section>`;
+  let h=`<h1>Suivi</h1><section class="card g"><div class="row"><div><p class="mu sm">Poids actuel</p><p class="big">${ws.length?num(ws.at(-1).value):'—'}<span class="mu" style="font-size:20px"> kg</span></p></div><button class="pill g" data-a="wsheet">Pesée</button></div><p class="mu sm" style="margin-top:6px">Objectif ${kg(g)}${sl!==null?` · tendance ${sl>=0?'+':''}${num(sl)} kg/semaine`:''}</p>${wchart(ws.slice(-60),g)}</section>`+recV();
   h+=`<section class="card g"><div class="row"><h2>Photos</h2><div class="row" style="gap:6px">${ph.length?`<button class="pill g" data-a="phman">${phMan?'Terminé':'Gérer'}</button>`:''}${phMan?'':`<label class="pill g" style="cursor:pointer;color:var(--ac)">+ Ajouter<input type="file" accept="image/*" multiple id="pph" hidden></label>`}</div></div>`;
   if(!assets)h+=`<p class="mu sm" style="margin-top:8px">L’ajout de photos n’est pas disponible ici.</p>`;
   if(phMan&&ph.length)h+=`<p class="mu sm" style="margin-top:6px">Touche les photos à supprimer, ou une seule pour changer sa pose ou sa date.</p><div class="grid2" style="margin-top:10px"><button class="pill g" data-a="phall">${phSel.length===ph.length?'Aucune':'Toutes'}</button><button class="pill g dng" data-a="phdelm" ${phSel.length?'':'disabled'}>Supprimer${phSel.length?' ('+phSel.length+')':''}</button></div>${phSel.length===1?`<button class="pill g" style="width:100%;margin-top:8px" data-a="phedit" data-v="${esc(phSel[0])}">Modifier la pose ou la date</button>`:''}`;
