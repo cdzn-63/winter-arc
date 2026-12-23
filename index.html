@@ -238,7 +238,11 @@ h1{font-weight:700}
 .seg button{font-size:14px;letter-spacing:-.2px;padding:0 4px}
 .exf{margin-top:12px;padding:14px;border-radius:14px;background:var(--sf2)}.exf ol,.exf ul{margin:4px 0 0;padding-left:20px;font-size:15px}.exf li{margin:3px 0}.exh{font-weight:700;font-size:15px;margin:10px 0 0}
 .rv{font-weight:700;white-space:nowrap}.vb{display:flex;gap:6px;align-items:flex-end}.vc{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}.vc span{font-size:11px;color:var(--mu)}.vt{width:100%;height:110px;display:flex;align-items:flex-end;background:var(--sf2);border-radius:8px;overflow:hidden}.vt i{display:block;width:100%;background:var(--ac3);border-radius:8px 8px 0 0}.mb{display:grid;grid-template-columns:110px 1fr 30px;gap:10px;align-items:center;margin:8px 0;font-size:15px}.mb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mb b{text-align:right}.mt{height:10px;border-radius:5px;background:var(--sf2);overflow:hidden}.mt i{display:block;height:100%;background:var(--ac3);border-radius:5px}
-:root{--bm:light-dark(#d9d9d9,#3a3a3a);--bm2:light-dark(#c4c4c4,#4a4a4a)}.bmap{display:flex;justify-content:center;gap:28px;margin:2px 0 12px}.bmap figure{margin:0;text-align:center}.bmap svg{height:210px;display:block}.bmap figcaption{font-size:12px;color:var(--mu);margin-top:4px}
+:root{--bm:light-dark(#d9d9d9,#3a3a3a);--bm2:light-dark(#c4c4c4,#4a4a4a)}.mv{margin:0 0 6px;text-align:center}.mv svg{width:100%;max-width:230px;height:auto;display:inline-block;color:var(--ink)}
+.mv .mva{animation:mvA 2.6s ease-in-out infinite}.mv .mvb{animation:mvB 2.6s ease-in-out infinite}.mv.still .mva{animation:none}
+@keyframes mvA{0%,38%{opacity:1}50%,88%{opacity:.12}100%{opacity:1}}@keyframes mvB{0%,38%{opacity:.12}50%,88%{opacity:1}100%{opacity:.12}}
+@media (prefers-reduced-motion:reduce){.mv .mva{animation:none;opacity:.25}.mv .mvb{animation:none}}
+.bmap{display:flex;justify-content:center;gap:28px;margin:2px 0 12px}.bmap figure{margin:0;text-align:center}.bmap svg{height:210px;display:block}.bmap figcaption{font-size:12px;color:var(--mu);margin-top:4px}
 </style>
 </head>
 <body>
@@ -373,7 +377,7 @@ let tu=null,tg=null,qzTest=false;
 const TU_S=[
  [null,'👋','Bienvenue sur GoPeak','Petit tour en 30 secondes pour bien démarrer.'],
  ['home','🏠','Accueil','Ton jour du défi, ta séance du jour, ton poids et tes habitudes. Touche un rond pour cocher une habitude.'],
- ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. Touche « Fiche » pour voir comment bien faire un exercice. Dans Programmes, crée tes propres séances (tes exercices, tes jours), ou suis si tu veux un programme tout prêt ou fait sur mesure par l’IA.'],
+ ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. Touche « Fiche » pour voir le mouvement dessiné, les muscles travaillés et comment bien faire l’exercice. Dans Programmes, crée tes propres séances (tes exercices, tes jours), ou suis si tu veux un programme tout prêt ou fait sur mesure par l’IA.'],
  ['repas','🍽️','Alimentation','Prends ton assiette en photo ou écris ce que tu as mangé : les calories et les protéines sont calculées pour toi.'],
  ['corps','📈','Suivi','Ta courbe de poids, tes records, ton volume d’entraînement par semaine et par muscle, et tes photos pour voir ton évolution.'],
  ['profil','⚙️','Paramètres','Ton objectif, tes habitudes et le thème clair ou sombre : tout se change ici.'],
@@ -587,9 +591,89 @@ const MK=[['avant bras',['avantbras']],['pec',['pec']],['epaul',['epaules']],['b
 function bodyMap(m){const n=exNorm(m),on=new Set();MK.forEach(([k,v])=>{if(n.includes(k))v.forEach(x=>on.add(x))});if(!on.size)return '';
   const fig=(side,lab)=>{const M=MUS[side];return `<figure><svg viewBox="10 2 80 184" role="img" aria-label="${lab}"><g fill="var(--bm)">${BODY_F}</g><g fill="var(--bm2)">${Object.values(M).join('')}</g><g fill="var(--ac)">${Object.entries(M).filter(([k])=>on.has(k)).map(([,v])=>v).join('')}</g></svg><figcaption>${lab}</figcaption></figure>`};
   return `<div class="bmap">${fig('f','Face')}${fig('b','Dos')}</div>`}
+/* ---------- dessins du mouvement ---------- */
+const STAND={h:[61,17],n:[60,25],p:[60,51],k:[60,68],a:[60,86]};
+const P_=(o)=>Object.assign({},STAND,o);
+const MV={
+ bench:{eq:'<rect x="30" y="60" width="62" height="5" rx="2"/><rect x="36" y="65" width="4" height="21"/><rect x="82" y="65" width="4" height="21"/>',w:1,
+  A:{h:[86,54],n:[79,57],p:[52,57],k:[38,50],a:[34,86],e:[71,67],w:[76,52]},
+  B:{h:[86,54],n:[79,57],p:[52,57],k:[38,50],a:[34,86],e:[79,44],w:[79,31]}},
+ fly:{eq:'<rect x="30" y="60" width="62" height="5" rx="2"/><rect x="36" y="65" width="4" height="21"/><rect x="82" y="65" width="4" height="21"/>',w:1,
+  A:{h:[86,54],n:[79,57],p:[52,57],k:[38,50],a:[34,86],e:[67,62],w:[56,64]},
+  B:{h:[86,54],n:[79,57],p:[52,57],k:[38,50],a:[34,86],e:[78,44],w:[79,31]}},
+ pushup:{eq:'',
+  A:{h:[94,62],n:[87,65],p:[57,66],k:[41,68],a:[24,72],e:[80,57],w:[86,72]},
+  B:{h:[93,40],n:[86,45],p:[58,57],k:[41,64],a:[24,72],e:[86,58],w:[86,72]}},
+ dips:{eq:'<rect x="40" y="43" width="40" height="3" rx="1.5"/><rect x="74" y="46" width="3" height="40"/>',
+  A:{h:[62,30],n:[61,37],p:[58,61],k:[63,74],a:[51,80],e:[49,36],w:[60,44]},
+  B:{h:[61,14],n:[60,21],p:[60,46],k:[64,60],a:[52,68],e:[60,33],w:[60,44]}},
+ ohp:{eq:'',w:1,
+  A:P_({e:[67,37],w:[66,25]}),
+  B:P_({e:[64,12],w:[62,0]})},
+ lateral:{eq:'',w:1,front:1,
+  A:{h:[60,17],n:[60,25],p:[60,51],s:[53,27],s2:[67,27],e:[51,40],w:[50,52],e2:[69,40],w2:[70,52],k:[56,68],a:[55,86],k2:[64,68],a2:[65,86]},
+  B:{h:[60,17],n:[60,25],p:[60,51],s:[53,27],s2:[67,27],e:[40,28],w:[28,29],e2:[80,28],w2:[92,29],k:[56,68],a:[55,86],k2:[64,68],a2:[65,86]}},
+ pullup:{eq:'<rect x="36" y="-2" width="48" height="3" rx="1.5"/>',
+  A:{h:[61,19],n:[60,27],p:[59,53],k:[60,69],a:[57,84],e:[61,14],w:[61,0]},
+  B:{h:[63,6],n:[61,14],p:[58,40],k:[60,56],a:[56,70],e:[70,6],w:[61,0]}},
+ pulldown:{eq:'<rect x="44" y="58" width="30" height="4" rx="2"/><rect x="56" y="62" width="4" height="24"/><rect x="72" y="56" width="10" height="4" rx="2"/><line x1="60" y1="-8" x2="60" y2="2" stroke-width="1.2"/>',bar:1,
+  A:{h:[57,24],n:[56,32],p:[56,57],k:[76,56],a:[76,84],e:[60,18],w:[61,4]},
+  B:{h:[58,24],n:[56,32],p:[56,57],k:[76,56],a:[76,84],e:[50,44],w:[64,36]}},
+ row:{eq:'',w:1,
+  A:{h:[86,37],n:[79,41],p:[52,55],k:[63,70],a:[56,86],e:[79,55],w:[79,68]},
+  B:{h:[86,37],n:[79,41],p:[52,55],k:[63,70],a:[56,86],e:[66,50],w:[73,58]}},
+ deadlift:{eq:'',w:1,
+  A:{h:[82,40],n:[75,44],p:[51,57],k:[66,70],a:[57,86],e:[74,58],w:[72,72]},
+  B:P_({e:[61,38],w:[62,51]})},
+ squat:{eq:'',wn:1,
+  A:{h:[70,34],n:[65,41],p:[50,66],k:[72,71],a:[57,86],e:[72,46],w:[66,40]},
+  B:P_({e:[67,34],w:[61,27]})},
+ lunge:{eq:'',w:1,
+  A:{h:[61,30],n:[60,38],p:[60,63],k:[77,70],a:[78,86],k2:[49,82],a2:[34,86],e:[61,51],w:[61,63]},
+  B:P_({k2:[60,68],a2:[60,86],e:[61,38],w:[61,51]})},
+ legext:{eq:'<rect x="44" y="61" width="34" height="4" rx="2"/><rect x="42" y="30" width="4" height="35" rx="2"/><rect x="56" y="65" width="4" height="21"/>',
+  A:{h:[54,26],n:[52,34],p:[52,59],k:[74,59],a:[73,78],e:[56,46],w:[64,57]},
+  B:{h:[54,26],n:[52,34],p:[52,59],k:[74,59],a:[92,56],e:[56,46],w:[64,57]}},
+ legcurl:{eq:'<rect x="44" y="61" width="34" height="4" rx="2"/><rect x="42" y="30" width="4" height="35" rx="2"/><rect x="56" y="65" width="4" height="21"/>',
+  A:{h:[54,26],n:[52,34],p:[52,59],k:[74,59],a:[92,56],e:[56,46],w:[64,57]},
+  B:{h:[54,26],n:[52,34],p:[52,59],k:[74,59],a:[67,76],e:[56,46],w:[64,57]}},
+ calf:{eq:'<rect x="52" y="82" width="22" height="6" rx="1.5"/>',
+  A:{h:[61,13],n:[60,21],p:[60,47],k:[60,64],a:[60,82],e:[61,34],w:[61,47]},
+  B:{h:[61,7],n:[60,15],p:[60,41],k:[60,58],a:[61,76],e:[61,28],w:[61,41]}},
+ curl:{eq:'',w:1,
+  A:P_({e:[61,38],w:[64,51]}),
+  B:P_({e:[61,38],w:[71,28]})},
+ triceps:{eq:'<line x1="84" y1="-8" x2="84" y2="0" stroke-width="1.2"/>',cable:[84,0],
+  A:P_({h:[63,17],n:[61,25],e:[62,38],w:[73,31]}),
+  B:P_({h:[63,17],n:[61,25],e:[62,38],w:[64,51]})},
+ crunch:{eq:'',
+  A:{h:[94,79],n:[87,80],p:[60,80],k:[46,68],a:[34,82],e:[80,78],w:[73,77]},
+  B:{h:[88,63],n:[83,69],p:[60,80],k:[46,68],a:[34,82],e:[78,64],w:[72,70]}},
+ plank:{eq:'',
+  A:{h:[93,68],n:[86,72],p:[58,73],k:[41,76],a:[24,80],e:[86,84],w:[97,84]},
+  B:{h:[93,68],n:[86,72],p:[58,73],k:[41,76],a:[24,80],e:[86,84],w:[97,84]}}
+};
+const MVK=[[['gainage','planche'],'plank'],[['crunch','cruch','abdo','releve de jambe','oblique'],'crunch'],[['mollet','molet'],'calf'],[['fente'],'lunge'],
+ [['leg extension','extension jambe','leg ext','extension des jambes'],'legext'],[['leg curl','curl jambe','ischio'],'legcurl'],[['squat','presse','leg press','hack'],'squat'],
+ [['souleve','deadlift','roumain'],'deadlift'],[['traction','pull up'],'pullup'],[['tirage vertical','tirage poitrine','pulldown','lat pull','dos a la pullie','dos a la poulie','tirage nuque'],'pulldown'],
+ [['rowing','row','tirage horizontal','tirage'],'row'],[['dips'],'dips'],[['pompe'],'pushup'],[['elevation','oiseau','dos fly','reverse fly'],'lateral'],
+ [['triceps','barre front','pushdown','kickback','extension'],'triceps'],[['curl','biceps','marteau'],'curl'],
+ [['militaire','epaule','arnold','overhead'],'ohp'],[['fly','ecart','pec deck','pull over'],'fly'],[['couche','developpe','bench','incline','pec'],'bench']];
+function mvOf(name){const n=exNorm(name);for(const [ks,t] of MVK)if(ks.some(k=>n.includes(k)))return t;return null}
+function mvPose(q,d){const L=(a,b)=>q[a]&&q[b]?`<line x1="${q[a][0]}" y1="${q[a][1]}" x2="${q[b][0]}" y2="${q[b][1]}"/>`:'';
+  let s=L('n','p')+L('p','k')+L('k','a')+L(q.k2?'p':'_','k2')+L('k2','a2');
+  s+=q.s?L('n','s')+L('s','e')+L('e','w')+L('n','s2')+L('s2','e2')+L('e2','w2'):L('n','e')+L('e','w');
+  s+=`<line x1="${q.n[0]}" y1="${q.n[1]}" x2="${(q.n[0]*.4+q.h[0]*.6).toFixed(1)}" y2="${(q.n[1]*.4+q.h[1]*.6).toFixed(1)}"/><circle cx="${q.h[0]}" cy="${q.h[1]}" r="5.5" stroke="none" fill="currentColor"/>`;
+  let x='';if(d.w){x+=`<circle cx="${q.w[0]}" cy="${q.w[1]}" r="4.2"/>`;if(q.w2)x+=`<circle cx="${q.w2[0]}" cy="${q.w2[1]}" r="4.2"/>`}
+  if(d.wn)x+=`<circle cx="${q.n[0]-1}" cy="${q.n[1]+1}" r="5"/>`;
+  if(d.bar)x+=`<rect x="${q.w[0]-16}" y="${q.w[1]-1.5}" width="32" height="3" rx="1.5"/><line x1="${q.w[0]}" y1="${q.w[1]}" x2="60" y2="-8" stroke="var(--ac)" stroke-width="1"/>`;
+  if(d.cable)x+=`<line x1="${d.cable[0]}" y1="${d.cable[1]}" x2="${q.w[0]}" y2="${q.w[1]}" stroke="var(--ac)" stroke-width="1"/><rect x="${q.w[0]-2.5}" y="${q.w[1]-2.5}" width="5" height="5" rx="1.5"/>`;
+  return `<g class="mvf" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">${s}</g><g fill="var(--ac)" stroke="none">${x}</g>`}
+function mvSvg(name){const t=mvOf(name);if(!t)return '';const d=MV[t];const still=t==='plank';
+  return `<figure class="mv${still?' still':''}"><svg viewBox="0 -10 120 100" role="img" aria-label="Dessin du mouvement"><line x1="6" y1="87" x2="114" y2="87" stroke="var(--bm)" stroke-width="2" stroke-linecap="round"/><g fill="var(--bm2)" stroke="var(--bm2)">${d.eq}</g><g class="mva">${mvPose(d.A,d)}</g>${still?'':`<g class="mvb">${mvPose(d.B,d)}</g>`}</svg></figure>`}
 function exInfoH(x){const f=exInfo(x);
-  if(!f)return `<section class="exf"><p class="mu sm">Pas encore de fiche pour cet exercice.</p><button class="pill g" style="width:100%;margin-top:8px" data-a="exai" data-v="${esc(x.id)}" ${busyAI?'disabled':''}>${busyAI?'Création…':'Créer la fiche avec l’IA'}</button></section>`;
-  return `<section class="exf">${bodyMap(f.m)}<p class="sm"><b>Muscles :</b> ${esc(f.m)}</p><p class="exh">Comment faire</p><ol>${f.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p class="exh">À éviter</p><ul>${f.e.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`}
+  if(!f)return `<section class="exf">${mvSvg(x.name)}<p class="mu sm">Pas encore de fiche pour cet exercice.</p><button class="pill g" style="width:100%;margin-top:8px" data-a="exai" data-v="${esc(x.id)}" ${busyAI?'disabled':''}>${busyAI?'Création…':'Créer la fiche avec l’IA'}</button></section>`;
+  return `<section class="exf">${mvSvg(x.name)}${bodyMap(f.m)}<p class="sm"><b>Muscles :</b> ${esc(f.m)}</p><p class="exh">Comment faire</p><ol>${f.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p class="exh">À éviter</p><ul>${f.e.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`}
 async function exAI(id){
   const x=exById(id);if(!x)return;if(!sample){aiErr({code:'na'});return}
   busyAI=true;exSheet(id);
