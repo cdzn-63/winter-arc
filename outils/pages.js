@@ -114,7 +114,7 @@ ${progSes(gs[0]).map(s => `<section class="c"><h3>${esc(s.name)}</h3><div class=
 <h2>Comment progresser</h2>
 <p>${bodyw ? 'Commence avec un nombre de répétitions que tu peux faire proprement. Ajoute une ou deux répétitions quand la séance devient plus facile. Une fois en haut de la fourchette sur toutes les séries, ralentis le mouvement ou choisis une version plus difficile.' : 'Choisis une charge que tu contrôles sur toutes les séries. Quand tu atteins le haut de la fourchette de répétitions partout, augmente un peu la charge, puis recommence en bas de la fourchette.'}</p>
 <p>Entre les séries, repose-toi environ 1 min 30, et un peu plus sur les exercices les plus durs. Échauffe-toi avant de commencer, et arrête un exercice s’il provoque une douleur.</p>
-${cta('Ce programme est déjà dans l’appli : installe-le depuis l’onglet Muscu, note tes charges et retrouve tes records.')}
+${cta('Ce programme est déjà dans l’appli, dans Muscu puis Programmes. Installe-le, note tes charges et retrouve tes records.')}
 <h2>Autres programmes</h2><ul class="li">${PR.filter(x => x !== p).map(x => `<li><a href="${x.file}">${x.short}</a></li>`).join('')}</ul>` });
 }
 page({ file: 'programmes-musculation.html', h1: 'Programmes de musculation gratuits', title: 'Programmes de musculation gratuits, salle et maison | GoPeak',
@@ -123,7 +123,7 @@ page({ file: 'programmes-musculation.html', h1: 'Programmes de musculation gratu
 ${[['En salle', 'gym'], ['À la maison', 'home']].map(([t, k]) => `<h2>${t}</h2><ul class="li">${PR.filter(p => PROGS.find(x => x.id === p.ids[0]).place === k).map(p => `<li><a class="c" href="${p.file}"><b>${p.short}</b><span class="mu">${esc(PROGS.find(x => x.id === p.ids[0]).desc)}</span></a></li>`).join('')}</ul>`).join('\n')}
 <h2>Lequel choisir ?</h2><p><b>Tu débutes :</b> le <a href="programme-full-body.html">full body</a> en salle, ou le <a href="programme-poids-du-corps.html">poids du corps</a> à la maison.</p><p><b>Tu peux venir quatre fois :</b> le <a href="programme-haut-bas.html">haut / bas</a> fait travailler chaque muscle deux fois par semaine.</p><p><b>Tu t’entraînes déjà beaucoup :</b> le <a href="programme-push-pull-legs.html">push pull legs</a> sur six jours.</p>
 <p>Pense aussi à ton alimentation : <a href="calcul-calories-proteines.html">calcule tes calories et tes protéines</a>.</p>
-${cta('Installe un de ces programmes, ou crée tes propres séances avec tes exercices et tes jours.')}` });
+${cta('Réponds à 8 questions dans l’appli pour avoir un programme sur mesure, installe un de ces programmes, ou crée tes propres séances.')}` });
 
 /* ---------- exercices ---------- */
 const EX = []; for (const [n, m] of [...CAT, ...PROGS.flatMap(p => progSes(p).flatMap(s => s.ex))]) if (!EX.some(e => slug(nom(e[0])) === slug(nom(n)))) EX.push([n, m]);
