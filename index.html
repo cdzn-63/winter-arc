@@ -1033,10 +1033,10 @@ function lchart(v){
 
 function profilV(){
   const c=S.core,st=c.settings,p=c.profile,pr=c.prefs,g=goals();
-  return `<h1>Paramètres</h1>
+  return `<h1 id="pt" style="touch-action:manipulation;-webkit-user-select:none;user-select:none">Paramètres</h1>
 <section class="card g col"><h2>Apparence</h2><p class="mu sm">Clair, sombre, ou par défaut comme ton téléphone.</p><label class="f">Thème<select data-c="prefs.theme">${[['auto','Par défaut'],['light','Clair'],['dark','Sombre']].map(([v,l])=>`<option value="${v}"${(pr.theme||'auto')===v?' selected':''}>${l}</option>`).join('')}</select></label></section>
 <section class="card g col"><h2>Sommeil</h2><p class="mu sm">Ton heure de réveil et ta durée de sommeil donnent l’heure du coucher affichée sur l’accueil.</p><div class="grid2"><label class="f">Réveil<input type="time" data-c="prefs.wake" value="${esc(pr.wake||'07:00')}"></label><label class="f">Sommeil<select data-c="prefs.sleepH">${[[420,'7 h'],[450,'7 h 30'],[480,'8 h'],[510,'8 h 30'],[540,'9 h']].map(([m,l])=>`<option value="${m/60}"${(+pr.sleepH||8)*60===m?' selected':''}>${l}</option>`).join('')}</select></label></div><p class="mu sm">Au lit avant <b>${tmS(tmM(pr.wake)-(+pr.sleepH||8)*60)}</b></p></section>
-<section class="card g col"><h2>Tutoriel et test</h2><p class="mu sm">Revois le tour du site, ou rejoue l’inscription comme un nouveau venu, sans rien changer à ton compte.</p><div class="row" style="gap:8px;justify-content:flex-start"><button class="pill g" data-a="tuagain">Revoir le tutoriel</button><button class="pill g" data-a="qztest">Tester l’inscription</button></div></section>
+${pr.outils?`<section class="card g col"><h2>Tutoriel et test</h2><p class="mu sm">Revois le tour du site, ou rejoue l’inscription comme un nouveau venu, sans rien changer à ton compte.</p><div class="row" style="gap:8px;justify-content:flex-start"><button class="pill g" data-a="tuagain">Revoir le tutoriel</button><button class="pill g" data-a="qztest">Tester l’inscription</button></div></section>`:''}
 ${window.__account?`<section class="card g col"><h2>Mon compte</h2><p class="mu sm">${window.__account.email?`Connecté : ${esc(window.__account.email)}. Tes données sont enregistrées dans ton compte.`:'Mode essai, sans compte. Tes données disparaissent si tu te déconnectes.'}</p><button class="pill g" data-a="logout">Se déconnecter</button>${window.__account.remove?'<button class="lnk dng" data-a="accdel">Supprimer mon compte</button>':''}</section>`:''}
 ${SA?`<section class="card g col"><h2>Confidentialité</h2><p class="mu sm">Ce que GoPeak enregistre, pourquoi, et comment tout effacer.</p><a class="pill g" style="text-decoration:none;color:inherit" href="confidentialite.html">Lire la page confidentialité</a><p class="mu sm">Analyse par l’IA de Google : <b>${pr.aiOk?'autorisée':'pas autorisée'}</b>. ${pr.aiOk?'Tes photos et textes de repas sont envoyés à Google quand tu demandes une analyse.':'Rien n’est envoyé à Google sans ton accord.'}</p>${pr.aiOk?'<button class="pill g" data-a="aioff">Retirer mon accord</button>':''}</section>`:''}
 <section class="card g col"><h2>Mon objectif</h2><p class="mu sm">Ton défi a une date de début et de fin, et un poids à atteindre. L’accueil s’en sert pour afficher les jours restants et ta progression.</p><div class="grid2"><label class="f">Début<input type="date" data-c="settings.start" value="${esc(st.start)}"></label><label class="f">Fin<input type="date" data-c="settings.end" value="${esc(st.end)}"></label></div><div class="grid2"><label class="f">Prénom<input data-c="settings.name" value="${esc(st.name)}" maxlength="40"></label><label class="f">Poids visé (kg)<input data-c="settings.weightGoal" data-n="1" inputmode="decimal" value="${esc(st.weightGoal)}"></label></div></section>
@@ -1328,6 +1328,13 @@ function render(){
 }
 
 /* ---------- events ---------- */
+/* outils de test cachés : 7 touches rapides sur le titre « Paramètres » les affichent ou les cachent, dans ce compte seulement */
+let ptN=0,ptT=0;
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#pt'))return;
+  const t=Date.now();ptN=t-ptT<800?ptN+1:1;ptT=t;if(ptN<7)return;
+  ptN=0;const p=S.core.prefs;p.outils=!p.outils;saveCore();render();flash(p.outils?'Outils de test affichés':'Outils de test cachés');
+});
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');
   if(e.target.id==='sh'){close();return}
