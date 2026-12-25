@@ -46,7 +46,27 @@ if (!d) {
   const ajd = d.date === AUJ, kcal = ajd ? d.kcal : 0, prot = ajd ? d.prot : 0;
   const hab = d.habits, faites = hab.filter(h => h.days.includes(AUJ)).length;
   const seance = (d.plan || {})[jour.getDay()] || 'Repos';
-  if (famille === 'small') {
+  // Petit : la grille des habitudes. Avec « repas » dans Parameter : séance, calories et protéines.
+  if (famille === 'small' && !/repas/i.test(args.widgetParameter || '')) {
+    const ecran = Math.min(Device.screenSize().width, Device.screenSize().height);
+    const dedans = (ecran >= 428 ? 170 : ecran >= 390 ? 158 : ecran >= 375 ? 148 : 141) - 24, pt = 8, esp = 3, nom = dedans - 7 * pt - 6 * esp - 5;
+    w.setPadding(12, 12, 12, 12);
+    const vues = hab.length > 8 ? hab.slice(0, 7) : hab, ecart = vues.length > 6 ? 2 : vues.length > 4 ? 5 : 9;
+    const rang = (texte, gras, h, points) => {
+      const l = w.addStack(); l.centerAlignContent();
+      const n = l.addStack(); n.size = new Size(nom, h); n.centerAlignContent(); if (texte) ecrire(n, texte, 10, gras); n.addSpacer(); l.addSpacer(5);
+      SEMAINE.forEach((j, i) => { if (i) l.addSpacer(esp); const p = l.addStack(); p.size = new Size(pt, h === 11 ? 11 : pt); p.centerAlignContent(); points(p, j, i) });
+    };
+    w.addSpacer();
+    rang('', false, 11, (p, j, i) => { const x = ecrire(p, 'LMMJVSD'[i], 8, j === AUJ, j === AUJ ? TEXTE : GRIS); x.centerAlignText() });
+    for (const h of vues) {
+      w.addSpacer(ecart);
+      rang(h.name, false, 13, (p, j) => { const ok = h.days.includes(j); p.cornerRadius = 2.5; p.backgroundColor = ok ? ROUGE : PISTE; if (j === AUJ && !ok) { p.borderWidth = 1; p.borderColor = GRIS } });
+    }
+    if (vues.length < hab.length) { w.addSpacer(2); ecrire(w, '+ ' + (hab.length - vues.length) + ' autres', 9, false, GRIS) }
+    if (!hab.length) { w.addSpacer(6); ecrire(w, 'Aucune habitude.', 12, false, GRIS) }
+    w.addSpacer();
+  } else if (famille === 'small') {
     ecrire(w, 'Aujourd’hui', 11, false, GRIS); ecrire(w, seance, 18, true); w.addSpacer();
     mesure(w, 'Calories', kcal, d.kcalGoal, 'kcal', 126, ROUGE); w.addSpacer(8);
     mesure(w, 'Protéines', prot, d.protGoal, 'g prot.', 126, TEXTE); w.addSpacer();
