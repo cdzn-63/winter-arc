@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calcul calories et protéines par jour en musculation | GoPeak</title>
+<meta name="description" content="Calculateur gratuit : estime tes calories et tes protéines par jour selon ton poids, ta taille, ton activité et ton objectif de musculation.">
+<link rel="canonical" href="https://gopeak-sport.vercel.app/calcul-calories-proteines.html">
+<meta property="og:site_name" content="GoPeak"><meta property="og:type" content="article"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Calcul calories et protéines par jour en musculation | GoPeak"><meta property="og:description" content="Calculateur gratuit : estime tes calories et tes protéines par jour selon ton poids, ta taille, ton activité et ton objectif de musculation."><meta property="og:url" content="https://gopeak-sport.vercel.app/calcul-calories-proteines.html"><meta property="og:image" content="https://gopeak-sport.vercel.app/gopeak2-512.png">
+<link rel="icon" type="image/png" href="gopeak2-192.png"><link rel="apple-touch-icon" href="gopeak2-180.png">
+<link rel="stylesheet" href="pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GoPeak","item":"https://gopeak-sport.vercel.app/"},{"@type":"ListItem","position":2,"name":"Calcule tes calories et tes protéines","item":"https://gopeak-sport.vercel.app/calcul-calories-proteines.html"}]}</script>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="./" aria-label="GoPeak, accueil"><svg viewBox="0 0 256 110" width="1.84em" height=".79em" aria-hidden="true"><rect x="60" y="44" width="96" height="22" rx="11" fill="currentColor"/><path d="M100 16 A42 42 0 1 0 104 84 L104 66" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="55" r="40" fill="none" stroke="currentColor" stroke-width="18"/></svg><span>PEAK</span></a><a class="btn" href="./">Ouvrir GoPeak</a></div></header>
+<main class="w">
+<nav class="fil" aria-label="Fil d’Ariane"><a href="./">GoPeak</a> › Calcule tes calories et tes protéines</nav>
+<h1>Calcule tes calories et tes protéines</h1>
+<p>Remplis les cases pour estimer ce que tu peux manger par jour, que tu veuilles prendre du muscle, rester stable ou perdre du gras. Rien n’est envoyé ni enregistré.</p>
+<form id="f" class="c"><label>Sexe<select name="s"><option value="m">Homme</option><option value="f">Femme</option></select></label><label>Âge<input name="a" type="number" inputmode="numeric" min="18" max="90" required placeholder="25"></label><label>Taille (cm)<input name="h" type="number" inputmode="numeric" min="130" max="220" required placeholder="175"></label><label>Poids (kg)<input name="p" type="number" inputmode="decimal" step="0.1" min="35" max="250" required placeholder="70"></label><label>Activité<select name="v"><option value="1.4">Peu actif</option><option value="1.55" selected>Moyennement actif</option><option value="1.72">Très actif</option></select></label><label>Objectif<select name="o"><option value="300">Prendre du muscle</option><option value="0">Rester stable</option><option value="-400">Perdre du gras</option></select></label><button class="btn">Calculer</button></form>
+<div id="r" class="c res" role="status" hidden></div>
+<h2>Comment c’est calculé</h2><p>On estime d’abord l’énergie que ton corps dépense au repos avec la formule de Mifflin-St Jeor :</p><div class="c"><p><b>Homme :</b> 10 × poids + 6,25 × taille − 5 × âge + 5</p><p style="margin:0"><b>Femme :</b> 10 × poids + 6,25 × taille − 5 × âge − 161</p></div>
+<p>On multiplie ensuite par ton niveau d’activité : 1,4 si tu bouges peu, 1,55 si tu es moyennement actif, 1,72 si tu es très actif. Enfin, on ajoute 300 kcal pour prendre du muscle, ou on en retire 400 pour perdre du gras.</p>
+<p>Pour les protéines, GoPeak utilise un repère simple : 2 g par kilo de poids par jour. Une personne de 70 kg vise donc 140 g.</p>
+<h2>Ajuste avec ta balance</h2><p>Ce résultat est un point de départ, pas une vérité. Pèse-toi régulièrement pendant deux ou trois semaines, puis regarde la tendance. Si ton poids ne va pas dans le sens voulu, change ton total de 150 kcal environ et attends encore.</p>
+<p>Ce calcul ne convient pas aux moins de 18 ans, pendant une grossesse ou l’allaitement, ni en cas de maladie ou de trouble alimentaire. Dans ces cas, demande conseil à un médecin ou à un diététicien.</p>
+<section class="c cta"><h2 style="margin-top:0">Suis tes séances avec GoPeak</h2><p>L’appli fait ce calcul pour toi, l’ajuste selon ton poids et compte tes repas à partir d’une photo ou d’une phrase.</p><a class="btn" href="./">Commencer gratuitement</a></section>
+<p>Il te manque un entraînement ? Regarde les <a href="programmes-musculation.html">programmes de musculation gratuits</a>.</p>
+</main>
+<footer><div class="w"><a href="programmes-musculation.html">Programmes</a><a href="exercices-musculation.html">Exercices</a><a href="calcul-calories-proteines.html">Calcul calories et protéines</a><p>GoPeak : suivi de musculation, de repas et de progression. Ces informations sont générales et ne remplacent pas l’avis d’un médecin ou d’un coach.</p></div></footer>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+const d=new FormData(e.target),n=k=>+d.get(k),p=n('p'),h=n('h'),o=n('o'),r=document.getElementById('r'),fr=x=>x.toLocaleString('fr-FR');
+const keep=(10*p+6.25*h-5*n('a')+(d.get('s')==='f'?-161:5))*n('v'),k=x=>Math.round(x/10)*10;r.hidden=false;
+if(o<0&&p/(h/100)**2<18.5){r.innerHTML='<p style="margin:0">Ton poids est déjà bas pour ta taille, donc on ne te propose pas de perte de poids. Pour rester stable, compte environ <b>'+fr(k(keep))+' kcal</b> par jour, et parle à un médecin si tu veux maigrir.</p>'}
+else r.innerHTML='<p><b class="k">'+fr(k(keep+o))+' kcal</b>par jour pour ton objectif</p><p><b class="k">'+Math.round(p*2)+' g</b>de protéines par jour</p><p class="mu sm" style="margin:0">Pour rester stable : environ '+fr(k(keep))+' kcal.</p>';
+r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})});
+</script>
+</body>
+</html>
