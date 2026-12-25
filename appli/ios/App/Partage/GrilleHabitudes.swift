@@ -21,10 +21,11 @@ struct GrilleHabitudes: View {
         } else {
             GeometryReader { zone in
                 let ligne = min(zone.size.height / CGFloat(habitudes.count + 1), large ? 24 : 22)
-                let carre = min(ligne - 3, large ? 18 : 10)
+                let carre = min(ligne - 3, large ? 18 : 8.5)
+                let ecart: CGFloat = large ? 2 : 1.5
                 VStack(spacing: 0) {
-                    HStack(spacing: 2) {
-                        Text("Habitudes").font(.system(size: large ? 13 : 10, weight: .bold))
+                    HStack(spacing: ecart) {
+                        Text("Habitudes").font(.system(size: large ? 13 : 10, weight: .bold)).lineLimit(1).minimumScaleFactor(0.8)
                         Spacer(minLength: 2)
                         ForEach(0..<7, id: \.self) { i in
                             let auj = jours[i] == ici
@@ -36,8 +37,8 @@ struct GrilleHabitudes: View {
                     }
                     .frame(height: ligne)
                     ForEach(Array(habitudes.enumerated()), id: \.offset) { _, habitude in
-                        HStack(spacing: 2) {
-                            Text(habitude.name).font(.system(size: large ? 13 : 10)).lineLimit(1)
+                        HStack(spacing: ecart) {
+                            Text(habitude.name).font(.system(size: large ? 13 : 10)).lineLimit(1).minimumScaleFactor(large ? 1 : 0.8)
                             Spacer(minLength: 2)
                             ForEach(0..<7, id: \.self) { i in
                                 RoundedRectangle(cornerRadius: carre * 0.28)

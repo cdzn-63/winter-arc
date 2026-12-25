@@ -199,7 +199,7 @@
   window.__hasLocal = (async () => { try { return !!(await iget('docs', 'data/users/me/core')) } catch (e) { return false } })();
 
   /* ---------- écran de connexion ---------- */
-  const css = `#wa-auth{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:#000000;color:#f2f2f2;font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+  const css = `#wa-auth{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 24px calc(env(safe-area-inset-bottom,0px) + 24px);background:#000000;color:#f2f2f2;font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
 #wa-auth form{width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 #wa-auth h1{margin:0;font-size:34px;letter-spacing:-.02em}#wa-auth p{margin:0;color:#c9bdb2;font-size:15px}
 #wa-auth input{font:inherit;color:inherit;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);outline:none}
