@@ -5,7 +5,6 @@ import UIKit
 /// Contrôle automatique lancé par la fabrication (GOPEAK_VERIF=1) : passe par le vrai lien
 /// site -> Swift -> groupe partagé, puis dessine le widget dans des images.
 enum Verification {
-    @available(iOS 16.0, *)
     @MainActor static func lancer(_ evaluer: @escaping (String) -> Void) async {
         let jours = Semaine.jours(Date())
         let habitudes = [("Musculation", [0, 1, 3, 4]), ("Sommeil", [0, 1, 2, 3]), ("Hydratation", [0, 2, 3]), ("Objectif alimentation", [1, 2, 4]), ("Créatine", [0, 1, 2, 3, 4])]
