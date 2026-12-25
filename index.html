@@ -338,7 +338,7 @@ const saveWeeks=()=>{put(col.doc('weeks'),'weeks',{weeks:S.weeks});pushWidget()}
 let pwT=0;function pushWidget(){clearTimeout(pwT);pwT=setTimeout(()=>{try{if(!S||!col)return;const d=T(),wk=mon(d),w=week(wk),g=goals(),ms=S.meals.filter(m=>m.date===d);
   const o={date:d,week:wk,kcal:Math.round(ms.reduce((n,m)=>n+mealK(m),0)),kcalGoal:Math.round(g.kcal),prot:Math.round(ms.reduce((n,m)=>n+mealP(m),0)),protGoal:Math.round(g.prot),
     habits:w.habits.filter(h=>!h.archivedAt).map(h=>({name:String(h.name).slice(0,40),target:h.target,days:[...new Set(w.checks[h.id]||[])].filter(x=>x>=wk).sort()})),savedAt:new Date().toISOString()};
-  col.doc('widget').set(o).catch(()=>{})}catch(e){}},1500)}
+  col.doc('widget').set(o).catch(()=>{});if(window.__native)window.__native.widget(o)}catch(e){}},1500)}
 const saveWeights=()=>put(col.doc('weights'),'weights',{list:S.weights});
 const saveSes=s=>put(sesC.doc(s.id),'s'+s.id,s);
 const saveMeal=m=>{const r=put(mealC.doc(m.id),'m'+m.id,m);try{autoSurplus(m.date)}catch(e){}pushWidget();return r};
@@ -1136,9 +1136,10 @@ let rest=null,rI=0,actx=null;
 function beep(){try{if(!actx)return;[0,.25,.5].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,actx.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+t+.18);o.connect(g).connect(actx.destination);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.2)})}catch(e){}}
 function startRest(){
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
-  const sec=Math.max(10,Math.min(900,+S.core.prefs.rest||90));rest={end:Date.now()+sec*1000,sec,rang:false};clearInterval(rI);rI=setInterval(tick,250);tick();
+  const sec=Math.max(10,Math.min(900,+S.core.prefs.rest||90));rest={end:Date.now()+sec*1000,sec,rang:false};restNat();clearInterval(rI);rI=setInterval(tick,250);tick();
 }
-function stopRest(){rest=null;clearInterval(rI);$('#tm').innerHTML=''}
+const restNat=()=>{if(window.__native)rest?window.__native.repos((rest.end-Date.now())/1000):window.__native.reposStop()};
+function stopRest(){rest=null;restNat();clearInterval(rI);$('#tm').innerHTML=''}
 function tick(){
   if(!rest)return;const left=Math.max(0,Math.round((rest.end-Date.now())/1000)),el=$('#tm');
   if(left===0&&!rest.rang){rest.rang=true;beep()}
@@ -1407,14 +1408,14 @@ document.addEventListener('click',async e=>{
   else if(a==='newex'){const nm=$('#nx').value.trim();if(!nm)return;const ex={id:uid(),name:nm.slice(0,80),muscle:'',mode:'bilateral',loadMode:'total',ldm:false};S.core.exercises.push(ex);saveCore();addEn(ex.id);picking=false;saveDraft()}
   else if(a==='fin'){finish();return}
   else if(a==='drop'){if(draft.ask||draft.editId){draft=null;picking=false;stopRest();saveDraft()}else{draft.ask=true}}
-  else if(a==='rest'){if(!rest)return;if(+v===0){stopRest();return}rest.end+= +v*1000;rest.rang=false;tick();return}
+  else if(a==='rest'){if(!rest)return;if(+v===0){stopRest();return}rest.end+= +v*1000;rest.rang=false;restNat();tick();return}
   else if(a==='md'){mday=add(mday,+v);if(mday>T())mday=T()}
   else if(a==='meal'){const m=S.meals.find(x=>x.id===v);mealSheet(m?JSON.parse(JSON.stringify(m)):{id:uid(),date:mday,kind:guessKind(),title:'',photo:'',items:[]});return}
   else if(a==='again'){const o=S.meals.find(x=>x.id===v);if(!o)return;const m={...JSON.parse(JSON.stringify(o)),id:uid(),date:mday,kind:o.kind};m.items=m.items.map((it,i)=>({...it,id:m.id+'-'+i}));S.meals.push(m);saveMeal(m);flash('Repas ajouté')}
   else if(a==='mrm'){cache.meal.items.splice(+b.dataset.i,1);mealSheet(cache.meal);return}
   else if(a==='madd'){const nm=$('#an').value.trim(),g=n($('#ag').value),k=n($('#ak').value),p=n($('#ap').value);if(!nm||!(g>0)||!(k>=0)){flash('Nom, grammes et kcal requis',1);return}cache.meal.items.push({id:uid(),name:nm.slice(0,80),grams:Math.round(g),kcal100:k,protein100:p>0?p:0,carbs100:0,fat100:0});mealSheet(cache.meal);return}
   else if(a==='xfer'){b.disabled=true;b.textContent='Préparation… (photos comprises)';try{const t=await buildTransfer();const dl=await claude.use('downloads');if(dl){await dl.save({filename:'gopeak-transfert.json',data:new Blob([t],{type:'application/json'})});flash('Fichier enregistré : ouvre-le sur ton site')}else{await navigator.clipboard.writeText(t);flash('Copié : colle-le sur ton site')}}catch(err){flash('Enregistrement annulé ou refusé',1)}b.disabled=false;b.textContent='Transférer vers mon site';return}
-  else if(a==='bkdl'){b.disabled=true;try{const t=await buildTransfer(),u=URL.createObjectURL(new Blob([t],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='gopeak-sauvegarde-'+T()+'.json';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);flash('Sauvegarde téléchargée')}catch(err){flash('Sauvegarde impossible',1)}b.disabled=false;return}
+  else if(a==='bkdl'){b.disabled=true;try{const t=await buildTransfer();if(window.__native){await window.__native.partager('gopeak-sauvegarde-'+T()+'.json',t);b.disabled=false;return}const u=URL.createObjectURL(new Blob([t],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='gopeak-sauvegarde-'+T()+'.json';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);flash('Sauvegarde téléchargée')}catch(err){flash('Sauvegarde impossible',1)}b.disabled=false;return}
   else if(a==='relaytest'){const o=$('#rtres');if(o)o.textContent='Test en cours…';(async()=>{let msg;try{const M=['gemini-flash-latest','gemini-flash-lite-latest'];let r,used;for(const model of M){used=model;r=await window.__relay(JSON.stringify({model,contents:[{parts:[{text:'Combien de kcal dans 2 œufs ? Réponds en JSON {"kcal": nombre}'}]}],generationConfig:{responseMimeType:'application/json'}}));if(r.ok||![429,500,502,503,504].includes(r.status))break}const t=await r.text();msg=r.ok?'✓ Ça marche pour les autres comptes ('+used+') : '+t.match(/kcal[^0-9]*([0-9]+)/)?.[0]:r.status===503&&/nokey/.test(t)?'✗ Secret GEMINI_API_KEY absent dans Supabase':r.status===401?'✗ Reconnecte-toi puis réessaie':'✗ Erreur '+r.status+' : '+t.slice(0,80)}catch(e){msg='✗ Le relais ne répond pas ('+(e.message||e)+')'}const o2=$('#rtres');if(o2)o2.textContent=msg})();return}
   if(a==='aikey'){window.__aiKey.set($('#aik').value.trim());flash($('#aik').value.trim()?'Clé enregistrée sur cet appareil':'Clé retirée');render();return}
   else if(a==='off'){const q=$('#aq'),txt=q&&q.value.trim();if(!txt){flash('Tape le nom d’un produit',1);return}const o=$('#offr');o.innerHTML='<p class="mu sm">Recherche…</p>';try{const r=await fetch('https://world.openfoodfacts.org/cgi/search.pl?action=process&json=1&page_size=8&fields=product_name,brands,nutriments&search_terms='+encodeURIComponent(txt));const j=await r.json();cache.off=(j.products||[]).filter(x=>x.product_name&&x.nutriments&&x.nutriments['energy-kcal_100g']!=null).slice(0,6);o.innerHTML=cache.off.length?cache.off.map((x,i)=>`<button class="pill g" style="justify-content:space-between;text-align:left" data-a="offpick" data-v="${i}"><span>${esc(x.product_name)}${x.brands?' · '+esc(String(x.brands).split(',')[0]):''}</span><span class="mu sm">${Math.round(x.nutriments['energy-kcal_100g'])} kcal/100 g</span></button>`).join(''):'<p class="mu sm">Aucun produit trouvé.</p>'}catch(err){o.innerHTML='<p class="mu sm">Recherche impossible, réessaie.</p>'}return}

@@ -1,0 +1,14 @@
+{
+  "name": "gopeak-appli",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "preparer": "node preparer.mjs && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/cli": "9.2.1",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/ios": "9.2.1"
+  }
+}

@@ -93,7 +93,8 @@
 
   /* ---------- mode comptes (Supabase) ---------- */
   window.__cloud = true;
-  const sb = window.supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'wa-auth' } });
+  const NAT = window.__native || null;   // présent seulement dans l'appli iPhone
+  const sb = window.supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'wa-auth', ...(NAT ? { flowType: 'pkce', detectSessionInUrl: false } : {}) } });
   let me = null;                      // l'utilisateur connecté
   const mem = new Map();              // path -> données
   const pending = new Map();          // écritures pas encore arrivées
@@ -169,6 +170,7 @@
       const { error } = await sb.rpc('supprimer_mon_compte', { confirmer: true });
       if (error) throw { code: 'net' };
     } catch (e) { stopped = false; if (pending.size) run(); throw e }
+    if (NAT) await NAT.widgetVide();
     pending.clear(); mem.clear();
     try { localStorage.removeItem('wa-pending'); localStorage.removeItem(KEY) } catch (e) {}
     try { (await idb()).close(); await new Promise(r => { const q = indexedDB.deleteDatabase('winter-arc'); q.onsuccess = q.onerror = q.onblocked = r }) } catch (e) {}
@@ -238,6 +240,16 @@ ${signup ? '' : '<button class="alt" type="button" data-k="fg">Mot de passe oubl
     w.addEventListener('click', async ev => {
       const k = ev.target.closest('button')?.dataset.k; if (!k) return;
       if (k === 'sw') { signup = !signup; draw(); return }
+      if (NAT && (k === 'google' || k === 'apple')) {
+        msg('Ouverture…');
+        try {
+          const { data, error } = await sb.auth.signInWithOAuth({ provider: k, options: { redirectTo: NAT.retour, skipBrowserRedirect: true } }); if (error) throw error;
+          const code = new URL(await NAT.connexion(data.url)).searchParams.get('code'); if (!code) throw new Error('code');
+          const r = await sb.auth.exchangeCodeForSession(code); if (r.error) throw r.error;
+          w.remove(); st.remove(); resolve(r.data.session.user);
+        } catch (e) { msg('Connexion annulée ou impossible. Réessaie.', 1) }
+        return;
+      }
       if (k === 'google' || k === 'apple') { msg('Ouverture…'); const { error } = await sb.auth.signInWithOAuth({ provider: k, options: { redirectTo: location.origin + location.pathname } }); if (error) msg(fr(error), 1); return }
       if (k === 'phone') {
         const ph = (prompt('Ton numéro de téléphone (ex : 06 12 34 56 78)') || '').replace(/[\s.-]/g, ''); if (!ph) return;
@@ -247,7 +259,10 @@ ${signup ? '' : '<button class="alt" type="button" data-k="fg">Mot de passe oubl
         const r = await sb.auth.verifyOtp({ phone: num, token: code, type: 'sms' }); if (r.error || !r.data.session) { msg('Code incorrect ou expiré.', 1); return }
         w.remove(); st.remove(); resolve(r.data.session.user); return
       }
-      if (k === 'fg') { const e = w.querySelector('[name=e]').value.trim(); if (!e) { msg('Écris ton email au-dessus.', 1); return } const { error } = await sb.auth.resetPasswordForEmail(e, { redirectTo: location.origin + location.pathname }); msg(error ? fr(error) : 'Si ce compte existe, un lien t’a été envoyé par mail.', !!error) }
+      if (k === 'fg') { const e = w.querySelector('[name=e]').value.trim(); if (!e) { msg('Écris ton email au-dessus.', 1); return }
+        // depuis l'appli, le lien du mail s'ouvre sur le site : il faut un lien qui n'a pas besoin de l'appli
+        const via = NAT ? window.supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: false, autoRefreshToken: false, storageKey: 'wa-oubli', flowType: 'implicit' } }) : sb;
+        const { error } = await via.auth.resetPasswordForEmail(e, { redirectTo: NAT ? NAT.site : location.origin + location.pathname }); msg(error ? fr(error) : 'Si ce compte existe, un lien t’a été envoyé par mail.', !!error) }
     });
     w.addEventListener('submit', async ev => {
       ev.preventDefault();
@@ -272,7 +287,7 @@ ${signup ? '' : '<button class="alt" type="button" data-k="fg">Mot de passe oubl
     let { data: { session } } = await sb.auth.getSession();
     if (recovery && session) { await askNewPassword(); history.replaceState(null, '', location.pathname) }
     me = session?.user || await showLogin();
-    window.__account = { email: me.email || me.phone || (me.user_metadata && me.user_metadata.email) || '', signOut: async () => { await flush().catch(() => {}); try { localStorage.removeItem('wa-pending') } catch (e) {} await sb.auth.signOut(); location.reload() }, remove: removeAccount };
+    window.__account = { email: me.email || me.phone || (me.user_metadata && me.user_metadata.email) || '', signOut: async () => { if (NAT) await NAT.widgetVide(); await flush().catch(() => {}); try { localStorage.removeItem('wa-pending') } catch (e) {} await sb.auth.signOut(); location.reload() }, remove: removeAccount };
     await loadAll();
   })();
   window.__blobReady = window.__authReady.then(loadPhotos).catch(() => {});
