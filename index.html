@@ -142,6 +142,7 @@ svg.i{width:22px;height:22px;fill:currentColor;stroke:none}
 .timer.done b{color:var(--ok)}
 #sh{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.32)}
 #sh.on{display:flex}
+#aiq{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.5)}#aiq>div{background:var(--sf);color:inherit;border:1px solid var(--ln);border-radius:20px;padding:20px;width:min(100%,420px);max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:12px}#aiq a{color:inherit}
 #sh>div{width:min(100%,560px);max-height:88vh;overflow:auto;border-radius:30px 30px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 22px);animation:up .28s cubic-bezier(.2,.9,.3,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .grab{width:40px;height:5px;border-radius:9px;background:var(--ln);margin:0 auto 12px}
@@ -403,9 +404,9 @@ const TU_S=[
  [null,'👋','Bienvenue sur GoPeak','Petit tour en 30 secondes pour bien démarrer.'],
  ['home','🏠','Accueil','Ton jour du défi, ta séance du jour, ton poids et tes habitudes. Touche un rond pour cocher une habitude.'],
  ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. Touche « Fiche » pour voir le mouvement dessiné, les muscles travaillés et comment bien faire l’exercice. Quand tu veux, va dans Programmes : réponds à 8 questions pour avoir un programme sur mesure, ou crée tes propres séances.'],
- ['repas','🍽️','Alimentation','Prends ton assiette en photo ou écris ce que tu as mangé : les calories et les protéines sont calculées pour toi.'],
+ ['repas','🍽️','Alimentation','Prends ton assiette en photo ou écris ce que tu as mangé : les calories et les protéines sont calculées pour toi. La première fois, GoPeak te demande ton accord avant de l’envoyer à l’IA de Google.'],
  ['corps','📈','Suivi','Ta courbe de poids, tes records, ton volume d’entraînement par semaine et par muscle, et tes photos pour voir ton évolution.'],
- ['profil','⚙️','Paramètres','Ton objectif, tes habitudes et le thème clair ou sombre : tout se change ici.'],
+ ['profil','⚙️','Paramètres','Ton objectif, tes habitudes et le thème clair ou sombre : tout se change ici. Tu y trouves aussi la page confidentialité et la suppression du compte.'],
  [null,'🎯','Fixons tes objectifs','Quelques réglages rapides pour que tes habitudes collent à ta vie.']
 ];
 const tmS=m=>String(Math.floor(((m%1440)+1440)%1440/60)).padStart(2,'0')+':'+String(((m%60)+60)%60).padStart(2,'0');
@@ -1036,7 +1037,8 @@ function profilV(){
 <section class="card g col"><h2>Apparence</h2><p class="mu sm">Clair, sombre, ou par défaut comme ton téléphone.</p><label class="f">Thème<select data-c="prefs.theme">${[['auto','Par défaut'],['light','Clair'],['dark','Sombre']].map(([v,l])=>`<option value="${v}"${(pr.theme||'auto')===v?' selected':''}>${l}</option>`).join('')}</select></label></section>
 <section class="card g col"><h2>Sommeil</h2><p class="mu sm">Ton heure de réveil et ta durée de sommeil donnent l’heure du coucher affichée sur l’accueil.</p><div class="grid2"><label class="f">Réveil<input type="time" data-c="prefs.wake" value="${esc(pr.wake||'07:00')}"></label><label class="f">Sommeil<select data-c="prefs.sleepH">${[[420,'7 h'],[450,'7 h 30'],[480,'8 h'],[510,'8 h 30'],[540,'9 h']].map(([m,l])=>`<option value="${m/60}"${(+pr.sleepH||8)*60===m?' selected':''}>${l}</option>`).join('')}</select></label></div><p class="mu sm">Au lit avant <b>${tmS(tmM(pr.wake)-(+pr.sleepH||8)*60)}</b></p></section>
 <section class="card g col"><h2>Tutoriel et test</h2><p class="mu sm">Revois le tour du site, ou rejoue l’inscription comme un nouveau venu, sans rien changer à ton compte.</p><div class="row" style="gap:8px;justify-content:flex-start"><button class="pill g" data-a="tuagain">Revoir le tutoriel</button><button class="pill g" data-a="qztest">Tester l’inscription</button></div></section>
-${window.__account?`<section class="card g col"><h2>Mon compte</h2><p class="mu sm">${window.__account.email?`Connecté : ${esc(window.__account.email)}. Tes données sont enregistrées dans ton compte.`:'Mode essai, sans compte. Tes données disparaissent si tu te déconnectes.'}</p><button class="pill g" data-a="logout">Se déconnecter</button></section>`:''}
+${window.__account?`<section class="card g col"><h2>Mon compte</h2><p class="mu sm">${window.__account.email?`Connecté : ${esc(window.__account.email)}. Tes données sont enregistrées dans ton compte.`:'Mode essai, sans compte. Tes données disparaissent si tu te déconnectes.'}</p><button class="pill g" data-a="logout">Se déconnecter</button>${window.__account.remove?'<button class="lnk dng" data-a="accdel">Supprimer mon compte</button>':''}</section>`:''}
+${SA?`<section class="card g col"><h2>Confidentialité</h2><p class="mu sm">Ce que GoPeak enregistre, pourquoi, et comment tout effacer.</p><a class="pill g" style="text-decoration:none;color:inherit" href="confidentialite.html">Lire la page confidentialité</a><p class="mu sm">Analyse par l’IA de Google : <b>${pr.aiOk?'autorisée':'pas autorisée'}</b>. ${pr.aiOk?'Tes photos et textes de repas sont envoyés à Google quand tu demandes une analyse.':'Rien n’est envoyé à Google sans ton accord.'}</p>${pr.aiOk?'<button class="pill g" data-a="aioff">Retirer mon accord</button>':''}</section>`:''}
 <section class="card g col"><h2>Mon objectif</h2><p class="mu sm">Ton défi a une date de début et de fin, et un poids à atteindre. L’accueil s’en sert pour afficher les jours restants et ta progression.</p><div class="grid2"><label class="f">Début<input type="date" data-c="settings.start" value="${esc(st.start)}"></label><label class="f">Fin<input type="date" data-c="settings.end" value="${esc(st.end)}"></label></div><div class="grid2"><label class="f">Prénom<input data-c="settings.name" value="${esc(st.name)}" maxlength="40"></label><label class="f">Poids visé (kg)<input data-c="settings.weightGoal" data-n="1" inputmode="decimal" value="${esc(st.weightGoal)}"></label></div></section>
 <section class="card g col"><h2>Mes habitudes</h2><p class="mu sm">Ce que tu veux faire chaque semaine, à cocher sur l’accueil. Le chiffre indique combien de jours sur 7 tu vises.</p>${c.habits.filter(h=>!h.archivedAt).map(h=>`<div class="row"><input data-hb="${esc(h.id)}" data-k="name" value="${esc(h.name)}" maxlength="40" aria-label="Nom"><select data-hb="${esc(h.id)}" data-k="target" style="width:84px" aria-label="Jours visés">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${h.target===n?'selected':''}>${n}/7</option>`).join('')}</select><button class="x" data-a="archh" data-v="${esc(h.id)}" aria-label="Retirer ${esc(h.name)}">×</button></div>`).join('')}<div class="row"><input id="nh" placeholder="Nouvelle habitude" maxlength="40" aria-label="Nouvelle habitude"><button class="pill g" data-a="addh">Ajouter</button></div></section>
 <section class="card g col"><h2>Calories</h2><p class="mu sm">Sert à calculer combien manger chaque jour pour ton objectif. Ces infos restent dans ton compte.</p><div class="grid2"><label class="f">Taille (cm)<input data-c="profile.height" data-n="1" inputmode="numeric" value="${esc(p.height)}"></label><label class="f">Né en<input type="month" data-c="profile.birth" value="${esc(p.birth)}"></label></div><div class="grid2"><label class="f">Sexe<select data-c="profile.sex"><option value="m" ${p.sex!=='f'?'selected':''}>Homme</option><option value="f" ${p.sex==='f'?'selected':''}>Femme</option></select></label><label class="f">Objectif<select data-c="profile.goal"><option value="gain" ${(p.goal||'gain')==='gain'?'selected':''}>Prendre du muscle</option><option value="keep" ${p.goal==='keep'?'selected':''}>Garder mon poids</option><option value="cut" ${p.goal==='cut'?'selected':''}>Perdre du gras</option></select></label></div><label class="f">Activité hors salle<select data-c="profile.activity"><option value="low" ${p.activity==='low'?'selected':''}>Faible, assis presque toute la journée</option><option value="light" ${p.activity==='light'?'selected':''}>Modérée, sport 3 à 5 fois par semaine</option><option value="active" ${p.activity==='active'?'selected':''}>Élevée, je bouge beaucoup</option></select></label><p class="mu sm">Dépense estimée ${g.keep} kcal · objectif ${g.kcal} kcal (${({gain:'prise de masse',keep:'maintien',cut:'perte de gras'})[p.goal||'gain']}) · ${g.prot} g de protéines. ${esc(g.why)}</p><div class="grid2"><label class="f">Mon objectif kcal (facultatif)<input data-c="nutrition.kcal" data-n="1" inputmode="numeric" placeholder="auto" value="${esc(c.nutrition?.kcal||'')}"></label><label class="f">Mes protéines en g (facultatif)<input data-c="nutrition.prot" data-n="1" inputmode="numeric" placeholder="auto" value="${esc(c.nutrition?.prot||'')}"></label></div></section>
@@ -1046,6 +1048,29 @@ ${window.__account?`<section class="card g col"><h2>Mon compte</h2><p class="mu 
 /* ---------- sheets ---------- */
 function sheet(h){$('#shc').innerHTML='<div class="grab"></div>'+h;$('#sh').classList.add('on');document.body.style.overflow='hidden'}
 function close(){$('#sh').classList.remove('on');document.body.style.overflow='';cache.meal=null}
+/* accord avant tout envoi à l'IA de Google (photo ou texte) ; demandé une fois, retirable dans Paramètres */
+let aiWait=null;
+function aiAsk(){
+  if(S.core.prefs.aiOk===true)return Promise.resolve();
+  if(aiWait)return Promise.reject({code:'non'});
+  return new Promise((ok,no)=>{
+    aiWait={ok,no};const e=document.createElement('div');e.id='aiq';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-labelledby','aiqt');
+    e.innerHTML=`<div><h2 id="aiqt">Envoyer à l’IA de Google ?</h2><p>Pour calculer un repas ou écrire une fiche d’exercice, GoPeak envoie à <b>Google (Gemini)</b> la photo ou le texte que tu donnes. Ton nom, ton email et ton poids ne sont pas envoyés.</p><p class="mu sm">Google peut s’en servir pour améliorer ses produits, et des personnes peuvent les relire. Évite les photos où l’on voit quelqu’un ou des infos privées.</p><button class="btn w" data-a="aiyes">Autoriser</button><button class="pill g" data-a="aino">Refuser</button><p class="mu sm">Si tu refuses, tu peux saisir tes repas à la main. Tu peux changer d’avis dans Paramètres. <a href="confidentialite.html" target="_blank" rel="noopener">En savoir plus</a></p></div>`;
+    document.body.appendChild(e);e.querySelector('button').focus();
+  });
+}
+function aiDone(y){const w=aiWait;aiWait=null;$('#aiq')?.remove();if(!w)return;if(y){S.core.prefs.aiOk=true;saveCore();w.ok()}else w.no({code:'non'})}
+function delSheet(){
+  sheet(`<h2>Supprimer mon compte</h2><div class="col" style="margin-top:12px"><p>Ton compte, tes séances, tes repas, tes pesées, tes habitudes et tes photos seront effacés pour toujours, ici et sur tes autres appareils. <b>On ne pourra pas les récupérer.</b></p><button class="pill g" data-a="bkdl">Télécharger d’abord une sauvegarde</button><label class="f">Pour confirmer, écris SUPPRIMER<input id="accw" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="btn w" data-a="accgo">Supprimer définitivement</button><button class="pill g" data-a="close">Annuler</button></div>`);
+}
+async function accGo(b){
+  if(($('#accw')?.value||'').trim().toUpperCase()!=='SUPPRIMER'){flash('Écris SUPPRIMER pour confirmer',1);return}
+  b.disabled=true;b.textContent='Suppression…';
+  try{await window.__account.remove()}catch(e){
+    b.disabled=false;b.textContent='Supprimer définitivement';
+    flash(e&&e.code==='absent'?'La suppression n’est pas encore disponible':e&&e.code==='photos'?'Toutes les photos n’ont pas pu être effacées. Ton compte existe encore, réessaie.':'La suppression n’a pas marché. Vérifie ta connexion et réessaie.',1);return}
+  document.body.innerHTML='<main style="padding:80px 24px;text-align:center"><h1>Compte supprimé</h1><p style="margin:12px 0 24px">Tes données et tes photos ont été effacées.</p><button class="btn" onclick="location.reload()">Revenir à l’accueil</button></main>';
+}
 function wSheet(d){
   d=d||T();const x=S.weights.find(w=>w.date===d);
   sheet(`<h2>${d===T()?'Pesée du jour':esc(F(d,{weekday:'long',day:'numeric',month:'long'}))}</h2><form id="wf" class="col" style="margin-top:14px"><input type="date" id="wd" value="${d}" max="${T()}" aria-label="Date"><input id="wv" inputmode="decimal" autocomplete="off" placeholder="Poids en kg" value="${x?esc(String(x.value).replace('.',',')):''}" aria-label="Poids en kilos" style="font-size:28px;font-weight:700;text-align:center"><button class="btn w" type="submit">Enregistrer</button>${x?`<button type="button" class="lnk dng" data-a="wdel" data-v="${d}">Supprimer cette pesée</button>`:''}</form>`);
@@ -1130,7 +1155,7 @@ async function aiFoods(text){
   const r=await sample.json(`Tu aides une appli de suivi nutritionnel (prise de masse, France). L’utilisateur décrit ce qu’il a mangé : « ${text.slice(0,600)} ». Sépare chaque aliment. Si la quantité est donnée (grammes, ml, pièces, cuillères, bol…), convertis-la en grammes ; sinon prends une portion habituelle pour un jeune homme. Donne des valeurs nutritionnelles typiques pour 100 g (marques françaises courantes si une marque est citée). Réponds uniquement en JSON : {"title": "nom court du repas en français", "items": [{"name": "aliment en français, avec la quantité dite si utile", "grams": nombre, "kcal100": nombre, "protein100": nombre, "carbs100": nombre, "fat100": nombre}]}. Si ce n’est pas de la nourriture, renvoie {"title":"","items":[]}.`,{modelTier:'default'});
   return r&&Array.isArray(r.items)?{title:String(r.title||'').slice(0,120),items:r.items.slice(0,20).map(it=>({name:String(it.name||'Aliment').slice(0,80),grams:Math.max(0,Math.round(+it.grams||0)),kcal100:+it.kcal100||0,protein100:+it.protein100||0,carbs100:+it.carbs100||0,fat100:+it.fat100||0}))}:{title:'',items:[]};
 }
-const aiErr=e=>flash(e&&e.code==='rate_limited'?'Trop de demandes, réessaie dans un instant':e&&e.code==='key'?'Clé Gemini refusée : vérifie-la dans Paramètres':e&&e.code==='busy'?'Le service d\'analyse est saturé, réessaie dans une minute':e&&e.code==='parse'?'Réponse de l\'IA illisible, réessaie':e&&e.code==='na'?(SA?'Ajoute ta clé Gemini dans Paramètres':'Calcul automatique indisponible, saisis les valeurs'):'Calcul impossible ('+(e&&(e.status||e.message)||'erreur').toString().slice(0,40)+'), réessaie',1);
+const aiErr=e=>flash(e&&e.code==='non'?'Rien n’a été envoyé. Tu peux saisir les valeurs à la main.':e&&e.code==='rate_limited'?'Trop de demandes, réessaie dans un instant':e&&e.code==='key'?'Clé Gemini refusée : vérifie-la dans Paramètres':e&&e.code==='busy'?'Le service d\'analyse est saturé, réessaie dans une minute':e&&e.code==='parse'?'Réponse de l\'IA illisible, réessaie':e&&e.code==='na'?(SA?'Ajoute ta clé Gemini dans Paramètres':'Calcul automatique indisponible, saisis les valeurs'):'Calcul impossible ('+(e&&(e.status||e.message)||'erreur').toString().slice(0,40)+'), réessaie',1);
 async function mealText(text){
   text=(text||'').trim();if(!text)return;
   const m={id:uid(),date:mday,kind:guessKind(),title:'',photo:'',items:[]};
@@ -1150,7 +1175,7 @@ async function mealPhoto(file){
       if(r&&Array.isArray(r.items)){m.title=String(r.title||'').slice(0,120);m.items=r.items.slice(0,20).map((it,i)=>({id:m.id+'-'+i,name:String(it.name||'Aliment').slice(0,80),grams:Math.max(0,Math.round(+it.grams||0)),kcal100:+it.kcal100||0,protein100:+it.protein100||0,carbs100:+it.carbs100||0,fat100:+it.fat100||0}))}
       if(!m.items.length)flash('Je n’ai pas reconnu d’aliment, ajoute-les à la main',1);
     }else flash(SA?'Ajoute ta clé Gemini dans Paramètres pour analyser les photos':'Analyse de photo indisponible, saisis les aliments',1);
-  }catch(e){e&&(e.code==='rate_limited'||e.code==='key'||e.code==='busy'||e.code==='parse')?aiErr(e):e&&e.code==='na'?flash(SA?'IA non configurée : colle ta clé Gemini dans Paramètres > IA des repas':'Analyse de photo indisponible, saisis les aliments',1):flash('Analyse impossible ('+(e&&(e.status||e.code)||(e&&e.message||'erreur')).toString().slice(0,40)+'), saisis les aliments',1)}
+  }catch(e){e&&(e.code==='non'||e.code==='rate_limited'||e.code==='key'||e.code==='busy'||e.code==='parse')?aiErr(e):e&&e.code==='na'?flash(SA?'IA non configurée : colle ta clé Gemini dans Paramètres > IA des repas':'Analyse de photo indisponible, saisis les aliments',1):flash('Analyse impossible ('+(e&&(e.status||e.code)||(e&&e.message||'erreur')).toString().slice(0,40)+'), saisis les aliments',1)}
   busyAI=false;render();mealSheet(m);
 }
 function guessKind(){const h=new Date().getHours();return h<11?'breakfast':h<15?'lunch':h<18?'snack':'dinner'}
@@ -1319,6 +1344,10 @@ document.addEventListener('click',async e=>{
   if(a==='qzquit'){qzTest=false;tab='profil';render();return}
   if(a==='qztest'){qzTest=true;qzGwTouched=false;scrollTo(0,0);render();return}
   if(a==='oblocal'){b.disabled=true;const o=await window.__localTransfer();if(o)importTransfer(o);else{b.disabled=false;flash('Rien trouvé sur cet appareil',1)}return}
+  if(a==='aiyes'||a==='aino'){aiDone(a==='aiyes');return}
+  if(a==='aioff'){S.core.prefs.aiOk=false;saveCore();render();flash('Accord retiré');return}
+  if(a==='accdel'){delSheet();return}
+  if(a==='accgo'){accGo(b);return}
   if(a==='logout'){if(window.__account)window.__account.signOut();return}
   if(a==='trin'){const t=$('#trx').value.trim();try{const o=JSON.parse(t);if(!o||o.wa!=='transfer')throw 0;importTransfer(o)}catch(err){flash('Ce texte n’est pas un transfert GoPeak',1)}return}
   if(a==='fresh'){doImport({version:1,settings:{start:T(),end:'2027-05-22',name:'',weightGoal:70},habits:[],weeks:{},exercises:[],sessions:[],weights:[],nutrition:{goals:{},meals:[]},training:{templates:[]}},false);return}
@@ -1506,7 +1535,7 @@ try{
   if(!db||!id){clearTimeout(to);mode='anon';render();return}
   const base='data/users/'+id;col=db.collection(base);sesC=db.collection(base+'/lists/sessions');mealC=db.collection(base+'/lists/meals');photoC=db.collection(base+'/lists/photos');
   claude.use('assets').then(a=>{assets=a;if(mode==='ok'&&tab==='corps')render()}).catch(()=>{});
-  claude.use('sample').then(s=>{sample=s}).catch(()=>{});
+  claude.use('sample').then(s=>{sample=s&&SA?{limits:()=>s.limits(),json:async(p,o)=>{await aiAsk();return s.json(p,o)}}:s}).catch(()=>{});
   try{
     const [c,wk,wt,dr,ss,ms,ps]=await Promise.all([col.doc('core').get(),col.doc('weeks').get(),col.doc('weights').get(),col.doc('draft').get(),sesC.get(),mealC.get(),photoC.get()]);
     clearTimeout(to);

@@ -37,8 +37,10 @@ form{display:grid;gap:14px}@media(min-width:560px){form{grid-template-columns:1f
 `;
 
 const PAGES = [
-  ['programmes-musculation.html', 'Programmes'], ['exercices-musculation.html', 'Exercices'], ['calcul-calories-proteines.html', 'Calcul calories et protéines'],
+  ['programmes-musculation.html', 'Programmes'], ['exercices-musculation.html', 'Exercices'], ['calcul-calories-proteines.html', 'Calcul calories et protéines'], ['confidentialite.html', 'Confidentialité'],
 ];
+// adresse de contact affichée sur la page confidentialité : À REMPLIR avant la mise en ligne
+const CONTACT = '';
 const page = ({ file, title, desc, h1, crumb, body, script = '' }) => {
   const url = SITE + file, up = crumb ? [['GoPeak', SITE], crumb, [h1, url]] : [['GoPeak', SITE], [h1, url]];
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: up.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
@@ -163,6 +165,40 @@ r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches
 ` });
 
 fs.writeFileSync(path.join(ROOT, 'pages.css'), css);
+/* ---------- confidentialité ---------- */
+page({
+  file: 'confidentialite.html', title: 'Confidentialité | GoPeak', h1: 'Confidentialité',
+  desc: 'Ce que GoPeak enregistre, pourquoi, avec qui c’est partagé, et comment récupérer ou effacer tes données.',
+  body: `<p>GoPeak sert à suivre tes séances, tes repas et tes progrès. Cette page dit ce qui est enregistré, pourquoi, et comment tout effacer. Dernière mise à jour : 25 décembre 2026.</p>
+<section class="c"><h2 style="margin-top:0">En bref</h2><ul><li>Pas de publicité, pas de vente de données, pas d’outil qui te suit sur d’autres sites.</li><li>Tes données servent uniquement à faire marcher GoPeak.</li><li>Rien n’est envoyé à une IA sans ton accord.</li><li>Tu peux supprimer ton compte et tes données toi-même, à tout moment.</li></ul></section>
+<h2>Ce que GoPeak enregistre</h2>
+<ul><li><b>Ton compte :</b> ton email et ton mot de passe, qui est chiffré : GoPeak ne peut pas le lire. Si tu te connectes avec Google, GoPeak reçoit ton email, ton nom et ta photo de profil Google.</li>
+<li><b>Ton profil :</b> prénom, sexe, date de naissance, taille, poids, objectif et niveau d’activité. Ils servent à calculer tes calories et tes protéines.</li>
+<li><b>Ton suivi :</b> séances, pesées, repas, habitudes, sommeil et programme.</li>
+<li><b>Tes photos :</b> photos de repas et photos de progression, dans un espace privé lié à ton compte.</li></ul>
+<p>Certaines de ces informations parlent de ton corps ou de ta santé. Tu choisis de les donner, et GoPeak les utilise avec ton accord. Tu peux les modifier ou les effacer dans l’appli.</p>
+<h2>Les services utilisés</h2>
+<ul><li><b>Supabase</b> garde les comptes, les données et les photos.</li>
+<li><b>Vercel</b> affiche le site. Comme tout hébergeur, il reçoit ton adresse IP et le type de ton appareil.</li>
+<li><b>Google (Gemini)</b> analyse un repas ou écrit une fiche d’exercice, seulement si tu as donné ton accord et quand tu le demandes. Google reçoit la photo ou le texte, sans ton nom, ton email ni ton poids. Google peut s’en servir pour améliorer ses produits, et des personnes peuvent les relire. Tu peux retirer ton accord dans Paramètres.</li>
+<li><b>Google (connexion)</b>, si tu choisis « Continuer avec Google ».</li>
+<li><b>Open Food Facts</b> reçoit le nom du produit que tu cherches.</li></ul>
+<p>Certains de ces services peuvent traiter des données hors de l’Union européenne.</p>
+<h2>Sur ton appareil</h2>
+<p>GoPeak garde sur ton appareil ta connexion, les changements pas encore envoyés et de quoi s’ouvrir sans réseau. Il n’y a pas de cookie publicitaire.</p>
+<h2>Combien de temps</h2>
+<p>Tes données restent tant que ton compte existe. Quand tu le supprimes, tes données et tes photos sont effacées tout de suite. Des copies de sécurité techniques peuvent rester un temps limité chez l’hébergeur.</p>
+<h2 id="supprimer">Supprimer ton compte</h2>
+<p>Dans GoPeak, va dans <b>Paramètres</b>, puis <b>Mon compte</b>, et touche <b>Supprimer mon compte</b>. Tu peux d’abord télécharger une copie de tes données dans <b>Sauvegarde</b>.</p>
+<h2>Tes droits</h2>
+<p>Tu peux demander à voir, corriger, récupérer ou effacer tes données, et retirer ton accord. Si la réponse ne te convient pas, tu peux écrire à la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+<h2>Âge</h2>
+<p>Si tu as moins de 15 ans, demande l’accord d’un parent avant de créer un compte.</p>
+<h2>Contact</h2>
+<p>${CONTACT ? `Pour toute question sur tes données : <a href="mailto:${CONTACT}">${CONTACT}</a>.` : '<b>[adresse de contact à ajouter]</b>'}</p>`,
+});
+if (!CONTACT) console.warn('confidentialite.html : adresse de contact manquante, ne pas mettre en ligne');
+
 const today = new Date().toISOString().slice(0, 10), all = ['', ...PAGES.map(p => p[0]), ...PR.map(p => p.file)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(f => `<url><loc>${SITE}${f}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log(all.length + ' adresses, ' + EX.length + ' exercices');

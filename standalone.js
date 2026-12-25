@@ -107,8 +107,9 @@
   };
   let busy = false, again = false, tmr = 0;
   const save = () => { try { localStorage.setItem('wa-pending', JSON.stringify([...pending])) } catch (e) {} };
-  const run = async () => { if (busy) { again = true; return } busy = true; try { await flush() } catch (e) {} busy = false; if (again) { again = false; run() } };
-  const write = (path, v) => { pending.set(path, v); save(); clearTimeout(tmr); tmr = setTimeout(run, 250) };
+  const run = async () => { if (stopped) return; if (busy) { again = true; return } busy = true; try { await flush() } catch (e) {} busy = false; if (again) { again = false; run() } };
+  let stopped = false;                // vrai pendant la suppression du compte : plus rien ne part
+  const write = (path, v) => { if (stopped) return; pending.set(path, v); save(); clearTimeout(tmr); tmr = setTimeout(run, 250) };
   setInterval(() => { if (pending.size) run() }, 15000);
   window.__sync = async () => { clearTimeout(tmr); for (let i = 0; i < 3 && pending.size; i++) { while (busy) await new Promise(r => setTimeout(r, 100)); await flush().catch(() => {}) } return pending.size === 0 };
   addEventListener('visibilitychange', () => { if (document.hidden && pending.size) run() });
@@ -148,6 +149,31 @@
       const { data } = await sb.storage.from('photos').createSignedUrls(part.map(n => me.id + '/' + n), 60 * 60 * 24 * 7);
       (data || []).forEach((d, j) => { if (d.signedUrl) urls.set(part[j], d.signedUrl) });
     }
+  };
+  /* supprimer le compte : photos, puis compte (ses données partent avec), puis copies de cet appareil */
+  const removeAccount = async () => {
+    const ready = await sb.rpc('supprimer_mon_compte', { confirmer: false });   // n'efface rien, vérifie que c'est possible
+    if (ready.error) throw { code: ready.error.code === 'PGRST202' ? 'absent' : 'net' };
+    stopped = true; clearTimeout(tmr);
+    try {
+      for (let i = 0; busy && i < 100; i++) await new Promise(r => setTimeout(r, 100));
+      const box = sb.storage.from('photos');
+      for (;;) {
+        const { data, error } = await box.list(me.id, { limit: 100 });
+        if (error) throw { code: 'photos' };
+        const files = data.filter(f => f.id).map(f => me.id + '/' + f.name);
+        if (!files.length) break;
+        const del = await box.remove(files);
+        if (del.error || !(del.data || []).length) throw { code: 'photos' };
+      }
+      const { error } = await sb.rpc('supprimer_mon_compte', { confirmer: true });
+      if (error) throw { code: 'net' };
+    } catch (e) { stopped = false; if (pending.size) run(); throw e }
+    pending.clear(); mem.clear();
+    try { localStorage.removeItem('wa-pending'); localStorage.removeItem(KEY) } catch (e) {}
+    try { (await idb()).close(); await new Promise(r => { const q = indexedDB.deleteDatabase('winter-arc'); q.onsuccess = q.onerror = q.onblocked = r }) } catch (e) {}
+    await sb.auth.signOut({ scope: 'local' }).catch(() => {});
+    try { localStorage.removeItem('wa-auth') } catch (e) {}
   };
   const putBlob = async (id, blob) => {
     const { error } = await sb.storage.from('photos').upload(me.id + '/' + id, blob, { contentType: blob.type || 'image/jpeg', upsert: true });
@@ -192,7 +218,7 @@
 <li><h3>Alimentation</h3><p>Ajoute un repas en photo ou en quelques mots. GoPeak estime les calories et les protéines, et tu peux corriger.</p></li>
 <li><h3>Suivi</h3><p>Regarde ton poids, tes records et tes photos de progression évoluer.</p></li>
 <li><h3>Objectifs et habitudes</h3><p>Prise de muscle, maintien ou perte de poids&nbsp;: coche chaque jour tes habitudes, comme le sommeil ou l’hydratation.</p></li>
-</ul><h2 style="margin-top:32px">À lire sans compte</h2><p class="lk"><a href="programmes-musculation.html">Programmes de musculation gratuits</a><a href="exercices-musculation.html">Exercices expliqués en dessins</a><a href="calcul-calories-proteines.html">Calcul des calories et des protéines</a></p></section>`;
+</ul><h2 style="margin-top:32px">À lire sans compte</h2><p class="lk"><a href="programmes-musculation.html">Programmes de musculation gratuits</a><a href="exercices-musculation.html">Exercices expliqués en dessins</a><a href="calcul-calories-proteines.html">Calcul des calories et des protéines</a><a href="confidentialite.html">Confidentialité</a></p></section>`;
   const showLogin = () => new Promise(resolve => {
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     const w = document.createElement('div'); w.id = 'wa-auth';
@@ -246,7 +272,7 @@ ${signup ? '' : '<button class="alt" type="button" data-k="fg">Mot de passe oubl
     let { data: { session } } = await sb.auth.getSession();
     if (recovery && session) { await askNewPassword(); history.replaceState(null, '', location.pathname) }
     me = session?.user || await showLogin();
-    window.__account = { email: me.email || me.phone || (me.user_metadata && me.user_metadata.email) || '', signOut: async () => { await flush().catch(() => {}); try { localStorage.removeItem('wa-pending') } catch (e) {} await sb.auth.signOut(); location.reload() } };
+    window.__account = { email: me.email || me.phone || (me.user_metadata && me.user_metadata.email) || '', signOut: async () => { await flush().catch(() => {}); try { localStorage.removeItem('wa-pending') } catch (e) {} await sb.auth.signOut(); location.reload() }, remove: removeAccount };
     await loadAll();
   })();
   window.__blobReady = window.__authReady.then(loadPhotos).catch(() => {});
