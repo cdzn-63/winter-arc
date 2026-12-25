@@ -39,8 +39,8 @@ form{display:grid;gap:14px}@media(min-width:560px){form{grid-template-columns:1f
 const PAGES = [
   ['programmes-musculation.html', 'Programmes'], ['exercices-musculation.html', 'Exercices'], ['calcul-calories-proteines.html', 'Calcul calories et protéines'], ['confidentialite.html', 'Confidentialité'],
 ];
-// adresse de contact affichée sur la page confidentialité : À REMPLIR avant la mise en ligne
-const CONTACT = '';
+// adresse de contact affichée sur la page confidentialité
+const CONTACT = 'gopeak.contact@gmail.com';
 const page = ({ file, title, desc, h1, crumb, body, script = '' }) => {
   const url = SITE + file, up = crumb ? [['GoPeak', SITE], crumb, [h1, url]] : [['GoPeak', SITE], [h1, url]];
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: up.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
