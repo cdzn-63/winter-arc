@@ -375,23 +375,30 @@ function slope(){
 }
 function setBurn(d,v){const b=S.core.burn=S.core.burn||{};if(v>0&&v<8000)b[d]=Math.round(v);else delete b[d];Object.keys(b).sort().slice(0,-40).forEach(k=>delete b[k]);saveCore();pushWidget()}
 function takeBurn(){const v=burnHash();if(v===null||!S)return;setBurn(T(),v);try{history.replaceState(null,'',location.pathname+location.search+'#'+tab)}catch(e){}flash('Bracelet : '+v+' kcal actives aujourd’hui');render()}
-addEventListener('hashchange',()=>{if(burnHash()!==null)takeBurn();if(hashVal('sleep')!==null)takeSleep()});
+addEventListener('hashchange',()=>{if(burnHash()!==null)takeBurn();if(hashVal('sleep')!==null)takeSleep();if(hashVal('pas')!==null)takePas()});
 const sleepGoal=()=>Math.round((+(S.core.prefs||{}).sleepH||8)*60);
 const hm=m=>Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');
 function setSleep(d,m){const z=S.core.sleep=S.core.sleep||{};if(m>0&&m<1200)z[d]=Math.round(m);else delete z[d];Object.keys(z).sort().slice(0,-40).forEach(k=>delete z[k]);saveCore();
   const w=week(mon(d),true),h=w.habits.find(x=>/sommeil/i.test(x.name));if(h&&m>=sleepGoal()){const c=w.checks[h.id]||(w.checks[h.id]=[]);if(!c.includes(d)){c.push(d);saveWeeks()}}pushWidget()}
 function takeSleep(){let v=hashVal('sleep');if(v===null||!S)return;if(v>1440)v=Math.round(v/60);else if(v>0&&v<=24)v=v*60;setSleep(T(),v);try{history.replaceState(null,'',location.pathname+location.search+'#'+tab)}catch(e){}render();setTimeout(()=>flash('Sommeil : '+hm(v)+(v>=sleepGoal()?' · habitude cochée ✓':'')),400)}
 function burnAvg(){const b=S.core.burn||{},t=T(),v=Object.keys(b).filter(k=>k<t&&diff(k,t)<=7).map(k=>b[k]);return v.length>=2?v.reduce((x,y)=>x+y)/v.length:null}
+// Pas : moyenne par jour, saisie à la main ou envoyée par un raccourci (#pas-9200). Valable 14 jours.
+const PAS_REF={low:4000,light:7000,active:11000};
+const pasNow=()=>{const x=S.core.pas;return x&&x.v>0&&x.d&&diff(x.d,T())<14?x:null};
+function pasSet(v,src){v=Math.round(v);if(v>0&&v<=60000)S.core.pas={v,d:T(),src};else delete S.core.pas;saveCore()}
+// Écart avec les pas déjà comptés dans le niveau d'activité : environ 0,5 kcal par kg et par km en plus du repos
+function pasKcal(w,h,act){const x=pasNow();if(!x)return null;const km=(x.v-(PAS_REF[act]||7000))*h*0.414/1e5;return Math.max(-300,Math.min(500,Math.round(km*w*0.5)))}
+function takePas(){const v=hashVal('pas');if(v===null||!S||!S.core)return;const a=goals().kcal;pasSet(v,'rac');const g=goals();try{history.replaceState(null,'',location.pathname+location.search+'#'+tab)}catch(e){}render();setTimeout(()=>flash(v>0&&v<=60000?`${v.toLocaleString('fr-FR')} pas par jour${g.kcal!==a?` · objectif ${g.kcal.toLocaleString('fr-FR')} kcal`:' enregistrés'}`:'Nombre de pas illisible',!(v>0&&v<=60000)),400)}
 function goals(){
   const p=S.core.profile,w=lastW(),h=p.height||189,f={low:1.4,light:1.55,active:1.72}[p.activity||'light'];
-  const bmr=10*w+6.25*h-5*age()+(p.sex==='f'?-161:5),ba=burnAvg(),keep=ba!==null?bmr*1.1+ba:bmr*f,sl=slope();
+  const bmr=10*w+6.25*h-5*age()+(p.sex==='f'?-161:5),pk=pasKcal(w,h,p.activity||'light'),ba=pk===null?burnAvg():null,keep=ba!==null?bmr*1.1+ba:bmr*f+(pk||0),sl=slope();
   let adj=0,why='';
   if(sl!==null&&sl<0.1){adj=150;why=`Ton poids bouge peu (${sl>=0?'+':''}${num(sl)} kg/sem) : +150 kcal.`}
   else if(sl!==null&&sl>0.6){adj=-150;why=`Tu prends vite (+${num(sl)} kg/sem) : −150 kcal.`}
   else if(sl!==null)why=`Tu prends ${num(sl)} kg/sem, c’est le bon rythme.`;
   const ov=S.core.nutrition||{};
   const gd=p.goal||'gain',sur=gd==='cut'?-400:gd==='keep'?0:300;if(gd!=='gain'){adj=0;why=''}
-  return {kcal:ov.kcal||Math.round((keep+sur+adj)/10)*10,prot:ov.prot||Math.round(w*2),keep:Math.round(keep/10)*10,why,manual:!!(ov.kcal||ov.prot),band:ba};
+  return {kcal:ov.kcal||Math.round((keep+sur+adj)/10)*10,prot:ov.prot||Math.round(w*2),keep:Math.round(keep/10)*10,why,manual:!!(ov.kcal||ov.prot),mk:!!ov.kcal,band:ba,pas:pk};
 }
 const mealK=m=>m.items.reduce((n,i)=>n+i.grams*i.kcal100/100,0);
 const mealP=m=>m.items.reduce((n,i)=>n+i.grams*i.protein100/100,0);
@@ -405,7 +412,7 @@ const TU_S=[
  ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. Touche « Fiche » pour voir le mouvement dessiné, les muscles travaillés et comment bien faire l’exercice. Quand tu veux, va dans Programmes : réponds à 8 questions pour avoir un programme sur mesure, ou crée tes propres séances.'],
  ['repas','🍽️','Alimentation','Prends ton assiette en photo ou écris ce que tu as mangé : les calories et les protéines sont calculées pour toi.'],
  ['corps','📈','Suivi','Ta courbe de poids, tes records, ton volume d’entraînement par semaine et par muscle, et tes photos pour voir ton évolution.'],
- ['profil','⚙️','Paramètres','Ton objectif, tes habitudes et le thème clair ou sombre : tout se change ici.'],
+ ['profil','⚙️','Paramètres','Ton objectif, tes habitudes et le thème clair ou sombre : tout se change ici. Ajoute aussi tes pas pour que tes calories suivent ce que tu marches.'],
  [null,'🎯','Fixons tes objectifs','Quelques réglages rapides pour que tes habitudes collent à ta vie.']
 ];
 const tmS=m=>String(Math.floor(((m%1440)+1440)%1440/60)).padStart(2,'0')+':'+String(((m%60)+60)%60).padStart(2,'0');
@@ -1040,9 +1047,17 @@ ${window.__account?`<section class="card g col"><h2>Mon compte</h2><p class="mu 
 <section class="card g col"><h2>Mon objectif</h2><p class="mu sm">Ton défi a une date de début et de fin, et un poids à atteindre. L’accueil s’en sert pour afficher les jours restants et ta progression.</p><div class="grid2"><label class="f">Début<input type="date" data-c="settings.start" value="${esc(st.start)}"></label><label class="f">Fin<input type="date" data-c="settings.end" value="${esc(st.end)}"></label></div><div class="grid2"><label class="f">Prénom<input data-c="settings.name" value="${esc(st.name)}" maxlength="40"></label><label class="f">Poids visé (kg)<input data-c="settings.weightGoal" data-n="1" inputmode="decimal" value="${esc(st.weightGoal)}"></label></div></section>
 <section class="card g col"><h2>Mes habitudes</h2><p class="mu sm">Ce que tu veux faire chaque semaine, à cocher sur l’accueil. Le chiffre indique combien de jours sur 7 tu vises.</p>${c.habits.filter(h=>!h.archivedAt).map(h=>`<div class="row"><input data-hb="${esc(h.id)}" data-k="name" value="${esc(h.name)}" maxlength="40" aria-label="Nom"><select data-hb="${esc(h.id)}" data-k="target" style="width:84px" aria-label="Jours visés">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${h.target===n?'selected':''}>${n}/7</option>`).join('')}</select><button class="x" data-a="archh" data-v="${esc(h.id)}" aria-label="Retirer ${esc(h.name)}">×</button></div>`).join('')}<div class="row"><input id="nh" placeholder="Nouvelle habitude" maxlength="40" aria-label="Nouvelle habitude"><button class="pill g" data-a="addh">Ajouter</button></div></section>
 <section class="card g col"><h2>Calories</h2><p class="mu sm">Sert à calculer combien manger chaque jour pour ton objectif. Ces infos restent dans ton compte.</p><div class="grid2"><label class="f">Taille (cm)<input data-c="profile.height" data-n="1" inputmode="numeric" value="${esc(p.height)}"></label><label class="f">Né en<input type="month" data-c="profile.birth" value="${esc(p.birth)}"></label></div><div class="grid2"><label class="f">Sexe<select data-c="profile.sex"><option value="m" ${p.sex!=='f'?'selected':''}>Homme</option><option value="f" ${p.sex==='f'?'selected':''}>Femme</option></select></label><label class="f">Objectif<select data-c="profile.goal"><option value="gain" ${(p.goal||'gain')==='gain'?'selected':''}>Prendre du muscle</option><option value="keep" ${p.goal==='keep'?'selected':''}>Garder mon poids</option><option value="cut" ${p.goal==='cut'?'selected':''}>Perdre du gras</option></select></label></div><label class="f">Activité hors salle<select data-c="profile.activity"><option value="low" ${p.activity==='low'?'selected':''}>Faible, assis presque toute la journée</option><option value="light" ${p.activity==='light'?'selected':''}>Modérée, sport 3 à 5 fois par semaine</option><option value="active" ${p.activity==='active'?'selected':''}>Élevée, je bouge beaucoup</option></select></label><p class="mu sm">Dépense estimée ${g.keep} kcal · objectif ${g.kcal} kcal (${({gain:'prise de masse',keep:'maintien',cut:'perte de gras'})[p.goal||'gain']}) · ${g.prot} g de protéines. ${esc(g.why)}</p><div class="grid2"><label class="f">Mon objectif kcal (facultatif)<input data-c="nutrition.kcal" data-n="1" inputmode="numeric" placeholder="auto" value="${esc(c.nutrition?.kcal||'')}"></label><label class="f">Mes protéines en g (facultatif)<input data-c="nutrition.prot" data-n="1" inputmode="numeric" placeholder="auto" value="${esc(c.nutrition?.prot||'')}"></label></div></section>
+${pasV(g)}
 <section class="card g col"><h2>Sauvegarde</h2><p class="mu sm">${S.sessions.length} séances, ${S.weights.length} pesées, ${S.meals.length} repas, ${S.photos.length} photos.${SA?(window.__cloud?' Tout est enregistré dans ton compte. Tu peux en télécharger une copie, par sécurité ou pour la garder.':' Tout est gardé sur cet appareil : télécharge une sauvegarde de temps en temps.'):''}</p>${SA?'<button class="pill g" data-a="bkdl">Télécharger une sauvegarde complète</button>':'<button class="pill g" data-a="xfer">Transférer vers mon site</button>'}<div class="grid2"><button class="pill g" data-a="copy">Copier mes données</button><label class="pill g" style="cursor:pointer">Importer un fichier<input type="file" accept="application/json,.json" id="imp" hidden></label></div></section>`;
 }
 
+function pasV(g){
+  const x=pasNow(),old=S.core.pas&&!x,u=location.origin+location.pathname+'#pas-';
+  return `<section class="card g col"><h2>Mes pas</h2><p class="mu sm">Plus tu marches, plus GoPeak augmente tes calories. Indique ta moyenne de pas par jour, visible dans l’appli Santé.</p>
+${x?`<p class="sm"><b>${x.v.toLocaleString('fr-FR')} pas par jour</b><br><span class="mu">${g.mk?'Ton objectif de calories est fixé à la main, donc il ne change pas.':g.pas?`${g.pas>0?'+':'−'}${Math.abs(g.pas)} kcal par jour sur ton objectif.`:'Déjà compté dans ton niveau d’activité.'} Mis à jour le ${esc(F(x.d,{day:'numeric',month:'long'}))}.</span></p>`:old?'<p class="mu sm">Ta moyenne date de plus de deux semaines : mets-la à jour.</p>':''}
+<div class="row"><input id="pasn" inputmode="numeric" maxlength="6" placeholder="Ex : 9200" value="${x?x.v:''}" aria-label="Pas par jour en moyenne"><button class="pill g" data-a="passet">Enregistrer</button></div>
+<details><summary class="lnk">Le remplir tout seul avec un raccourci iPhone</summary><ol class="pqn"><li>Dans l’appli Raccourcis, crée un raccourci nommé « Pas GoPeak ».</li><li>Ajoute « Rechercher des échantillons de santé » : type <b>Pas</b>, date de début dans les <b>7 derniers jours</b>, regrouper par <b>Jour</b>.</li><li>Ajoute « Calculer les statistiques » : <b>Somme</b>.</li><li>Ajoute « Calculer » : <b>÷ 7</b>, puis « Arrondir le nombre ».</li><li>Ajoute « Texte » : colle l’adresse ci-dessous et mets le nombre arrondi juste après, sans espace.</li><li>Ajoute « Ouvrir les URL » avec ce texte.</li></ol><button class="pill g" style="width:100%" data-a="pascopy" data-v="${esc(u)}">Copier l’adresse</button><p class="mu sm" style="margin-top:10px">Lance-le une fois par semaine. Il ouvre ton navigateur : connecte-toi à GoPeak dedans la première fois. Les noms peuvent changer un peu selon ton iPhone.</p></details></section>`;
+}
 /* ---------- sheets ---------- */
 function sheet(h){$('#shc').innerHTML='<div class="grab"></div>'+h;$('#sh').classList.add('on');document.body.style.overflow='hidden'}
 function close(){$('#sh').classList.remove('on');document.body.style.overflow='';cache.meal=null}
@@ -1281,7 +1296,7 @@ async function doImport(O,merge){
     let i=0;for(const s of N.sessions){await sesC.doc(s.id).set(s);i++;const e=$('#ip');if(e)e.textContent=`${i} / ${N.sessions.length} séances`}
     for(const m of N.meals)await mealC.doc(m.id).set(m);
     const un=(a,b)=>[...a.filter(x=>!b.some(y=>y.id===x.id)),...b];S={core:N.core,weeks:N.weeks,weights:N.weights,sessions:un(S?S.sessions:[],N.sessions),meals:un(S?S.meals:[],N.meals),photos:S?S.photos:[]};
-    mode='ok';theme();favShaker();takeBurn();takeSleep();flash('Données importées');
+    mode='ok';theme();favShaker();takeBurn();takeSleep();takePas();flash('Données importées');
   }catch(e){mode=S?'ok':'empty';flash('Import interrompu, réessaie',1)}
   render();
 }
@@ -1319,6 +1334,8 @@ document.addEventListener('click',async e=>{
   if(a==='qzquit'){qzTest=false;tab='profil';render();return}
   if(a==='qztest'){qzTest=true;qzGwTouched=false;scrollTo(0,0);render();return}
   if(a==='oblocal'){b.disabled=true;const o=await window.__localTransfer();if(o)importTransfer(o);else{b.disabled=false;flash('Rien trouvé sur cet appareil',1)}return}
+  if(a==='passet'){const v=+($('#pasn').value.replace(/\D/g,'')||0);if(v>60000){flash('Vérifie le nombre de pas par jour',1);return}pasSet(v,'main');render();flash(v?'Pas enregistrés':'Pas effacés');return}
+  if(a==='pascopy'){try{await navigator.clipboard.writeText(v);flash('Adresse copiée')}catch(e){prompt('Copie cette adresse',v)}return}
   if(a==='logout'){if(window.__account)window.__account.signOut();return}
   if(a==='trin'){const t=$('#trx').value.trim();try{const o=JSON.parse(t);if(!o||o.wa!=='transfer')throw 0;importTransfer(o)}catch(err){flash('Ce texte n’est pas un transfert GoPeak',1)}return}
   if(a==='fresh'){doImport({version:1,settings:{start:T(),end:'2027-05-22',name:'',weightGoal:70},habits:[],weeks:{},exercises:[],sessions:[],weights:[],nutrition:{goals:{},meals:[]},training:{templates:[]}},false);return}
@@ -1515,7 +1532,7 @@ try{
     S={core,weeks:wk.exists?JSON.parse(JSON.stringify(wk.data().weeks||{})):{},weights:wt.exists?JSON.parse(JSON.stringify(wt.data().list||[])):[],sessions:ss.docs.map(d=>JSON.parse(JSON.stringify(d.data()))),meals:ms.docs.map(d=>JSON.parse(JSON.stringify(d.data()))),photos:ps.docs.map(d=>JSON.parse(JSON.stringify(d.data())))};
     draft=dr.exists&&dr.data().d?JSON.parse(JSON.stringify(dr.data().d)):null;
     if(window.__blobReady)await window.__blobReady;
-    mode='ok';theme();favShaker();pushWidget();takeBurn();takeSleep();
+    mode='ok';theme();favShaker();pushWidget();takeBurn();takeSleep();takePas();
   }catch(e){clearTimeout(to);mode='err'}
   render();
 })();
