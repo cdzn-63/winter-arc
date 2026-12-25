@@ -31,11 +31,17 @@ jobs:
           xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID"
           xcrun simctl install "$ID" appli/ios/App/build/Build/Products/Debug-iphonesimulator/App.app
           SIMCTL_CHILD_GOPEAK_VERIF=1 xcrun simctl launch "$ID" fr.gopeak.app
-          sleep 30
-          xcrun simctl io "$ID" screenshot captures/ouverture.png
           D="$(xcrun simctl get_app_container "$ID" fr.gopeak.app data)/Documents"
+          for i in $(seq 1 90); do [ -f "$D/verif.txt" ] && break; sleep 1; done
+          sleep 5
+          xcrun simctl io "$ID" screenshot captures/ouverture.png
           cp "$D"/verif.txt "$D"/widget-*.png captures/
           cat captures/verif.txt
+          # petites copies dans le journal, pour les relire sans télécharger l'archive
+          for f in ouverture widget-petit widget-moyen; do
+            sips -s format jpeg -s formatOptions 60 -Z 900 captures/$f.png --out /tmp/$f.jpg >/dev/null
+            echo "IMAGE $f $(base64 -i /tmp/$f.jpg | tr -d '\n')"
+          done
           grep -q 'habitudes lues : 5' captures/verif.txt
       - uses: actions/upload-artifact@v4
         if: always()

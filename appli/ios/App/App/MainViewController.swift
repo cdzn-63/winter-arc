@@ -6,7 +6,7 @@ class MainViewController: CAPBridgeViewController {
         #if DEBUG
         if ProcessInfo.processInfo.environment["GOPEAK_VERIF"] == "1" {
             Task { @MainActor in
-                await Verification.lancer { [weak self] js in self?.webView?.evaluateJavaScript(js, completionHandler: nil) }
+                if let page = webView { await Verification.lancer(page) }
             }
         }
         #endif
