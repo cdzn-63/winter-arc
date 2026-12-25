@@ -120,6 +120,8 @@ svg.i{width:22px;height:22px;fill:currentColor;stroke:none}
 .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--ac2),var(--ac))}
 .li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--ln);width:100%;text-align:left}
 .li:first-child{border-top:0}
+.wc{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:ew-resize;margin-top:12px;border-radius:12px}.wc-t{text-align:center;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}.wc-l{stroke:currentColor;stroke-width:1.5;opacity:.35}
+.hist-b{width:100%;min-height:44px;text-align:left}.hist-b i{display:inline-block;font-style:normal;font-size:20px;line-height:1;margin-left:10px;transform:rotate(90deg);transition:transform .25s}.hist.on .hist-b i{transform:rotate(-90deg)}.hist-l{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}.hist.on .hist-l{grid-template-rows:1fr}.hist-l>div{overflow:hidden;min-height:0}@media (prefers-reduced-motion:reduce){.hist-l,.hist-b i{transition:none}}
 .card.plist{padding-top:4px;padding-bottom:4px}.prow{min-height:54px}.prow b{flex:none}.prow .sm{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pback{display:flex;align-items:center;gap:6px;margin:6px 0 4px}.pback span{font-size:26px;line-height:1}
 .li b{font-weight:600}
 .tag{font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(255,59,48,.16);color:var(--ac);white-space:nowrap}
@@ -406,7 +408,7 @@ const TU_S=[
  ['home','🏠','Accueil','Ton jour du défi, ta séance du jour, ton poids et tes habitudes. Touche un rond pour cocher une habitude.'],
  ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. Touche « Fiche » pour voir le mouvement dessiné, les muscles travaillés et comment bien faire l’exercice. Quand tu veux, va dans Programmes : réponds à 8 questions pour avoir un programme sur mesure, ou crée tes propres séances.'],
  ['repas','🍽️','Alimentation','Prends ton assiette en photo ou écris ce que tu as mangé : les calories et les protéines sont calculées pour toi. La première fois, GoPeak te demande ton accord avant de l’envoyer à l’IA de Google.'],
- ['corps','📈','Suivi','Ta courbe de poids, tes records, ton volume d’entraînement par semaine et par muscle, et tes photos pour voir ton évolution.'],
+ ['corps','📈','Suivi','Ta courbe de poids, tes records, ton volume d’entraînement par semaine et par muscle, et tes photos pour voir ton évolution. Glisse le doigt sur la courbe pour lire ton poids à chaque date.'],
  ['profil','⚙️','Paramètres','Ton objectif, tes habitudes et le thème clair ou sombre : tout se change ici. Tu y trouves aussi la page confidentialité et la suppression du compte.'],
  [null,'🎯','Fixons tes objectifs','Quelques réglages rapides pour que tes habitudes collent à ta vie.']
 ];
@@ -1009,6 +1011,7 @@ function repasV(){
   return h;
 }
 
+let hisO=false;   // historique des pesées ouvert ou replié
 function corpsV(){
   const ws=[...S.weights].sort(byDate),g=S.core.settings.weightGoal,ph=[...S.photos].sort(byDate).reverse(),sl=slope();
   let h=`<h1>Suivi</h1><section class="card g"><div class="row"><div><p class="mu sm">Poids actuel</p><p class="big">${ws.length?num(ws.at(-1).value):'—'}<span class="mu" style="font-size:20px"> kg</span></p></div><button class="pill g" data-a="wsheet">Pesée</button></div><p class="mu sm" style="margin-top:6px">Objectif ${kg(g)}${sl!==null?` · tendance ${sl>=0?'+':''}${num(sl)} kg/semaine`:''}</p>${wchart(ws.slice(-60),g)}</section>`+recV();
@@ -1017,14 +1020,31 @@ function corpsV(){
   if(phMan&&ph.length)h+=`<p class="mu sm" style="margin-top:6px">Touche les photos à supprimer, ou une seule pour changer sa pose ou sa date.</p><div class="grid2" style="margin-top:10px"><button class="pill g" data-a="phall">${phSel.length===ph.length?'Aucune':'Toutes'}</button><button class="pill g dng" data-a="phdelm" ${phSel.length?'':'disabled'}>Supprimer${phSel.length?' ('+phSel.length+')':''}</button></div>${phSel.length===1?`<button class="pill g" style="width:100%;margin-top:8px" data-a="phedit" data-v="${esc(phSel[0])}">Modifier la pose ou la date</button>`:''}`;
   else h+=ph.length?`<p class="mu sm" style="margin-top:6px">${selPh.length===2?'':'Touche deux photos pour les comparer.'}</p>${selPh.length===2?`<button class="btn w" style="margin-top:10px" data-a="cmp">Comparer avant / après</button>`:''}`:`<p class="mu" style="margin-top:8px">Ajoute une ou plusieurs photos de face, de profil ou de dos depuis ta photothèque.</p>`;
   if(ph.length)h+=`<div class="ph">${ph.map(x=>{const on=phMan?phSel.includes(x.id):selPh.includes(x.id);return `<button class="${on?'sel':''} ${phMan?'man':''}" data-a="${phMan?'phpick':'selph'}" data-v="${esc(x.id)}" aria-pressed="${on}" aria-label="Photo du ${esc(F(x.date,{day:'numeric',month:'long'}))}"><img src="${bu(x.asset)}" alt="" loading="lazy">${phMan?`<i class="pk2">${on?'✓':''}</i>`:''}<span>${esc(F(x.date,{day:'numeric',month:'short'}))} · ${esc(POSE[x.pose]||'')}</span></button>`}).join('')}</div>`;
-  h+=`</section><section class="card g"><h2>Historique</h2><div style="margin-top:6px">${[...ws].reverse().slice(0,40).map((x,i,a)=>{const p=a[i+1],d=p?x.value-p.value:null;return `<button class="wr" data-a="wsheet" data-v="${x.date}"><span>${esc(F(x.date,{weekday:'short',day:'numeric',month:'short'}))}</span><b>${kg(x.value)}</b><span class="sm ${d>0?'up':d<0?'dn':'mu'}" style="text-align:right">${d===null?'':(d>0?'+':'')+num(d)}</span></button>`}).join('')}</div></section>`;
+  h+=`</section><section class="card g hist${hisO?' on':''}"><button class="row hist-b" data-a="his" aria-expanded="${hisO}" aria-controls="hisl"><h2>Historique des pesées</h2><span class="mu sm">${ws.length}<i aria-hidden="true">›</i></span></button><div class="hist-l" id="hisl"${hisO?'':' inert'}><div>${[...ws].reverse().map((x,i,a)=>{const p=a[i+1],d=p?x.value-p.value:null;return `<button class="wr" data-a="wsheet" data-v="${x.date}"><span>${esc(F(x.date,{weekday:'short',day:'numeric',month:'short'}))}</span><b>${kg(x.value)}</b><span class="sm ${d>0?'up':d<0?'dn':'mu'}" style="text-align:right">${d===null?'':(d>0?'+':'')+num(d)}</span></button>`}).join('')}</div></div></section>`;
   return h;
 }
+/* curseur de la courbe de poids : on glisse, il se cale sur la pesée la plus proche */
+let wcP=[],wcDr=false;
+const wcT=x=>F(x.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · '+kg(x.value);
+function wcSet(i){
+  const e=$('#wc');if(!e||!wcP.length)return;i=Math.max(0,Math.min(wcP.length-1,i));const p=wcP[i];
+  $('#wcg').setAttribute('transform',`translate(${p.x} 0)`);$('#wcd').setAttribute('cy',p.y);$('#wct').textContent=p.t;
+  e.setAttribute('aria-valuenow',i);e.setAttribute('aria-valuetext',p.t);
+}
+function wcAt(x){
+  const b=$('#wc svg').getBoundingClientRect(),u=(x-b.left)/b.width*340;let k=0;
+  wcP.forEach((p,i)=>{if(Math.abs(p.x-u)<Math.abs(wcP[k].x-u))k=i});wcSet(k);
+}
+document.addEventListener('pointerdown',e=>{const w=e.target.closest&&e.target.closest('#wc');if(!w)return;wcDr=true;try{w.setPointerCapture(e.pointerId)}catch(err){}wcAt(e.clientX)});
+document.addEventListener('pointermove',e=>{if(wcDr&&$('#wc'))wcAt(e.clientX)});
+for(const t of ['pointerup','pointercancel'])document.addEventListener(t,()=>{wcDr=false});
+document.addEventListener('keydown',e=>{if(e.target.id!=='wc')return;const n=+e.target.getAttribute('aria-valuenow'),k={ArrowLeft:n-1,ArrowDown:n-1,ArrowRight:n+1,ArrowUp:n+1,Home:0,End:wcP.length-1}[e.key];if(k===undefined)return;e.preventDefault();wcSet(k)});
 function wchart(ws,goal){
   if(ws.length<2)return '';
   const v=ws.map(x=>x.value),lo=Math.min(...v,goal??1e9)-.5,hi=Math.max(...v,goal??-1e9)+.5,W=340,H=160,X=i=>8+i*(W-40)/(ws.length-1),Y=y=>H-14-(y-lo)/(hi-lo)*(H-28);
   const pts=ws.map((x,i)=>X(i)+','+Y(x.value)).join(' ');
-  return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Courbe de poids">${goal?`<line class="gl" x1="0" x2="${W-34}" y1="${Y(goal)}" y2="${Y(goal)}"/><text x="${W-30}" y="${Y(goal)+4}">${num(goal)}</text>`:''}<polygon class="a" points="${X(0)},${H} ${pts} ${X(ws.length-1)},${H}"/><polyline class="l" points="${pts}"/><circle class="d" cx="${X(ws.length-1)}" cy="${Y(v.at(-1))}" r="5"/><text x="${W-30}" y="${Y(v.at(-1))+4}">${num(v.at(-1))}</text></svg>`;
+  const der=ws.length-1;wcP=ws.map((x,i)=>({x:X(i),y:Y(x.value),t:wcT(x)}));
+  return `<div class="wc" id="wc" role="slider" tabindex="0" aria-label="Poids par date" aria-valuemin="0" aria-valuemax="${der}" aria-valuenow="${der}" aria-valuetext="${esc(wcP[der].t)}"><p class="wc-t" id="wct">${esc(wcP[der].t)}</p><svg viewBox="0 0 ${W} ${H}" class="chart" aria-hidden="true">${goal?`<line class="gl" x1="0" x2="${W-34}" y1="${Y(goal)}" y2="${Y(goal)}"/><text x="${W-30}" y="${Y(goal)+4}">${num(goal)}</text>`:''}<polygon class="a" points="${X(0)},${H} ${pts} ${X(ws.length-1)},${H}"/><polyline class="l" points="${pts}"/><g id="wcg" transform="translate(${wcP[der].x} 0)"><line class="wc-l" x1="0" x2="0" y1="4" y2="${H}"/><circle class="d" id="wcd" cx="0" cy="${wcP[der].y}" r="7"/></g><text x="${W-30}" y="${Y(v.at(-1))+4}">${num(v.at(-1))}</text></svg></div><p class="mu sm" style="text-align:center;margin-top:6px">Glisse sur la courbe pour voir chaque pesée</p>`;
 }
 function lchart(v){
   if(v.length<2)return '';
@@ -1377,6 +1397,7 @@ document.addEventListener('click',async e=>{
   if(a==='tgb'){tg.i--;tgShow();return}
   if(a==='tgok'){tgSave();tg=null;tuOff();render();flash('Objectifs enregistrés');return}
   if(a==='tuagain'){S.core.prefs.tuto='todo';tu=null;tg=null;saveCore();render();return}
+  if(a==='his'){hisO=!hisO;const c=b.closest('.hist');c.classList.toggle('on',hisO);b.setAttribute('aria-expanded',hisO);$('#hisl').inert=!hisO;return}
   if(a==='psec'){pSec=v||null;scrollTo(0,0)}
   if(a==='go'){pSec=null;tab=v;try{history.replaceState(null,'','#'+v)}catch(err){}if(v!=='muscu')picking=false;scrollTo(0,0)}
   else if(a==='chk'){const w=week(b.dataset.w,true),c=w.checks[b.dataset.h]||(w.checks[b.dataset.h]=[]),i=c.indexOf(b.dataset.d);i<0?c.push(b.dataset.d):c.splice(i,1);saveWeeks();render();if(i<0&&b.dataset.d===T()){const act=w.habits.filter(h=>!h.archivedAt);if(act.length>1&&act.every(h=>(w.checks[h.id]||[]).includes(T())))celebrate('Journée parfaite','Toutes tes habitudes sont cochées',40)}if(i<0)document.querySelector(`.dt[data-h="${CSS.escape(b.dataset.h)}"][data-d="${b.dataset.d}"]`)?.classList.add('pop');return}
