@@ -331,12 +331,12 @@ async function run(key){
   run(key);
 }
 async function del(ref){try{await ref.delete()}catch(e){flash('Échec de la suppression',1)}}
-const saveCore=()=>{const r=put(col.doc('core'),'core',S.core);pushWidget();return r};
+const saveCore=()=>put(col.doc('core'),'core',S.core);
 const saveWeeks=()=>{put(col.doc('weeks'),'weeks',{weeks:S.weeks});pushWidget()};
 /* résumé du jour pour le widget iPhone (lu par la tâche programmée) */
 let pwT=0;function pushWidget(){clearTimeout(pwT);pwT=setTimeout(()=>{try{if(!S||!col)return;const d=T(),wk=mon(d),w=week(wk),g=goals(),ms=S.meals.filter(m=>m.date===d);
   const o={date:d,week:wk,kcal:Math.round(ms.reduce((n,m)=>n+mealK(m),0)),kcalGoal:Math.round(g.kcal),prot:Math.round(ms.reduce((n,m)=>n+mealP(m),0)),protGoal:Math.round(g.prot),
-    habits:w.habits.filter(h=>!h.archivedAt).map(h=>({name:String(h.name).slice(0,40),target:h.target,days:[...new Set(w.checks[h.id]||[])].filter(x=>x>=wk).sort()})),plan:Object.fromEntries([0,1,2,3,4,5,6].map(x=>[x,String((S.core.plan||{})[x]||'Repos').slice(0,40)])),savedAt:new Date().toISOString()};
+    habits:w.habits.filter(h=>!h.archivedAt).map(h=>({name:String(h.name).slice(0,40),target:h.target,days:[...new Set(w.checks[h.id]||[])].filter(x=>x>=wk).sort()})),savedAt:new Date().toISOString()};
   col.doc('widget').set(o).catch(()=>{})}catch(e){}},1500)}
 const saveWeights=()=>put(col.doc('weights'),'weights',{list:S.weights});
 const saveSes=s=>put(sesC.doc(s.id),'s'+s.id,s);
@@ -405,7 +405,7 @@ const TU_S=[
  ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. Touche « Fiche » pour voir le mouvement dessiné, les muscles travaillés et comment bien faire l’exercice. Quand tu veux, va dans Programmes : réponds à 8 questions pour avoir un programme sur mesure, ou crée tes propres séances.'],
  ['repas','🍽️','Alimentation','Prends ton assiette en photo ou écris ce que tu as mangé : les calories et les protéines sont calculées pour toi.'],
  ['corps','📈','Suivi','Ta courbe de poids, tes records, ton volume d’entraînement par semaine et par muscle, et tes photos pour voir ton évolution.'],
- ['profil','⚙️','Paramètres','Ton objectif, tes habitudes, le thème clair ou sombre et le widget iPhone : tout se règle ici.'],
+ ['profil','⚙️','Paramètres','Ton objectif, tes habitudes et le thème clair ou sombre : tout se change ici.'],
  [null,'🎯','Fixons tes objectifs','Quelques réglages rapides pour que tes habitudes collent à ta vie.']
 ];
 const tmS=m=>String(Math.floor(((m%1440)+1440)%1440/60)).padStart(2,'0')+':'+String(((m%60)+60)%60).padStart(2,'0');
@@ -1037,26 +1037,12 @@ function profilV(){
 <section class="card g col"><h2>Sommeil</h2><p class="mu sm">Ton heure de réveil et ta durée de sommeil donnent l’heure du coucher affichée sur l’accueil.</p><div class="grid2"><label class="f">Réveil<input type="time" data-c="prefs.wake" value="${esc(pr.wake||'07:00')}"></label><label class="f">Sommeil<select data-c="prefs.sleepH">${[[420,'7 h'],[450,'7 h 30'],[480,'8 h'],[510,'8 h 30'],[540,'9 h']].map(([m,l])=>`<option value="${m/60}"${(+pr.sleepH||8)*60===m?' selected':''}>${l}</option>`).join('')}</select></label></div><p class="mu sm">Au lit avant <b>${tmS(tmM(pr.wake)-(+pr.sleepH||8)*60)}</b></p></section>
 <section class="card g col"><h2>Tutoriel et test</h2><p class="mu sm">Revois le tour du site, ou rejoue l’inscription comme un nouveau venu, sans rien changer à ton compte.</p><div class="row" style="gap:8px;justify-content:flex-start"><button class="pill g" data-a="tuagain">Revoir le tutoriel</button><button class="pill g" data-a="qztest">Tester l’inscription</button></div></section>
 ${window.__account?`<section class="card g col"><h2>Mon compte</h2><p class="mu sm">${window.__account.email?`Connecté : ${esc(window.__account.email)}. Tes données sont enregistrées dans ton compte.`:'Mode essai, sans compte. Tes données disparaissent si tu te déconnectes.'}</p><button class="pill g" data-a="logout">Se déconnecter</button></section>`:''}
-${window.__cloud&&window.__account?`<section class="card g col"><h2>Widget iPhone</h2><div id="wgc" class="col">${wgIn()}</div></section>`:''}
 <section class="card g col"><h2>Mon objectif</h2><p class="mu sm">Ton défi a une date de début et de fin, et un poids à atteindre. L’accueil s’en sert pour afficher les jours restants et ta progression.</p><div class="grid2"><label class="f">Début<input type="date" data-c="settings.start" value="${esc(st.start)}"></label><label class="f">Fin<input type="date" data-c="settings.end" value="${esc(st.end)}"></label></div><div class="grid2"><label class="f">Prénom<input data-c="settings.name" value="${esc(st.name)}" maxlength="40"></label><label class="f">Poids visé (kg)<input data-c="settings.weightGoal" data-n="1" inputmode="decimal" value="${esc(st.weightGoal)}"></label></div></section>
 <section class="card g col"><h2>Mes habitudes</h2><p class="mu sm">Ce que tu veux faire chaque semaine, à cocher sur l’accueil. Le chiffre indique combien de jours sur 7 tu vises.</p>${c.habits.filter(h=>!h.archivedAt).map(h=>`<div class="row"><input data-hb="${esc(h.id)}" data-k="name" value="${esc(h.name)}" maxlength="40" aria-label="Nom"><select data-hb="${esc(h.id)}" data-k="target" style="width:84px" aria-label="Jours visés">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${h.target===n?'selected':''}>${n}/7</option>`).join('')}</select><button class="x" data-a="archh" data-v="${esc(h.id)}" aria-label="Retirer ${esc(h.name)}">×</button></div>`).join('')}<div class="row"><input id="nh" placeholder="Nouvelle habitude" maxlength="40" aria-label="Nouvelle habitude"><button class="pill g" data-a="addh">Ajouter</button></div></section>
 <section class="card g col"><h2>Calories</h2><p class="mu sm">Sert à calculer combien manger chaque jour pour ton objectif. Ces infos restent dans ton compte.</p><div class="grid2"><label class="f">Taille (cm)<input data-c="profile.height" data-n="1" inputmode="numeric" value="${esc(p.height)}"></label><label class="f">Né en<input type="month" data-c="profile.birth" value="${esc(p.birth)}"></label></div><div class="grid2"><label class="f">Sexe<select data-c="profile.sex"><option value="m" ${p.sex!=='f'?'selected':''}>Homme</option><option value="f" ${p.sex==='f'?'selected':''}>Femme</option></select></label><label class="f">Objectif<select data-c="profile.goal"><option value="gain" ${(p.goal||'gain')==='gain'?'selected':''}>Prendre du muscle</option><option value="keep" ${p.goal==='keep'?'selected':''}>Garder mon poids</option><option value="cut" ${p.goal==='cut'?'selected':''}>Perdre du gras</option></select></label></div><label class="f">Activité hors salle<select data-c="profile.activity"><option value="low" ${p.activity==='low'?'selected':''}>Faible, assis presque toute la journée</option><option value="light" ${p.activity==='light'?'selected':''}>Modérée, sport 3 à 5 fois par semaine</option><option value="active" ${p.activity==='active'?'selected':''}>Élevée, je bouge beaucoup</option></select></label><p class="mu sm">Dépense estimée ${g.keep} kcal · objectif ${g.kcal} kcal (${({gain:'prise de masse',keep:'maintien',cut:'perte de gras'})[p.goal||'gain']}) · ${g.prot} g de protéines. ${esc(g.why)}</p><div class="grid2"><label class="f">Mon objectif kcal (facultatif)<input data-c="nutrition.kcal" data-n="1" inputmode="numeric" placeholder="auto" value="${esc(c.nutrition?.kcal||'')}"></label><label class="f">Mes protéines en g (facultatif)<input data-c="nutrition.prot" data-n="1" inputmode="numeric" placeholder="auto" value="${esc(c.nutrition?.prot||'')}"></label></div></section>
 <section class="card g col"><h2>Sauvegarde</h2><p class="mu sm">${S.sessions.length} séances, ${S.weights.length} pesées, ${S.meals.length} repas, ${S.photos.length} photos.${SA?(window.__cloud?' Tout est enregistré dans ton compte. Tu peux en télécharger une copie, par sécurité ou pour la garder.':' Tout est gardé sur cet appareil : télécharge une sauvegarde de temps en temps.'):''}</p>${SA?'<button class="pill g" data-a="bkdl">Télécharger une sauvegarde complète</button>':'<button class="pill g" data-a="xfer">Transférer vers mon site</button>'}<div class="grid2"><button class="pill g" data-a="copy">Copier mes données</button><label class="pill g" style="cursor:pointer">Importer un fichier<input type="file" accept="application/json,.json" id="imp" hidden></label></div></section>`;
 }
 
-/* ---------- widget iPhone (appli Scriptable) ---------- */
-let wgKey=null,wgCode='';
-async function wgLoad(){
-  try{const x=await col.doc('widgetkey').get();wgKey=x.exists&&x.data().k||'';
-    if(wgKey&&!wgCode){const r=await fetch('widget-scriptable.js');if(!r.ok)throw 0;const C=window.WA_CONFIG,V={__CLE__:wgKey,__URL__:C.url,__PUB__:C.key,__SITE__:location.origin+location.pathname};wgCode=(await r.text()).replace(/__(CLE|URL|PUB|SITE)__/g,m=>V[m])}
-  }catch(e){if(wgKey===null)wgKey=''}
-  if(tab==='profil'&&$('#wgc'))$('#wgc').innerHTML=wgIn();
-}
-function wgIn(){
-  if(wgKey===null)return '<p class="mu sm">Chargement…</p>';
-  if(!wgKey)return `<p class="mu sm">Ta séance du jour, tes calories, tes protéines et tes habitudes sur l’écran d’accueil de ton iPhone. Il faut l’appli gratuite Scriptable.</p><button class="btn w" data-a="wgnew">Créer mon widget</button>`;
-  return `<ol class="pqn"><li>Installe <a class="lnk" style="display:inline;min-height:0;padding:0" href="https://apps.apple.com/app/id1405459188" target="_blank" rel="noopener">Scriptable</a> depuis l’App Store.</li><li>Reviens ici et copie ton code.</li><li>Dans Scriptable, touche <b>+</b>, colle le code, puis donne-lui le nom GoPeak.</li><li>Sur ton écran d’accueil, ajoute un widget Scriptable, petit ou moyen.</li><li>Garde le doigt sur le widget, touche « Modifier le widget », puis choisis GoPeak dans Script.</li></ol><button class="btn w" data-a="wgcopy" ${wgCode?'':'disabled'}>Copier mon code</button><p class="mu sm">Ce code est personnel : celui qui l’a peut voir ce résumé. L’iPhone actualise le widget plusieurs fois par jour, pas à la seconde.</p><button class="lnk" data-a="wgoff">Couper le lien du widget</button>`;
-}
 /* ---------- sheets ---------- */
 function sheet(h){$('#shc').innerHTML='<div class="grab"></div>'+h;$('#sh').classList.add('on');document.body.style.overflow='hidden'}
 function close(){$('#sh').classList.remove('on');document.body.style.overflow='';cache.meal=null}
@@ -1312,7 +1298,7 @@ function render(){
   $('#nav').hidden=false;
   const ti=TABS.findIndex(t=>t[0]===tab),ln=$('#nav .lens');if(ln){if(!$('#nav').classList.contains('press'))ln.style.transform=`translateX(${ti*100}%)`;$('#nav').querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===ti);k===ti?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})}else $('#nav').innerHTML=`<i class="lens" style="transform:translateX(${TABS.findIndex(t=>t[0]===tab)*100}%)"></i>`+TABS.map(([k,t])=>`<button class="${tab===k?'on':''}" data-a="go" data-v="${k}" aria-label="${t}" ${tab===k?'aria-current="page"':''}>${ico(k)}<span>${t}</span></button>`).join('')+`<div class="acc" aria-hidden="true">${TABS.map(([k,t])=>`<span>${ico(k)}<b style="font-weight:600">${t}</b></span>`).join('')}</div>`;
   m.innerHTML=({home:homeV,muscu:muscuV,repas:repasV,corps:corpsV,profil:profilV}[tab])();
-  setTimeout(tuCheck,0);if(tab==='profil'&&$('#wgc')&&(wgKey===null||wgKey&&!wgCode))wgLoad();
+  setTimeout(tuCheck,0);
 }
 
 /* ---------- events ---------- */
@@ -1333,9 +1319,6 @@ document.addEventListener('click',async e=>{
   if(a==='qzquit'){qzTest=false;tab='profil';render();return}
   if(a==='qztest'){qzTest=true;qzGwTouched=false;scrollTo(0,0);render();return}
   if(a==='oblocal'){b.disabled=true;const o=await window.__localTransfer();if(o)importTransfer(o);else{b.disabled=false;flash('Rien trouvé sur cet appareil',1)}return}
-  if(a==='wgnew'){const k=[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');wgCode='';await col.doc('widgetkey').set({k});pushWidget();await wgLoad();return}
-  if(a==='wgcopy'){try{await navigator.clipboard.writeText(wgCode);flash('Code copié')}catch(e){sheet('<h2>Ton code</h2><p class="mu sm">Sélectionne tout, puis copie.</p><textarea rows="10" readonly aria-label="Code du widget" style="margin-top:12px;font-size:16px">'+esc(wgCode)+'</textarea>')}return}
-  if(a==='wgoff'){if(!confirm('Couper le lien ? Le widget actuel ne marchera plus.'))return;await col.doc('widgetkey').delete();wgKey='';wgCode='';render();return}
   if(a==='logout'){if(window.__account)window.__account.signOut();return}
   if(a==='trin'){const t=$('#trx').value.trim();try{const o=JSON.parse(t);if(!o||o.wa!=='transfer')throw 0;importTransfer(o)}catch(err){flash('Ce texte n’est pas un transfert GoPeak',1)}return}
   if(a==='fresh'){doImport({version:1,settings:{start:T(),end:'2027-05-22',name:'',weightGoal:70},habits:[],weeks:{},exercises:[],sessions:[],weights:[],nutrition:{goals:{},meals:[]},training:{templates:[]}},false);return}
