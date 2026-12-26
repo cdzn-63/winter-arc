@@ -251,6 +251,7 @@ h1{font-weight:700}
 :root{--bm:light-dark(#d9d9d9,#3a3a3a);--bm2:light-dark(#c4c4c4,#4a4a4a)}.mv{margin:0 0 6px;text-align:center}.mv svg{width:100%;max-width:230px;height:auto;display:inline-block;color:var(--ink)}
 .mv .mva{animation:mvA 2.6s ease-in-out infinite}.mv .mvb{animation:mvB 2.6s ease-in-out infinite}.mv.still .mva{animation:none}
 @keyframes mvA{0%,38%{opacity:1}50%,88%{opacity:.12}100%{opacity:1}}@keyframes mvB{0%,38%{opacity:.12}50%,88%{opacity:1}100%{opacity:.12}}
+.m3w{margin:0 0 12px}.m3w .m3h{height:0;overflow:hidden}.m3t{margin:8px 0 0}.m3t:empty{display:none}
 @media (prefers-reduced-motion:reduce){.mv .mva{animation:none;opacity:.25}.mv .mvb{animation:none}}
 
 .cel{position:fixed;inset:0;z-index:90;pointer-events:none;display:grid;place-items:center}
@@ -411,7 +412,7 @@ let tu=null,tg=null,qzTest=false;
 const TU_S=[
  [null,'👋','Bienvenue sur GoPeak','Petit tour en 30 secondes pour bien démarrer.'],
  ['home','🏠','Accueil','Ton jour du défi, ta séance du jour, ton poids et tes habitudes. Touche un rond pour cocher une habitude. Tu y vois aussi ta série de semaines réussies et ton bilan de la semaine.'],
- ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. Touche « Fiche » pour voir le mouvement dessiné, les muscles travaillés et comment bien faire l’exercice. Tu peux aussi ajouter un échauffement, enchaîner deux exercices en superset et calculer les disques à mettre sur la barre. À la fin, partage ta séance en image. Quand tu veux, va dans Programmes : réponds à 8 questions pour avoir un programme sur mesure, ou crée tes propres séances.'],
+ ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. Touche « Fiche » pour voir le mouvement en 3D, avec les muscles qui travaillent en rouge, et comment bien faire l’exercice. Tu peux zoomer sur un muscle ou tourner autour avec « Vue libre ». Tu peux aussi ajouter un échauffement, enchaîner deux exercices en superset et calculer les disques à mettre sur la barre. À la fin, partage ta séance en image. Quand tu veux, va dans Programmes : réponds à 8 questions pour avoir un programme sur mesure, ou crée tes propres séances.'],
  ['repas','🍽️','Alimentation','Prends ton assiette en photo ou écris ce que tu as mangé : les calories et les protéines sont calculées pour toi. La première fois, GoPeak te demande ton accord avant de l’envoyer à l’IA de Google.'],
  ['corps','📈','Suivi','Ta courbe de poids, tes records, ton volume d’entraînement par semaine et par muscle, et tes photos pour voir ton évolution. Glisse le doigt sur la courbe pour lire ton poids à chaque date.'],
  ['profil','⚙️','Paramètres','Ton objectif, tes habitudes et le thème clair ou sombre : tout se change ici. Tu y trouves aussi la page confidentialité et la suppression du compte.'],
@@ -874,9 +875,23 @@ function mvPose(q,d){const L=(a,b)=>q[a]&&q[b]?`<line x1="${q[a][0]}" y1="${q[a]
   return `<g class="mvf" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">${s}</g><g fill="var(--ac)" stroke="none">${x}</g>`}
 function mvSvg(name){const t=mvOf(name);if(!t)return '';const d=MV[t];const still=t==='plank';
   return `<figure class="mv${still?' still':''}"><svg viewBox="0 -10 120 100" role="img" aria-label="Dessin du mouvement"><line x1="6" y1="87" x2="114" y2="87" stroke="var(--bm)" stroke-width="2" stroke-linecap="round"/><g fill="var(--bm2)" stroke="var(--bm2)">${d.eq}</g><g class="mva">${mvPose(d.A,d)}</g>${still?'':`<g class="mvb">${mvPose(d.B,d)}</g>`}</svg></figure>`}
+/* mouvement en 3D : chargé seulement à l'ouverture d'une fiche ; le dessin reste affiché s'il ne peut pas démarrer */
+let m3=null,m3n=0;
+function mvBox(name){const t=mvOf(name);return t?`<div class="m3w" data-m3="${t}">${mvSvg(name)}<p class="mu sm m3t" role="status"></p></div>`:''}
+function m3Fin(){m3n++;if(m3){try{m3.fin()}catch(e){}m3=null}}
+async function m3Go(){
+  m3Fin();const n=m3n,w=$('#shc .m3w');if(!w||navigator.connection?.saveData)return;
+  const f=w.querySelector('.mv'),t=w.querySelector('.m3t'),d=document.createElement('div');t.textContent='Chargement de la 3D…';
+  try{
+    const {monter}=await import('./mouv3d.js');if(n!==m3n)return;
+    d.className='m3h';w.prepend(d);const m=await monter(d,{exo:w.dataset.m3,corps:'corps3d.bin'});
+    if(n!==m3n){m.fin();return}
+    m3=m;f.remove();d.className='m3d';t.textContent='Rouge : muscle principal. Orange : muscle qui aide.'+(w.dataset.m3==='plank'?'':' Glisse pour tourner autour.');
+  }catch(e){console.warn('3D',e);d.remove();if(n===m3n)t.textContent=''}
+}
 function exInfoH(x){const f=exInfo(x);
-  if(!f)return `<section class="exf">${mvSvg(x.name)}<p class="mu sm">Pas encore de fiche pour cet exercice.</p><button class="pill g" style="width:100%;margin-top:8px" data-a="exai" data-v="${esc(x.id)}" ${busyAI?'disabled':''}>${busyAI?'Création…':'Créer la fiche avec l’IA'}</button></section>`;
-  return `<section class="exf">${mvSvg(x.name)}${bodyMap(f.m)}<p class="sm"><b>Muscles :</b> ${esc(f.m)}</p><p class="exh">Comment faire</p><ol>${f.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p class="exh">À éviter</p><ul>${f.e.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`}
+  if(!f)return `<section class="exf">${mvBox(x.name)}<p class="mu sm">Pas encore de fiche pour cet exercice.</p><button class="pill g" style="width:100%;margin-top:8px" data-a="exai" data-v="${esc(x.id)}" ${busyAI?'disabled':''}>${busyAI?'Création…':'Créer la fiche avec l’IA'}</button></section>`;
+  return `<section class="exf">${mvBox(x.name)}${bodyMap(f.m)}<p class="sm"><b>Muscles :</b> ${esc(f.m)}</p><p class="exh">Comment faire</p><ol>${f.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p class="exh">À éviter</p><ul>${f.e.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`}
 async function exAI(id){
   const x=exById(id);if(!x)return;if(!sample){aiErr({code:'na'});return}
   busyAI=true;exSheet(id);
@@ -1082,8 +1097,8 @@ function profilV(){
 }
 
 /* ---------- sheets ---------- */
-function sheet(h){$('#shc').innerHTML='<div class="grab"></div>'+h;$('#sh').classList.add('on');document.body.style.overflow='hidden'}
-function close(){$('#sh').classList.remove('on');document.body.style.overflow='';cache.meal=null}
+function sheet(h){m3Fin();$('#shc').innerHTML='<div class="grab"></div>'+h;$('#sh').classList.add('on');document.body.style.overflow='hidden'}
+function close(){m3Fin();$('#sh').classList.remove('on');document.body.style.overflow='';cache.meal=null}
 /* accord avant tout envoi à l'IA de Google (photo ou texte) ; demandé une fois, retirable dans Paramètres */
 let aiWait=null;
 function aiAsk(){
@@ -1124,6 +1139,7 @@ function exSheet(id){
 <label class="row" style="min-height:48px;margin-top:8px"><span>Méthode 4 lentes · 6 demi · max</span><input type="checkbox" data-ex="${esc(id)}" data-k="ldm" ${x.ldm?'checked':''} style="width:24px;height:24px;accent-color:var(--ac)"></label>
 <div class="grid2"><label class="f">Écart entre plaques (kg)<input data-ex="${esc(id)}" data-k="inc" inputmode="decimal" placeholder="facultatif" value="${esc(x.inc||'')}"></label><label class="f">Unilatéral<select data-ex="${esc(id)}" data-k="mode"><option value="bilateral" ${x.mode!=='unilateral'?'selected':''}>Non</option><option value="unilateral" ${x.mode==='unilateral'?'selected':''}>Oui (G/D)</option></select></label></div>
 <div style="margin-top:10px">${[...h].reverse().slice(0,12).map(z=>`<div class="li" style="display:block"><div class="row"><b>${esc(F(z.s.date,{weekday:'short',day:'numeric',month:'short'}))}</b><span class="mu sm">${esc(z.s.title)}${ldmTot(z.e)?` · ${ldmTot(z.e)} reps max`:''}</span></div><div class="chips">${work(z.e).map(s=>`<span>${esc(setLab(z.e,s))}</span>`).join('')}</div></div>`).join('')}</div>`);
+  m3Go();
 }
 function favShaker(){try{const pr=S.core.prefs=S.core.prefs||{};if(pr.shk)return;const sh=S.meals.filter(m=>/shaker/i.test(m.title||''));if(!sh.length)return;sh.forEach(m=>{m.fav=true;saveMeal(m)});pr.shk=1;saveCore()}catch(e){}}
 function mealSheet(m){
