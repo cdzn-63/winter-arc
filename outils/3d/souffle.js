@@ -35,6 +35,9 @@ export const SOUFFLE={
  walk:{nom:'Marche inclinée',cycle:1.12,prim:[...FES,...MOL],sec:[...ISC,...QUA,...SOL],vue:V([1,.20,.42],[0,1.02,.10],4.9,.9),
   zooms:[Z('Fessiers','Ils poussent dans la pente',FES,[.7,.12,-1],1.4),Z('Mollets','Ils te font monter',MOL,[.6,.05,-1],1.2),Z('Ischios','Ils aident les fessiers',ISC,[.7,-.05,-1],1.4)],
   pose:f=>course(f,{...MAR,H:HT,pente:.13,h:.055,rx:.13,b:.915,saut:.014,coude:.75,amp:.42,tw:.07}),materiel:(A,g)=>tapis(A,g,.13,2*MAR.a/MAR.appui)},
+ stroll:{nom:'Marche rapide',cycle:.98,prim:MOL,sec:[...FES,...ISC,...QUA,...SOL],vue:V([1,.16,.55],[0,.93,0],4.3,.8),
+  zooms:[Z('Mollets','Ils te propulsent à chaque pas',MOL,[.6,.05,-1],1.2),Z('Fessiers','Ils poussent la jambe en arrière',FES,[.7,.12,-1],1.4),Z('Cuisses','Elles ramènent la jambe',QUA,[.85,.12,1],1.4)],
+  pose:f=>course(f,{...MAR,a:.29,h:.05,rx:.05,b:.915,saut:.014,coude:1.0,amp:.48,tw:.08}),materiel(){return null}},
  bike:{nom:'Vélo',cycle:.85,prim:QUA,sec:[...FES,...ISC,...MOL],vue:V([1,.16,.42],[0,.92,.08],4.3,.95),
   zooms:[Z('Cuisses','Elles poussent sur les pédales',QUA,[.9,.35,.9],1.4),Z('Fessiers','Ils aident à pousser',FES,[1,.1,-.7],1.3,1),Z('Mollets','Ils finissent chaque coup de pédale',MOL,[1,0,-.5],1.2,1)],
   pose(f){const p=buste({b:[0,1.05,-.22],rx:.50,d1:.10,cou:-.22,tete:-.12,clav:[.02,.10]});p.rot=[.50,0,.018*Math.cos(T2*f)];p.main=main([.215,1.175,.44],[-.10,.12,1],[0,-1,.1],[.55,-.7,-.4]);
