@@ -38,6 +38,7 @@ float bd=smoothstep(.0,.55,vBord),px=fwidth(vFib),wob=sin(vR.y*47.+vR.x*39.)*.30
 // fibres a trois echelles : fines de pres, faisceaux de loin
 float f1=(br(fx*1.7)-.5)*smoothstep(.75,.15,px),f2=(br(fx*.62+9.)-.5)*smoothstep(2.1,.45,px),f3=(br(fx*.24+31.)-.5)*smoothstep(6.,1.6,px),f4=(br(fx*.105+5.)-.5)*smoothstep(12.,4.,px);
 float fin=f1*.75+f2*.95+f3*.72+f4*.32;
+fin*=smoothstep(.06,.32,px/max(length(fwidth(vR))*1000.,1e-4));
 float te=smoothstep(.52,.92,vTen+(f1*.35+f2*.5+f3*.6+f4*.4)*smoothstep(1.02,.7,vTen)),pl=smoothstep(.05,.75,vTen),tt=vAct.z-.5;
 vec3 chair=mix(vec3(.47,.105,.070),vec3(.55,.165,.110),vAct.z);chair*=1.+tt*.16;
 chair=mix(chair,vec3(.66,.30,.215),pl*.45);chair=mix(chair,chair*vec3(.52,.38,.36),smoothstep(.0,-.50,fin));chair=mix(chair,vec3(.84,.56,.46),smoothstep(.05,.62,fin)*.80);
@@ -85,7 +86,7 @@ totalEmissiveRadiance+=vec3(1.,.05,.02)*a*uEffort*.02*bd*(1.-te);`)};
 
 /* ---------- materiel ---------- */
 function atelier(){
-  const M={acier:new T.MeshStandardMaterial({color:0xd3d6da,metalness:1,roughness:.24}),grip:new T.MeshStandardMaterial({color:0x9a9da2,metalness:1,roughness:.48}),cadre:new T.MeshStandardMaterial({color:0x17181a,metalness:.55,roughness:.42}),cuir:new T.MeshStandardMaterial({color:0x141414,roughness:.62}),rouge:new T.MeshStandardMaterial({color:0xd5281f,roughness:.55}),gomme:new T.MeshStandardMaterial({color:0x101011,roughness:.78}),couture:new T.MeshStandardMaterial({color:0x5c1a16,roughness:.7})};
+  const M={acier:new T.MeshStandardMaterial({color:0xd3d6da,metalness:1,roughness:.24}),grip:new T.MeshStandardMaterial({color:0x9a9da2,metalness:1,roughness:.48}),tapis:new T.MeshStandardMaterial({color:0x2b3a44,roughness:.85}),cadre:new T.MeshStandardMaterial({color:0x26282c,metalness:.55,roughness:.42}),cuir:new T.MeshStandardMaterial({color:0x141414,roughness:.62}),rouge:new T.MeshStandardMaterial({color:0xd5281f,roughness:.55}),gomme:new T.MeshStandardMaterial({color:0x101011,roughness:.78}),couture:new T.MeshStandardMaterial({color:0x5c1a16,roughness:.7})};
   // moletage de la barre
   const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#777';x.fillRect(0,0,64,64);x.lineWidth=5;for(const [k,d] of [['#bbb',1],['#333',-1]]){x.strokeStyle=k;for(let i=-64;i<128;i+=16){x.beginPath();x.moveTo(i,d>0?0:64);x.lineTo(i+64,d>0?64:0);x.stroke()}}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(10,60);M.grip.bumpMap=t;M.grip.bumpScale=1.2;
   // grain du cuir
@@ -101,6 +102,7 @@ function atelier(){
 
 /* ---------- scene ---------- */
 const CSS=`.m3d{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#34353a,#17181a 62%,#0d0d0e);touch-action:pan-y;user-select:none;-webkit-user-select:none}.m3d canvas{display:block;width:100%;height:auto;aspect-ratio:var(--m3r,4/4.3)}.m3d .m3n{position:absolute;left:14px;top:12px;color:#fff;font-weight:700;font-size:17px;opacity:0;transition:opacity .35s;pointer-events:none}.m3d .m3n small{display:block;font-weight:500;font-size:13px;opacity:.7}.m3d.z .m3n{opacity:1}.m3c{position:absolute;left:0;right:0;bottom:0;display:flex;gap:7px;padding:10px 12px;overflow-x:auto;scrollbar-width:none}.m3c::-webkit-scrollbar{display:none}.m3c button{flex:none;border:0;border-radius:99px;padding:9px 14px;min-height:40px;font:600 14px/1.2 inherit;font-family:inherit;color:#fff;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.m3c button[aria-pressed=true]{background:#ff3b30}.m3c button i{display:inline-block;width:10px;height:10px;border-radius:9px;margin-right:7px;background:#ff2418}.m3c button i.o{background:#ff8a1c}.m3c button[aria-pressed=true] i{background:#fff}.m3d.l{touch-action:none}.m3d.l .m3n{right:72px}.m3d.l canvas{cursor:grab}.m3p{position:absolute;right:12px;top:12px;display:none;flex-direction:column;gap:8px}.m3d.l .m3p{display:flex}.m3p button{width:46px;height:46px;border:0;border-radius:50%;color:#fff;background:rgba(255,255,255,.16);display:grid;place-content:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.m3p svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.m3p button:focus-visible,.m3c button:focus-visible{outline:2px solid #fff;outline-offset:2px}`;
+export {EXOS};
 export async function monter(el,{exo='bench',corps='corps3d.bin',ratio,auto=true,test=false}={}){
   const D=EXOS[exo];if(!D)throw new Error('exo');if(!document.getElementById('m3css')){const s=document.createElement('style');s.id='m3css';s.textContent=CSS;document.head.appendChild(s)}
   const d=await lireCorps(corps);
