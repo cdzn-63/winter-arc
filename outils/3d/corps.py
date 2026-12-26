@@ -22,7 +22,7 @@ b = lambda t, f=0, l=0: EL + ud * .262 * t + hz * f + ls * l
 
 NOMS = ['peau', 'trapezes-haut', 'trapezes', 'dorsaux', 'pec-haut', 'pectoraux', 'dentele', 'abdos', 'obliques', 'epaule-avant', 'epaule-cote', 'epaule-arriere',
         'rotateurs', 'biceps', 'brachial', 'triceps', 'flechisseurs', 'extenseurs', 'long-supinateur', 'fessiers', 'moyen-fessier', 'droit-femoral', 'vaste-externe', 'vaste-interne',
-        'couturier', 'adducteurs', 'biceps-femoral', 'semi', 'tibial', 'mollet-interne', 'mollet-externe', 'soleaire', 'lombaires', 'cou', 'tendons', 'chaussure', 'semelle', 'main']
+        'couturier', 'adducteurs', 'biceps-femoral', 'semi', 'tibial', 'mollet-interne', 'mollet-externe', 'soleaire', 'lombaires', 'cou', 'tendons', 'pied', 'tete', 'main']
 ID = {n: i for i, n in enumerate(NOMS)}
 F = []   # faisceaux : (muscle, groupe de fusion, points, rayons, normale d'aplatissement, taux)
 POS = []   # rang du faisceau dans son eventail, en mm (None = muscle en fuseau)
@@ -57,17 +57,17 @@ for f, l, r in [(.014, -.018, .0175), (-.002, -.024, .0185), (-.018, -.018, .016
 for f, l, r in [(.008, .024, .015), (-.010, .024, .0165), (-.024, .010, .0155)]: fa('extenseurs', [b(-.03, f * .6, .018), b(.26, f, l), b(.60, f * .8, l * .72), b(.96, f * .5, l * .55)], [.009, r, r * .66, .0062])
 # dos
 li = a(.17, -.004, -.024)
-LD = [((.010, 1.270, -.098), (.112, 1.335, -.118)), ((.010, 1.215, -.092), (.128, 1.300, -.112)), ((.014, 1.160, -.086), (.140, 1.262, -.100)), ((.026, 1.105, -.082), (.147, 1.230, -.084)), ((.060, 1.060, -.076), (.150, 1.198, -.064)), ((.100, 1.040, -.058), (.149, 1.170, -.040))]
-nappe('dorsaux', [[o, V(*m), (V(*m) + li) / 2 + V(.012, 0, -.010), li] for o, m in LD], [.008, .0175, .020, .011], 4)
+LD = [((.010, 1.270, -.098), (.112, 1.335, -.118)), ((.010, 1.205, -.096), (.128, 1.296, -.108)), ((.010, 1.135, -.094), (.138, 1.255, -.096)), ((.012, 1.070, -.094), (.143, 1.220, -.080)), ((.050, 1.036, -.092), (.145, 1.188, -.060)), ((.098, 1.036, -.062), (.144, 1.160, -.036))]
+nappe('dorsaux', [[o, V(*m), (V(*m) + li) / 2 + V(.012, 0, -.010), li] for o, m in LD], [.009, .0150, .0185, .011], 4)
 fa('dorsaux', [(.088, 1.328, -.112), (.142, 1.352, -.106), a(.14, -.012, -.022)], [.012, .021, .012])
 nappe('rotateurs', [[(.066, 1.352, -.110), (.110, 1.385, -.120), (.178, 1.432, -.064)], [(.060, 1.420, -.104), (.115, 1.432, -.110), (.182, 1.458, -.056)]], [.012, .019, .010], 3)
 nappe('trapezes-haut', [[(.016, 1.610, -.060), (.050, 1.536, -.050), (.150, 1.490, -.008)], [(.010, 1.570, -.062), (.060, 1.520, -.060), (.166, 1.488, -.028)], [(.006, 1.525, -.070), (.070, 1.502, -.074), (.158, 1.480, -.050)]], [.012, .021, .011], 3)
 nappe('trapezes', [[V(*o), (V(*o) + V(*e)) / 2 + V(-.002, 0, -.013), V(*e)] for o, e in [((.004, 1.500, -.078), (.148, 1.474, -.068)), ((.004, 1.456, -.092), (.130, 1.466, -.084)), ((.004, 1.410, -.102), (.114, 1.456, -.096)), ((.004, 1.360, -.108), (.100, 1.446, -.104)), ((.004, 1.305, -.108), (.090, 1.438, -.107)), ((.004, 1.250, -.103), (.082, 1.432, -.108))]], [.010, .0165, .008], 4)
 nappe('lombaires', [[(.024, .985, -.094), (.026, 1.06, -.088), (.026, 1.14, -.086), (.024, 1.26, -.094)], [(.050, 1.000, -.088), (.056, 1.07, -.082), (.056, 1.14, -.082), (.046, 1.24, -.092)]], [.014, .021, .020, .010], 2)
 # ventre
-for i, (y0, y1, z, x) in enumerate([(1.268, 1.228, .092, .032), (1.204, 1.172, .089, .033), (1.148, 1.118, .085, .033), (1.092, .965, .078, .031)]):
-    bas = i == 3; nappe('abdos', [[(xx, y0, z + .002), (xx * (.62 if bas else 1), y1, z - (.004 if bas else 0))] for xx in (x - .010, x + .014)], [.0235, .015 if bas else .0235], 2, None, 1., f'abdos{i}')
-nappe('obliques', [[(.140, 1.305, .040), (.116, 1.272, .074), (.066, 1.258, .084)], [(.144, 1.270, .024), (.126, 1.222, .058), (.074, 1.200, .076)], [(.146, 1.225, .002), (.130, 1.165, .050), (.072, 1.130, .074)], [(.142, 1.170, -.030), (.130, 1.110, .040), (.070, 1.060, .070)], [(.130, 1.110, -.050), (.136, 1.058, .022), (.066, .992, .066)]], [.012, .0165, .010], 5)
+for i, (y0, y1, z, x) in enumerate([(1.272, 1.236, .090, 0), (1.206, 1.172, .087, 0), (1.142, 1.112, .083, 0), (1.080, .915, .077, 0)]):
+    bas = i == 3; nappe('abdos', [([(xx, y0, z + q), (xx * .88, 1.0, z + .002 + q), (xx * .50, y1 - .010, .071)] if bas else [(xx, y0, z + .002 + q), (xx, y1, z + q)]) for xx, q in ((.0235, 0), (.058, -.010))], [.0220, .021, .013] if bas else [.0220, .0220], 2, None, 1., f'abdos{i}')
+nappe('obliques', [[(.140, 1.305, .040), (.116, 1.272, .074), (.066, 1.258, .084)], [(.144, 1.270, .024), (.126, 1.222, .058), (.074, 1.200, .076)], [(.146, 1.225, .002), (.130, 1.165, .050), (.072, 1.130, .074)], [(.142, 1.170, -.030), (.130, 1.110, .040), (.070, 1.060, .070)], [(.130, 1.110, -.050), (.136, 1.058, .022), (.066, .992, .066)], [(.140, 1.052, .000), (.122, 1.004, .056), (.040, .922, .074)], [(.140, 1.030, .010), (.112, .975, .066), (.030, .900, .066)]], [.012, .0165, .010], 5)
 for i in range(4): fa('dentele', [(.158, 1.352 - .031 * i, -.004), (.153, 1.330 - .031 * i, .040), (.134, 1.312 - .031 * i, .072)], [.009, .0135, .007])
 fa('cou', [(.062, 1.640, -.022), (.044, 1.560, .008), (.012, 1.474, .040)], [.013, .0145, .008])
 # fessiers et cuisse
@@ -78,11 +78,11 @@ fa('droit-femoral', [(.118, .975, .046), (.116, .860, .074), (.114, .740, .082),
 fa('vaste-externe', [(.150, .890, .024), (.158, .760, .044), (.150, .640, .046), (.124, .545, .040)], [.016, .033, .031, .012]); fa('vaste-externe', [(.156, .880, -.012), (.160, .740, .004), (.146, .620, .014), (.128, .545, .018)], [.015, .030, .025, .010])
 fa('vaste-interne', [(.082, .790, .052), (.066, .670, .058), (.062, .588, .048), (.074, .528, .036)], [.012, .026, .031, .013])
 fa('couturier', [(.138, 1.018, .052), (.092, .880, .074), (.052, .740, .054), (.040, .610, .010), (.056, .480, .002)], [.008, .0125, .0125, .0125, .007])
-for p, r in [([(.022, .925, .030), (.052, .850, .050), (.080, .770, .046)], [.014, .024, .012]), ([(.020, .905, .008), (.040, .800, .020), (.062, .660, .012)], [.018, .034, .014]), ([(.022, .890, -.030), (.040, .780, -.026), (.052, .600, -.014)], [.018, .032, .012])]: fa('adducteurs', p, r)
+for p, r in [([(.030, .935, .056), (.054, .850, .056), (.080, .770, .046)], [.014, .024, .012]), ([(.020, .905, .008), (.040, .800, .020), (.062, .660, .012)], [.018, .034, .014]), ([(.022, .890, -.030), (.040, .780, -.026), (.052, .600, -.014)], [.018, .032, .012])]: fa('adducteurs', p, r)
 fa('biceps-femoral', [(.074, .872, -.074), (.108, .770, -.074), (.126, .650, -.060), (.136, .520, -.030), (.136, .470, -.016)], [.014, .031, .029, .012, .008])
 fa('semi', [(.058, .872, -.074), (.066, .760, -.078), (.062, .640, -.064), (.058, .520, -.034), (.064, .465, -.012)], [.014, .030, .028, .012, .008])
 # genou, mollet
-fa('tendons', [(.099, .535, .046), (.099, .500, .050), (.099, .478, .046)], [.017, .022, .016], (0, 0, 1), .8); fa('tendons', [(.099, .480, .044), (.100, .440, .038)], [.012, .010])
+fa('tendons', [(.099, .535, .046), (.099, .500, .050), (.099, .478, .046)], [.014, .0195, .014], (0, 0, 1), .8); fa('tendons', [(.099, .480, .044), (.100, .440, .038)], [.012, .010])
 fa('mollet-interne', [(.072, .515, -.034), (.064, .430, -.052), (.066, .350, -.054), (.088, .255, -.040)], [.012, .030, .032, .012]); fa('mollet-externe', [(.124, .515, -.034), (.130, .435, -.046), (.127, .365, -.048), (.108, .275, -.040)], [.012, .027, .028, .011])
 fa('tendons', [(.099, .270, -.044), (.100, .170, -.050), (.100, .090, -.052)], [.013, .0095, .012])
 fa('soleaire', [(.146, .420, -.012), (.142, .320, -.020), (.122, .180, -.026)], [.012, .020, .010]); fa('soleaire', [(.060, .340, -.018), (.068, .260, -.024), (.084, .150, -.028)], [.010, .018, .009])
@@ -115,7 +115,7 @@ def tronc(P):
     y = P[:, 1]; w, zf, zb = [np.interp(y, TRONC[:, 0], TRONC[:, c]) for c in (1, 2, 3)]; c = (zf + zb) / 2; d = (zf - zb) / 2
     q = ((np.abs(P[:, 0]) / w) ** 2.3 + (np.abs(P[:, 2] - c) / d) ** 2.3) ** (1 / 2.3); s = (q - 1) * np.minimum(w, d); return np.maximum(s, np.maximum(TRONC[0, 0] - y, y - TRONC[-1, 0]))
 def tete(P):   # juste la forme d'une tete, sans visage (demande de Clem)
-    d = ell(P, (0, 1.716, -.010), (.073, .088, .093)); d = smin(d, ell(P, (0, 1.672, .026), (.058, .072, .064)), .06); d = smin(d, ell(P, (0, 1.634, .040), (.044, .036, .046)), .05)
+    d = ell(P, (0, 1.716, -.010), (.077, .087, .096)); d = smin(d, ell(P, (0, 1.672, .024), (.061, .074, .064)), .05); d = smin(d, ell(P, (0, 1.634, .040), (.044, .036, .046)), .05)
     return smin(d, ell(P, (0, 1.614, .058), (.024, .018, .022)), .04)
 def cou(P): return seg(P, np.array([(0, 1.46, -.040), (0, 1.55, -.022), (0, 1.63, -.008)]), [.060, .053, .052])[0]
 # main ouverte mi-fermee, dans le repere du poignet : ud = vers les doigts, hz = pouce, ls = dos de la main
@@ -130,12 +130,13 @@ def doigts(P):
         x0 = .092 - abs(f - .008) * .12; d = np.minimum(d, seg(P, np.array([mb(x0 - .012, f * .95, .001), mb(x0 + L * .9, f * 1.02, -.006), mb(x0 + L * 1.42, f * 1.0, -.017), mb(x0 + L * 1.80, f * .97, -.029)]), [r, r * .98, r * .92, r * .8])[0])
     return d
 def pouce(P): return seg(P, np.array([mb(.018, .030, -.008), mb(.050, .050, -.017), mb(.078, .060, -.022), mb(.100, .063, -.026)]), [.0145, .0125, .0115, .0092])[0]
-def chaussure(P):
-    q = P.copy(); d = ell(q, (.101, .062, -.040), (.037, .050, .044)); d = smin(d, ell(q, (.104, .050, .040), (.040, .040, .075)), .05); d = smin(d, ell(q, (.108, .038, .110), (.044, .030, .055)), .04)
-    d = smin(d, seg(P, np.array([(.100, .060, -.014), (.100, .112, -.014)]), [.040, .041])[0], .03); return np.maximum(d, .020 - P[:, 1])
-def semelle(P):
-    x, y, z = P.T; w = np.interp(z, [-.09, -.05, 0, .06, .11, .15, .172], [.020, .036, .035, .044, .049, .040, .012]); c = np.interp(z, [-.09, 0, .1, .17], [.100, .102, .110, .104])
-    d = np.maximum(np.abs(x - c) - w, np.maximum(-.090 - z, z - .172)); return np.linalg.norm(np.maximum(np.c_[d + .006, np.abs(y - .014) - .008], 0), axis=1) - .006
+ORTEILS = [(.087, .128, .085, .170, .0135), (.1055, .134, .107, .166, .0098), (.121, .130, .1235, .158, .0092), (.1355, .121, .139, .145, .0088), (.149, .108, .1525, .129, .0084)]
+def pied(P):   # pied nu
+    d = ell(P, (.100, .036, -.046), (.029, .035, .034)); d = smin(d, seg(P, np.array([(.100, .108, -.014), (.101, .070, .010), (.104, .046, .058), (.110, .026, .112)]), [.030, .034, .031, .020])[0], .03)
+    d = smin(d, ell(P, (.115, .024, .098), (.045, .019, .044)), .03); d = smin(d, ell(P, (.112, .022, .025), (.030, .020, .070)), .03)
+    d = smin(d, ell(P, (.069, .088, -.012), (.011, .015, .014)), .016); d = smin(d, ell(P, (.131, .078, -.018), (.011, .016, .013)), .016)
+    for x0, z0, x1, z1, r in ORTEILS: d = smin(d, seg(P, np.array([(x0, .020, z0 - .02), ((x0 + x1) / 2, .021, (z0 + z1) / 2), (x1, .012, z1)]), [r, r, r * .92])[0], .006)
+    return np.maximum(d, .003 - P[:, 1])
 
 # ---------- evaluation ----------
 def boites(P, pts, marge): return np.all((P > pts.min(0) - marge) & (P < pts.max(0) + marge), axis=1)
@@ -155,7 +156,7 @@ def champ(P, detail=False):
         lab[dg < mus] = [f[0] for f in FL if f[1] == g][0]; mus = smin(mus, dg, .0035)
         if detail: H[gi] = dg
     d = smin(base, mus, .012); lab[base < mus - .002] = 0; pr = np.abs(base - mus + .002)
-    for f, k, l in ((tete, .018, 0), (main, .014, ID['main']), (doigts, .006, ID['main']), (pouce, .010, ID['main']), (chaussure, .001, ID['chaussure']), (semelle, .001, ID['semelle'])): e = f(P); lab[e < d] = l; d = smin(d, e, k)
+    for f, k, l in ((tete, .018, ID['tete']), (main, .014, ID['main']), (doigts, .006, ID['main']), (pouce, .010, ID['main']), (pied, .016, ID['pied'])): e = f(P); lab[e < d] = l; d = smin(d, e, k)
     return (d, lab, H, pr) if detail else d
 # ---------- fibres, os et occlusion ----------
 def axe(P, pts):   # point le plus proche sur la courbe, avancement 0-1, direction
@@ -169,7 +170,7 @@ def fibres(P, lab):   # coordonnee en mm en travers des fibres, creux entre les 
     for g in GR:
         ix = [i for i, f in enumerate(FL) if f[1] == g]; m = np.where(lab == FL[ix[0]][0])[0]
         if not len(m): continue
-        D = np.stack([seg(P[m], FL[i][2], FL[i][3], FL[i][4], FL[i][5])[0] for i in ix]); ok = D.min(0) < .02; X = [axe(P[m], FL[i][2]) for i in ix]; q = D.argmin(0); T = np.stack([x[2] for x in X])[q, np.arange(len(m))]; r0, r1 = (.20, .20) if NOMS[lab[m[0]]] in LONG else (.10, .09)
+        D = np.stack([seg(P[m], FL[i][2], FL[i][3], FL[i][4], FL[i][5])[0] for i in ix]); ok = D.min(0) < .02; X = [axe(P[m], FL[i][2]) for i in ix]; q = D.argmin(0); T = np.stack([x[2] for x in X])[q, np.arange(len(m))]; r0, r1 = (.34, .34) if NOMS[lab[m[0]]] in LONG else (.22, .22)
         te = np.maximum(1 - T / r0, 1 - (1 - T) / r1)
         if POS[ix[0]] is not None and len(ix) > 1:   # eventail : on interpole entre deux faisceaux voisins
             C = np.stack([x[1] for x in X]); pos = np.array([POS[i] if POS[i] is not None else 0 for i in ix], float); B = np.stack([x[0] for x in X]); nap = [k for k, i in enumerate(ix) if POS[i] is not None]; q = B[nap].argmin(0); a_ = np.arange(len(m)); v = pos[q].copy()
@@ -183,7 +184,21 @@ def fibres(P, lab):   # coordonnee en mm en travers des fibres, creux entre les 
                 _, c, _, d = X[k]; o = P[m] - c; o -= (o * d).sum(1)[:, None] * d; e1 = np.cross(d, [.3, .2, 1.]); e1 /= np.linalg.norm(e1, axis=1)[:, None]; e2 = np.cross(d, e1); an = np.arctan2((o * e2).sum(1), (o * e1).sum(1)) * FL[i][3].max() * 1000; v[q == k] = an[q == k] + 97 * k
             if len(ix) > 1: S2 = np.sort(D, 0); chef[m[ok]] = np.minimum(chef[m[ok]], np.clip((S2[1] - S2[0]) / .006, .35, 1)[ok])
         fib[m[ok]] = v[ok]; ten[m[ok]] = np.clip(te, 0, 1)[ok]
-    ten[lab == ID['abdos']] = 0; ten[lab == ID['tendons']] = 1; ten[lab == 0] = 1; ten[(lab == 0) & (P[:, 1] > 1.6)] = 0
+    x, y, z = P.T; ab = lab == ID['abdos']; ten[ab] *= .5; peint = lambda m, t: np.maximum.at(ten, np.where(m)[0], np.clip(t, 0, 1)[m])
+    # lignes blanches : milieu du ventre, tablettes, aine, colonne, losange du bas du dos, nuque
+    peint(ab, 1.25 - x / .0075); peint(ab & (y > .93) & (y < 1.09), 1.2 - x / .010)
+    for yy in (1.221, 1.157, 1.096): peint(ab, 1.35 - np.abs(y - yy - .010 * np.sin(x * 60)) / .0065)
+    peint(ab, 1 - (y - .915) / .035)
+    dos = (z < -.02) & np.isin(lab, [ID[k] for k in ('dorsaux', 'lombaires', 'fessiers', 'moyen-fessier', 'trapezes', 'trapezes-haut')])
+    los = np.interp(y, [.93, 1.0, 1.05, 1.12, 1.22, 1.30], [0, .040, .074, .058, .018, 0]); peint(dos & (y > .93) & (y < 1.30), .5 + (los - x) / .030)
+    peint(dos & (y > .98), 1.3 - x / .0075); peint(dos & (y > 1.40), .75 + (.026 * (1 - np.abs(y - 1.485) / .075) - x) / .02 - 1.2 * (np.abs(y - 1.485) > .075))
+    ten[lab == ID['tendons']] = 1; ten[lab == 0] = 1
+    # tete : calotte claire, tempes et machoire en muscle, sans visage
+    t = lab == ID['tete']; an = np.arctan2(z + .01, x); fib[t] = (an * 78 + 13)[t]; haut = np.interp(z, [-.085, -.045, -.005, .04, .09], [1.60, 1.665, 1.752, 1.766, 1.772]); ten[t] = np.clip(.5 + (y - haut) / .034, 0, 1)[t]
+    # mains et pieds : tendons clairs sur fond de muscle
+    q = P - WR; qx, qf, ql = q @ ud, q @ hz, q @ ls; h = lab == ID['main']; fib[h] = (qf * 1000)[h]; ray = np.min([np.abs(qf - f * np.clip(.55 + qx * 5, .5, 1)) for f, _, _ in DOIGTS], 0); doigt = sst(qx, .080, .100); po = 1 - sst(np.abs(qx + .004), .008, .018)
+    ten[h] = np.where(ql > -.002, np.clip(1.5 - ray / .0045, .25, 1), np.clip(1.15 - np.abs(np.abs(qf) - .004) / .016, .05, 1))[h]; ten[h] = np.maximum(np.maximum(ten[h], doigt[h] * .85), po[h])
+    h = lab == ID['pied']; fib[h] = (x * 1000)[h]; ray = np.min([np.abs(x - np.interp(z, [.0, .11], [.100 + (o[0] - .118) * .25, o[0]])) for o in ORTEILS], 0); ten[h] = np.maximum(np.clip(1.5 - ray / .0050, .2, 1), np.maximum(sst(z, .105, .125) * .85, np.maximum(1 - np.abs(y - .092) / .016, sst(-z, .03, .055))))[h]; ten[h & (y < .012)] = .9
     return fib, chef, ten
 OS = ['Bassin', 'Dos1', 'Dos2', 'Cou', 'Tete', 'Clav', 'Bras0', 'Bras', 'AvBras', 'AvBras2', 'Main', 'Doigts1', 'Doigts2', 'Pouce', 'Cuisse', 'Tibia', 'Pied']
 def sst(x, a_, b_): t = np.clip((x - a_) / (b_ - a_), 0, 1); return t * t * (3 - 2 * t)
@@ -196,7 +211,7 @@ def poids(P, lab):
     h = co * po; W['Main'] = A * h * (1 - d1) * (1 - pp); W['Pouce'] = A * h * pp; W['Doigts1'] = A * h * d1 * (1 - d2); W['Doigts2'] = A * h * d1 * d2
     f = co * (1 - po); tw = sst(tf, .02, .25); W['AvBras'] = A * f * (1 - tw); W['AvBras2'] = A * f * tw; tb = sst(ta, .0, .17); W['Bras0'] = A * (1 - co) * (1 - tb); W['Bras'] = A * (1 - co) * tb
     # jambes
-    B = 1 - A; av = sst(z, -.09, .06); c = 1 - sst(y, .845 + .05 * av, .985 + .02 * av); c *= 1 - (1 - sst(x, .0, .035)) * sst(y, .83, .90); g = 1 - sst(y, .455, .555); p = 1 - sst(y, .075, .125); p = np.where(np.isin(lab, [ID['chaussure'], ID['semelle']]), np.maximum(p, 1 - sst(y, .10, .135)), p)
+    B = 1 - A; av = sst(z, -.09, .06); c = 1 - sst(y, .845 + .05 * av, .985 + .02 * av); c *= 1 - (1 - sst(x, .0, .035)) * sst(y, .83, .90); g = 1 - sst(y, .455, .555); p = 1 - sst(y, .075, .125);
     W['Pied'] = B * c * p; W['Tibia'] = B * c * g * (1 - p); W['Cuisse'] = B * c * (1 - g)
     T = B * (1 - c); s1, s2, s3, s4 = sst(y, 1.0, 1.12), sst(y, 1.12, 1.26), sst(y + z * .3, 1.45, 1.55), sst(y - z * .35, 1.575, 1.640); cl = sst(x, .035, .13) * sst(y, 1.30, 1.44) * (1 - s3) * .75
     W['Bassin'] = T * (1 - s1); W['Dos1'] = T * s1 * (1 - s2); W['Dos2'] = T * s2 * (1 - s3) * (1 - cl); W['Clav'] = T * s2 * (1 - s3) * cl; W['Cou'] = T * s3 * (1 - s4); W['Tete'] = T * s3 * s4
@@ -213,7 +228,7 @@ def poser(P):
     for _ in range(2): d = champ(P); gr = np.stack([champ(P + e * k) - champ(P - e * k) for k in np.eye(3)], 1) / (2 * e); P = P - np.clip(d / np.maximum((gr ** 2).sum(1), .5), -.003, .003)[:, None] * gr
     return P
 def details(P, N):
-    _, lab, H, pr = champ(P, True); s = np.sort(H, 0); bord = np.minimum(np.where(lab == 0, 1, np.clip((s[1] - s[0]) / .010, 0, 1)), np.clip(.25 + pr / .007, 0, 1)); bord[P[:, 1] > 1.63] = 1; bord[lab >= ID['chaussure']] = 1; f, c, te = fibres(P, lab); return lab, np.minimum(bord, c), f, te, ao(P, N), poids(P, lab)
+    _, lab, H, pr = champ(P, True); s = np.sort(H, 0); bord = np.minimum(np.where(lab == 0, 1, np.clip((s[1] - s[0]) / .010, 0, 1)), np.clip(.25 + pr / .007, 0, 1)); bord[lab >= ID['pied']] = 1; f, c, te = fibres(P, lab); return lab, np.minimum(bord, c), f, te, ao(P, N), poids(P, lab)
 if __name__ == '__main__':
     from multiprocessing import get_context
     pool = get_context('fork').Pool(4); lo, hi = V(-.74, -.012, -.19), V(.74, 1.83, .20); n = np.ceil((hi - lo) / PAS).astype(int); n[0] += 1 - n[0] % 2; lo[0] = -(n[0] - 1) / 2 * PAS
@@ -232,7 +247,7 @@ if __name__ == '__main__':
     lab = O.argmax(1)
     for _ in range(4): W = .4 * W + .6 * (S @ W)
     memes = lab[E[:, 0]] == lab[E[:, 1]]; E2 = E[memes]; M2 = coo_matrix((np.ones(2 * len(E2)), np.vstack([E2, E2[:, ::-1]]).T), shape=(len(P),) * 2).tocsr(); dg = np.maximum(np.asarray(M2.sum(1)).ravel(), 1); nap = np.isin(lab, [f[0] for f, p_ in zip(FL, POS) if p_ is not None])
-    for _ in range(6): fib = np.where(nap & (dg > 2), .4 * fib + .6 * (M2 @ fib) / dg, fib)
+    for _ in range(16): fib = np.where(nap & (dg > 2), .4 * fib + .6 * (M2 @ fib) / dg, fib)
     for _ in range(2): bord = .4 * bord + .6 * (S @ bord)
     for _ in range(3): ten = .4 * ten + .6 * (S @ ten)
     W /= W.sum(1)[:, None]

@@ -24,32 +24,30 @@ const fraction=(q,k)=>new T.Quaternion().slerp(q,k);
 class Corps{
   constructor(d){
     this.d=d;const {h}=d,g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(d.P,3));g.setAttribute('normal',new T.BufferAttribute(d.nor,4,true));g.setAttribute('aInf',new T.BufferAttribute(d.inf,4,true));g.setAttribute('aFib',new T.BufferAttribute(d.F,2));
-    this.act=new Uint8Array(h.n*4);g.setAttribute('aAct',this.aAct=new T.BufferAttribute(this.act,4,true));for(let i=0;i<h.n;i++){const l=d.inf[i*4],q=h.noms[l];this.act[i*4+2]=Math.round((Math.sin(l*12.9898)*43758.5453%1+1)%1*255);this.act[i*4+3]=l===0||q==='main'?255:0}g.setAttribute('skinIndex',new T.BufferAttribute(d.os,4));g.setAttribute('skinWeight',new T.BufferAttribute(d.pds,4,true));g.setIndex(new T.BufferAttribute(d.ix,1));
-    this.u={uEffort:{value:0},uZoom:{value:0}};
+    this.act=new Uint8Array(h.n*4);g.setAttribute('aAct',this.aAct=new T.BufferAttribute(this.act,4,true));for(let i=0;i<h.n;i++){const l=d.inf[i*4];this.act[i*4+2]=Math.round((Math.sin(l*12.9898)*43758.5453%1+1)%1*255);this.act[i*4+3]=0}g.setAttribute('skinIndex',new T.BufferAttribute(d.os,4));g.setAttribute('skinWeight',new T.BufferAttribute(d.pds,4,true));g.setIndex(new T.BufferAttribute(d.ix,1));
+    this.u={uEffort:{value:0},uZoom:{value:0},uCalme:{value:0}};
     const m=this.mat=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.47,sheen:.18,sheenRoughness:.6,sheenColor:new T.Color(0x99908a)});m.onBeforeCompile=s=>{Object.assign(s.uniforms,this.u);
       s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
 attribute vec4 aInf;attribute vec2 aFib;attribute vec4 aAct;uniform float uEffort;varying float vFib,vTen,vMat,vBord,vAo;varying vec4 vAct;varying vec3 vR;`).replace('#include <begin_vertex>',`#include <begin_vertex>
 vFib=aFib.x;vTen=aFib.y;vAct=aAct;vMat=aInf.w;vBord=aInf.y;vAo=aInf.z;vR=position;transformed+=normal*max(aAct.x,aAct.y)*uEffort*smoothstep(.0,1.,aInf.y)*.0055;`);
       s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-uniform float uEffort,uZoom;varying float vFib,vTen,vMat,vBord,vAo;varying vec4 vAct;varying vec3 vR;float gRel;
+uniform float uEffort,uZoom,uCalme;varying float vFib,vTen,vMat,vBord,vAo;varying vec4 vAct;varying vec3 vR;float gRel;
 float hs(float n){return fract(sin(n*127.1)*43758.5453);}
 float br(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(hs(i),hs(i+1.),f);}`).replace('#include <color_fragment>',`
 float bd=smoothstep(.0,.55,vBord),px=fwidth(vFib),wob=sin(vR.y*47.+vR.x*39.)*.30+sin(vR.z*59.)*.25,fx=vFib+wob;
 // fibres a trois echelles : fines de pres, faisceaux de loin
-float f1=(br(fx*1.7)-.5)*smoothstep(.75,.15,px),f2=(br(fx*.62+9.)-.5)*smoothstep(2.1,.45,px),f3=(br(fx*.21+31.)-.5)*smoothstep(6.,1.4,px);
-float peau=smoothstep(.35,.8,vAct.w),fin=(f1*.75+f2*.75+f3*.6)*mix(1.,.0,peau);
-float te=smoothstep(.12,.85,vTen+f2*.35+f1*.2),tt=vAct.z-.5;
-vec3 chair=mix(vec3(.235,.082,.066),vec3(.315,.135,.108),vAct.z);chair*=1.+tt*.25;
-chair=mix(chair,chair*.36,smoothstep(.02,-.42,fin));chair=mix(chair,vec3(.62,.40,.33),smoothstep(.06,.62,fin)*.75);
-vec3 nacre=vec3(.52,.455,.375)*(1.+fin*.55);chair=mix(chair,nacre,te*.86);
-vec3 lisse=vR.y>1.55?vec3(.235,.215,.205):vec3(.40,.315,.265);chair=mix(chair,lisse,peau);
+float f1=(br(fx*1.7)-.5)*smoothstep(.75,.15,px),f2=(br(fx*.62+9.)-.5)*smoothstep(2.1,.45,px),f3=(br(fx*.24+31.)-.5)*smoothstep(6.,1.6,px),f4=(br(fx*.105+5.)-.5)*smoothstep(12.,4.,px);
+float fin=f1*.7+f2*.75+f3*.75+f4*.55;
+float te=smoothstep(.52,.92,vTen+(f1*.35+f2*.5+f3*.6+f4*.4)*smoothstep(1.02,.7,vTen)),pl=smoothstep(.05,.75,vTen),tt=vAct.z-.5;
+vec3 chair=mix(vec3(.47,.105,.070),vec3(.55,.165,.110),vAct.z);chair*=1.+tt*.16;
+chair=mix(chair,vec3(.66,.30,.215),pl*.45);chair=mix(chair,chair*vec3(.40,.27,.26),smoothstep(.0,-.50,fin));chair=mix(chair,vec3(.84,.56,.46),smoothstep(.05,.62,fin)*.80);
+vec3 nacre=vec3(.74,.67,.575)*(1.+fin*.35);chair=mix(chair,nacre,te);
 float a1=smoothstep(.12,.8,vAct.x),a2=smoothstep(.12,.8,vAct.y),a=max(a1,a2),e=mix(.55,1.,uEffort);
 vec3 r1=vec3(.82,.010,.008),r2=vec3(.98,.235,.012);
 r1=mix(r1,r1*.13,smoothstep(.09,-.36,fin));r2=mix(r2,r2*.22,smoothstep(.06,-.42,fin));r1=mix(r1,vec3(1.,.33,.27),smoothstep(.10,.65,fin)*.62);r2=mix(r2,vec3(1.,.62,.32),smoothstep(.10,.65,fin)*.6);
 vec3 ca=mix(r2,r1,a1/max(a1+a2,.001))*e;ca=mix(ca,nacre*vec3(1.,.72,.62),te*.45);
-chair*=mix(1.,.62,uZoom*.8);vec3 c0=mix(chair,ca,a);
-if(vMat>.25&&vMat<.75)c0=vec3(.022);if(vMat>.75)c0=vec3(.70);
-diffuseColor.rgb=c0*mix(.22,1.,bd)*mix(.34,1.,vAo);gRel=fin*.00115*(1.-peau);`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+chair=mix(chair,mix(vec3(dot(chair,vec3(.3,.6,.1))),chair,.72)*.74,uCalme);vec3 c0=mix(chair,ca,a);
+diffuseColor.rgb=c0*mix(vec3(.30,.16,.14),vec3(1.),max(bd,te*.8))*mix(vec3(.42,.32,.30),vec3(1.),vAo);gRel=fin*.00115*(1.-te*.6);`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
 {vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);vec3 gr=sign(dt)*(dFdx(gRel)*r1+dFdy(gRel)*r2);normal=normalize(max(abs(dt),1e-9)*normal-gr);}`).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
 totalEmissiveRadiance+=vec3(1.,.05,.02)*a*uEffort*.02*bd*(1.-te);`)};
     const J=this.J={},N=h.os;N.forEach((n,i)=>{const p=n==='Bras0'?h.joints.Bras:n==='AvBras2'?h.joints.AvBras:n==='Doigts1'?h.fd1:n==='Doigts2'?h.fd2:n==='Pouce'?h.fpouce:h.joints[n];if(i<5)J[n]=arr(p);else{J[n+'G']=arr(p);J[n+'D']=arr(p).multiply(v(-1,1,1))}});
@@ -60,7 +58,7 @@ totalEmissiveRadiance+=vec3(1.,.05,.02)*a*uEffort*.02*bd*(1.-te);`)};
       this.R[c]={u,w,l1:J['AvBras'+c].distanceTo(J['Bras'+c]),l2:J['Main'+c].distanceTo(J['AvBras'+c]),hb:u.clone().cross(w).normalize(),d,p,k,prise:d.clone().multiplyScalar(.086).addScaledVector(k,-.0315),cr:p.clone().multiplyScalar(k.clone().cross(d).dot(p)>0?1:-1),
         t:J['Tibia'+c].clone().sub(J['Cuisse'+c]).normalize(),q:J['Pied'+c].clone().sub(J['Tibia'+c]).normalize(),m1:J['Tibia'+c].distanceTo(J['Cuisse'+c]),m2:J['Pied'+c].distanceTo(J['Tibia'+c])}}
   }
-  muscles(prim,sec){[prim,sec].forEach((l,c)=>this.allume(l,c));this.aAct.needsUpdate=true}
+  muscles(prim,sec){this.u.uCalme.value=prim.length+sec.length?1:0;[prim,sec].forEach((l,c)=>this.allume(l,c));this.aAct.needsUpdate=true}
   allume(noms,canal){const niv=this.d.h.noms.map(n=>noms.includes(n)?255:0),L=this.d.inf;const n=L.length/4,I=this.d.ix;let a=new Float32Array(n);for(let i=0;i<n;i++)a[i]=niv[L[i*4]]||0;
     if(!this.deg){this.deg=new Float32Array(n);for(let i=0;i<I.length;i++)this.deg[I[i]]+=2}for(let k=0;k<3;k++){const b=new Float32Array(n);for(let t=0;t<I.length;t+=3){const x=I[t],y=I[t+1],z=I[t+2];b[x]+=a[y]+a[z];b[y]+=a[x]+a[z];b[z]+=a[x]+a[y]}for(let i=0;i<n;i++)b[i]=.35*a[i]+.65*b[i]/(this.deg[i]||1);a=b}for(let i=0;i<n;i++)this.act[i*4+canal]=Math.round(a[i])}
   centre(noms,cote){ // milieu d'un muscle dans la pose actuelle
@@ -109,7 +107,7 @@ export async function monter(el,{exo='bench',corps='corps3d.bin',ratio,auto=true
   const r=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance',preserveDrawingBuffer:test});r.toneMapping=T.NeutralToneMapping;r.toneMappingExposure=.92;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
   el.classList.add('m3d');if(ratio)el.style.setProperty('--m3r',ratio);el.innerHTML='';el.appendChild(r.domElement);r.domElement.setAttribute('role','img');r.domElement.setAttribute('aria-label','Animation 3D du mouvement');
   const sc=new T.Scene(),pm=new T.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;sc.environmentIntensity=.42;pm.dispose();
-  const k=new T.DirectionalLight(0xfff4ea,3);k.position.set(1.6,3.4,2.0);k.castShadow=true;k.shadow.mapSize.set(2048,2048);const kc=k.shadow.camera;kc.left=kc.bottom=-1.6;kc.right=kc.top=1.6;kc.near=.5;kc.far=8;k.shadow.radius=5;k.shadow.bias=-.0004;k.shadow.normalBias=.012;const l2=new T.DirectionalLight(0xbfd4ff,1.5);l2.position.set(-2.4,1.8,-2.2);const l3=new T.DirectionalLight(0xffffff,.5);l3.position.set(-2,1,2.5);sc.add(k,k.target,l2,l3);
+  const k=new T.DirectionalLight(0xfff4ea,3);k.position.set(1.6,3.4,2.0);k.castShadow=true;k.shadow.mapSize.set(2048,2048);const kc=k.shadow.camera;kc.left=kc.bottom=-1.6;kc.right=kc.top=1.6;kc.near=.5;kc.far=8;k.shadow.radius=5;k.shadow.bias=-.0004;k.shadow.normalBias=.012;const l2=new T.DirectionalLight(0xe6ecff,2.1);l2.position.set(-2.4,1.8,-2.2);const l3=new T.DirectionalLight(0xffffff,.5);l3.position.set(-2,1,2.5);sc.add(k,k.target,l2,l3);
   const sol=new T.Mesh(new T.CircleGeometry(3,64),new T.ShadowMaterial({opacity:.5}));sol.rotation.x=-Math.PI/2;sol.receiveShadow=true;sc.add(sol);
   const co=new Corps(d);sc.add(co.mesh);co.muscles(D.prim,D.sec);const A=atelier(),mat=new T.Group();const maj=D.materiel(A,mat);A.ombre(mat);sc.add(mat);
   const cam=new T.PerspectiveCamera(30,1,.05,30),vue={d:arr(D.vue.dir).normalize(),c:arr(D.vue.c),r:D.vue.r};let zoom=null,za=0,yaw=0,pit=0,vy=0,touche=false,libre=0,mort=false,vis=true;
@@ -117,7 +115,7 @@ export async function monter(el,{exo='bench',corps='corps3d.bin',ratio,auto=true
   const phase=t=>{t%=CY;if(t<TT[0]){const q=t/TT[0];return [dx(q),.75+.25*Math.sin(q*Math.PI)]}t-=TT[0];if(t<TT[1])return [1,.7];t-=TT[1];if(t<TT[2]){const q=t/TT[2];return [1-dx(q),.7-.25*Math.sin(q*Math.PI)]}return [0,.75]};
   // cible de zoom par muscle, calculee au milieu du mouvement
   const placer=f=>{const p=D.pose(f);co.pose(p);maj&&maj(f,p,co)};placer(.5);const cibles=D.zooms.map(z=>({...z,c:co.centre(z.m,z.cote||0),dir:arr(z.dir).normalize()}));
-  const c=r.domElement,nom=document.createElement('div');nom.className='m3n';const bar=document.createElement('div');bar.className='m3c';el.append(nom,bar);const bt=[];const bouton=(t,z)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{touche=true;va(z)};bar.appendChild(b);bt.push([b,z])};bouton('Mouvement',null);cibles.forEach(z=>{bouton(z.nom,z);const i=document.createElement('i');if(!z.m.some(n=>D.prim.includes(n)))i.className='o';bt[bt.length-1][0].prepend(i)});const LIB={libre:1};bouton('Vue libre',LIB);bar.insertBefore(bt[bt.length-1][0],bar.children[1]);
+  const c=r.domElement,nom=document.createElement('div');nom.className='m3n';const bar=document.createElement('div');bar.className='m3c';el.append(nom,bar);const bt=[];const bouton=(t,z)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{touche=true;va(z)};bar.appendChild(b);bt.push([b,z])};bouton(D.tourne?'Tour complet':'Mouvement',null);cibles.forEach(z=>{bouton(z.nom,z);const i=document.createElement('i');if(!z.m.some(n=>D.prim.includes(n)))i.className='o';bt[bt.length-1][0].prepend(i)});const LIB={libre:1};bouton('Vue libre',LIB);bar.insertBefore(bt[bt.length-1][0],bar.children[1]);
   // vue libre : tourner, zoomer (pincer, molette, boutons), se deplacer (deux doigts, clic droit), pause
   const L={on:false,c:v(),r:3,th:0,ph:1},ico={plus:'<path d="M12 5v14M5 12h14"/>',moins:'<path d="M5 12h14"/>',pause:'<path d="M9 6v12M15 6v12"/>',lire:'<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>'},pan=document.createElement('div');pan.className='m3p';el.append(pan);let pause=false;
   const zr=k=>{L.r=Math.max(.32,Math.min(7,L.r*k))},pb=(k,lab,f)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',lab);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ico[k]+'</svg>';b.onclick=f;pan.append(b);return b};
@@ -138,7 +136,7 @@ export async function monter(el,{exo='bench',corps='corps3d.bin',ratio,auto=true
   const cur={d:vue.d.clone(),c:vue.c.clone(),r:vue.r};
   function image(t,dt,z01){const [f,e]=phase(t);placer(f);if(L.on){cur.c.lerp(L.c,.35);const pr=1-Math.max(0,Math.min(1,(L.r-1.1)/1.2));za=mel(za,pr,.2);co.u.uEffort.value=e;co.u.uZoom.value=0;const op=mel(1,.14,za);for(const m of Object.values(A.M)){m.transparent=op<.98;m.opacity=op;m.depthWrite=op>.6}cur.r=mel(cur.r,L.r,.35);cam.position.setFromSpherical(new T.Spherical(L.r,L.ph,L.th)).add(L.c);cam.lookAt(L.c);r.render(sc,cam);return}const z=zoom||vue,kk=dt===null?1:1-Math.exp(-dt*3.2);za=mel(za,zoom?1:0,kk);cur.d.lerp(zoom?z.dir:vue.d,kk).normalize();cur.c.lerp(z.c,kk);cur.r=mel(cur.r,z.r,kk);co.u.uEffort.value=e;co.u.uZoom.value=za;
     const op=mel(1,.10,za);for(const m of Object.values(A.M)){m.transparent=op<.98;m.opacity=op;m.depthWrite=op>.6}
-    const ba=zoom||touche?0:Math.sin(t*.32)*.28,s=new T.Spherical().setFromVector3(cur.d);s.theta+=yaw+ba+(zoom&&!touche?Math.sin(t*.7)*.16:0);s.phi=Math.max(.12,Math.min(1.52,s.phi-pit));const po=Math.max(1,(D.vue.asp||.93)/cam.aspect);cam.position.setFromSpherical(s).multiplyScalar(cur.r*(zoom?1:po)).add(cur.c);cam.lookAt(cur.c);r.render(sc,cam)}
+    const ba=zoom||touche?0:(D.tourne?t*.45:Math.sin(t*.32)*.28),s=new T.Spherical().setFromVector3(cur.d);s.theta+=yaw+ba+(zoom&&!touche?Math.sin(t*.7)*.16:0);s.phi=Math.max(.12,Math.min(1.52,s.phi-pit));const po=Math.max(1,(D.vue.asp||.93)/cam.aspect);cam.position.setFromSpherical(s).multiplyScalar(cur.r*(zoom?1:po)).add(cur.c);cam.lookAt(cur.c);r.render(sc,cam)}
   // visite guidee : 2 repetitions, puis un zoom par muscle, jusqu'a ce que la personne touche
   let t0=0,der=0,etape=-1,pro=CY*2;const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function boucle(n){if(mort)return;if(!el.isConnected){fin();return}requestAnimationFrame(boucle);if(!vis||document.hidden){der=n;return}const dt=Math.min((n-der)/1000||0,.05);der=n;if(!pause)t0+=dt;if(auto&&!touche&&!calme&&t0>pro){etape=etape+1>=cibles.length?-1:etape+1;va(etape<0?null:cibles[etape]);pro=t0+(etape<0?CY*2:CY*1.5)}image(calme&&!touche?TT[0]*.5:t0,dt)}
