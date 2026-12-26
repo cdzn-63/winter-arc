@@ -423,7 +423,7 @@ let tu=null,tg=null,qzTest=false;
 const TU_S=[
  [null,'👋','Bienvenue sur GoPeak','Petit tour en 30 secondes pour bien démarrer.'],
  ['home','🏠','Accueil','Ton jour du défi, ta séance du jour, ton poids et tes habitudes. Touche un rond pour cocher une habitude. Tu y vois aussi ta série de semaines réussies et ton bilan de la semaine.'],
- ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. « Créer ma séance » te prépare une séance selon tes réponses. Plus bas, ouvre Musculation, Cardio ou Étirements pour voir tous les exercices, avec une recherche. Le cardio se note en minutes et en km, les étirements en secondes. Touche « Fiche » pour voir le mouvement en 3D, avec les muscles qui travaillent en rouge, et comment bien faire l’exercice. Tu peux zoomer sur un muscle ou tourner autour avec « Vue libre ». Tu peux aussi ajouter un échauffement, enchaîner deux exercices en superset et calculer les disques à mettre sur la barre. À la fin, partage ta séance en image. Quand tu veux, va dans Programmes : réponds à 8 questions pour avoir un programme sur mesure, ou crée tes propres séances.'],
+ ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. « Créer ma séance » te prépare une séance selon tes réponses. Dans Exercices, ouvre Musculation, Cardio ou Étirements pour voir tous les exercices, avec une recherche. Le cardio se note en minutes et en km, les étirements en secondes. Touche « Fiche » pour voir le mouvement en 3D, avec les muscles qui travaillent en rouge, et comment bien faire l’exercice. Tu peux zoomer sur un muscle ou tourner autour avec « Vue libre ». Tu peux aussi ajouter un échauffement, enchaîner deux exercices en superset et calculer les disques à mettre sur la barre. À la fin, partage ta séance en image. Quand tu veux, va dans Programmes : réponds à 8 questions pour avoir un programme sur mesure, ou crée tes propres séances.'],
  ['repas','🍽️','Alimentation','Prends ton assiette en photo ou écris ce que tu as mangé : les calories et les protéines sont calculées pour toi. La première fois, GoPeak te demande ton accord avant de l’envoyer à l’IA de Google.'],
  ['corps','📈','Suivi','Ta courbe de poids, tes records, ton volume d’entraînement par semaine et par muscle, et tes photos pour voir ton évolution. Glisse le doigt sur la courbe pour lire ton poids à chaque date.'],
  ['profil','⚙️','Paramètres','Ton objectif, tes habitudes et le thème clair ou sombre : tout se change ici. Tu y trouves aussi la page confidentialité et la suppression du compte.'],
@@ -1127,19 +1127,19 @@ function weekGrid(){
 let sesO=false;   // historique des séances ouvert ou replié
 function muscuV(){
   if(draft)return draftV();
-  if(sub==='exos')return `<button class="lnk pback" data-a="sub" data-v="seances"><span aria-hidden="true">‹</span> Muscu</button><h1>${(TY.find(t=>t[0]===exT)||TY[0])[1]}</h1>${exosV()}`;
-  const segs=[['seances','Séances'],['prog','Programmes'],['plan','Planning']];
+  if(sub==='exos'&&exP)return `<button class="lnk pback" data-a="sub" data-v="exos"><span aria-hidden="true">‹</span> Exercices</button><h1>${(TY.find(t=>t[0]===exT)||TY[0])[1]}</h1>${exosV()}`;
+  const segs=[['seances','Séances'],['prog','Programmes'],['exos','Exercices'],['plan','Planning']];
   let h=`<h1>Muscu</h1><div class="seg g">${segs.map(([k,t])=>`<button class="${sub===k?'on':''}" data-a="sub" data-v="${k}">${t}</button>`).join('')}</div>`;
+  if(sub==='exos'){h+=`<section class="card g plist" aria-label="Exercices">${TY.map(([k,t])=>{const c=S.core.exercises.filter(x=>typ(x)===k).length;return `<button class="li prow" data-a="ext" data-v="${k}"><b>${t}</b><span class="mu sm">${c} exercice${c>1?'s':''}</span><span class="mu" aria-hidden="true">›</span></button>`}).join('')}</section>`;return h}
   if(sub==='plan')return h+planV();
   if(sub==='prog')return h+(tplEd?tplEdV():pq?pqV():progNewV()+mineV()+progV());
   if(sq)return h+sqV();
   const pl=planFor(T());
   h+=`<section class="card g"><h2>Commencer</h2><div class="chips" style="gap:8px;margin-top:12px">${titles().slice(0,14).map(t=>`<button class="chip g" data-a="start" data-v="${esc(t)}" ${t===pl?'style="color:var(--ac)"':''}>${esc(t)}</button>`).join('')}<button class="chip g" data-a="start" data-v="">Séance libre</button></div><button class="btn w" style="margin-top:16px" data-a="sqopen">Créer ma séance</button><p class="mu sm" style="margin-top:10px">Quelques questions, et ta séance est prête : muscu, cardio, étirements ou un peu de tout.</p></section>`;
   const L=[...S.sessions].sort(byDate).reverse();
-  h+=`<section class="card g plist" aria-label="Exercices">${TY.map(([k,t])=>{const c=S.core.exercises.filter(x=>typ(x)===k).length;return `<button class="li prow" data-a="ext" data-v="${k}"><b>${t}</b><span class="mu sm">${c} exercice${c>1?'s':''}</span><span class="mu" aria-hidden="true">›</span></button>`}).join('')}</section>`;
   return h+`<section class="card g hist${sesO?' on':''}"><button class="row hist-b" data-a="hses" aria-expanded="${sesO}" aria-controls="hsesl"><h2>Historique des séances</h2><span class="mu sm">${L.length}<i aria-hidden="true">›</i></span></button><div class="hist-l" id="hsesl"${sesO?'':' inert'}><div>${L.map(s=>`<button class="li" data-a="ses" data-v="${esc(s.id)}"><span><b>${esc(s.title)}</b><br><span class="mu sm">${esc(F(s.date,{weekday:'short',day:'numeric',month:'short'}))}${s.startTime?' · '+esc(s.startTime):''}</span></span><span class="mu sm">${s.entries.length} exo${s.entries.length>1?'s':''} · ${sesL(s)}</span></button>`).join('')||'<p class="mu" style="padding:10px 0">Pas encore de séance.</p>'}</div></section>`;
 }
-let exT='muscu';
+let exT='muscu',exP=false;   // type affiché ; page d'un type ouverte ou non
 const exTabs=()=>`<div class="seg g" role="group" aria-label="Type d’exercice">${TY.map(([k,t])=>`<button class="${exT===k?'on':''}" data-a="ext" data-v="${k}" aria-pressed="${exT===k}">${t}</button>`).join('')}</div>`;
 /* recherche : tous les mots tapés, sans tenir compte des accents, dans les trois onglets à la fois */
 function chercheEx(t,sel){const w=exNorm(t).split(/\s+/).filter(Boolean);let k=0;document.querySelectorAll(sel).forEach(b=>{b.hidden=w.length?!w.every(x=>(' '+b.dataset.n).includes(' '+x)):b.dataset.t!==exT;if(!b.hidden)k++});return k}
@@ -1725,14 +1725,14 @@ document.addEventListener('click',async e=>{
   if(a==='hses'){sesO=!sesO;b.closest('.hist').classList.toggle('on',sesO);b.setAttribute('aria-expanded',sesO);$('#hsesl').inert=!sesO;return}
   if(a==='his'){hisO=!hisO;const c=b.closest('.hist');c.classList.toggle('on',hisO);b.setAttribute('aria-expanded',hisO);$('#hisl').inert=!hisO;return}
   if(a==='psec'){pSec=v||null;scrollTo(0,0)}
-  if(a==='go'){pSec=null;if(sub==='exos')sub='seances';tab=v;try{history.replaceState(null,'','#'+v)}catch(err){}if(v!=='muscu')picking=false;scrollTo(0,0)}
+  if(a==='go'){pSec=null;exP=false;tab=v;try{history.replaceState(null,'','#'+v)}catch(err){}if(v!=='muscu')picking=false;scrollTo(0,0)}
   else if(a==='chk'){const w=week(b.dataset.w,true),c=w.checks[b.dataset.h]||(w.checks[b.dataset.h]=[]),i=c.indexOf(b.dataset.d);i<0?c.push(b.dataset.d):c.splice(i,1);saveWeeks();render();if(i<0&&b.dataset.d===T()){const act=w.habits.filter(h=>!h.archivedAt);if(act.length>1&&act.every(h=>(w.checks[h.id]||[]).includes(T())))celebrate('Journée parfaite','Toutes tes habitudes sont cochées',40)}if(i<0)document.querySelector(`.dt[data-h="${CSS.escape(b.dataset.h)}"][data-d="${b.dataset.d}"]`)?.classList.add('pop');return}
   else if(a==='wk')wkv=add(wkv,7*+v);
   else if(a==='wsheet'){wSheet(v);return}
   else if(a==='wdel'){S.weights=S.weights.filter(x=>x.date!==v);saveWeights();close()}
   else if(a==='xnew'){const nm=($('#xq')?.value||'').trim().slice(0,60);if(!nm)return;const x=exFind(nm,'',typN(nm)!=='muscu'?typN(nm):exT);exT=typ(x);saveCore();render();flash('Exercice créé');return}
-  else if(a==='ext'){exT=v;if(!draft){sub='exos';tplEd=null;pq=null;sq=null;scrollTo(0,0)}}
-  else if(a==='sub'){if(sub==='exos')scrollTo(0,0);sub=v;tplEd=null;pq=null;sq=null}
+  else if(a==='ext'){exT=v;if(!draft){sub='exos';exP=true;tplEd=null;pq=null;sq=null;scrollTo(0,0)}}
+  else if(a==='sub'){if(exP)scrollTo(0,0);exP=false;sub=v;tplEd=null;pq=null;sq=null}
   else if(a==='tplnew'){tplOpen(null);return}
   else if(a==='tpled'){tplOpen(v);return}
   else if(a==='tdd'){const d=+v,i=tplEd.days.indexOf(d);i<0?tplEd.days.push(d):tplEd.days.splice(i,1)}
@@ -1885,7 +1885,7 @@ function jig(l,cls){if(!l)return;l.style.scale='';l.classList.remove('pop');void
 function wob(x){const l=nv.querySelector('.lens');if(!l)return;const t=performance.now();if(px0!==null&&t>pt0){const v=(x-px0)/(t-pt0);vx=vx*.6+v*.4}px0=x;pt0=t;const st=Math.min(.07,Math.abs(vx)*.05);if(!l.classList.contains('pop'))l.style.scale=`${(1+st).toFixed(3)} ${(1-st*.55).toFixed(3)}`;clearTimeout(stopT);stopT=setTimeout(()=>{if(dr&&Math.abs(vx)>.12)jig(l);vx=0;px0=null;if(dr)l.style.scale=''},70)}
 const settle=()=>{nv.classList.remove('drag');clearTimeout(stopT);vx=0;px0=null;{const L=nv.querySelector('.lens');if(L)L.style.scale=''}const g=geo(),ti=TABS.findIndex(t=>t[0]===tab);place(ti*g.w,true);setTimeout(()=>{if(dr)return;nv.classList.remove('press');const l=nv.querySelector('.lens');if(l){l.style.transform=`translateX(${ti*100}%)`;jig(l)}},260)};
 const end=e=>{if(!dr)return;const moved=dr.moved;dr=null;skip=true;setTimeout(()=>skip=false,50);
-  const v=TABS[idx(e.clientX)][0];pSec=null;if(sub==='exos')sub='seances';if(v!==tab){tab=v;try{history.replaceState(null,'','#'+v)}catch(err){}if(v!=='muscu')picking=false}settle();
+  const v=TABS[idx(e.clientX)][0];pSec=null;exP=false;if(v!==tab){tab=v;try{history.replaceState(null,'','#'+v)}catch(err){}if(v!=='muscu')picking=false}settle();
   /* la bulle part tout de suite, la page se redessine juste après : le glissement reste fluide */
   nv.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',TABS[j][0]===tab));requestAnimationFrame(()=>setTimeout(()=>{scrollTo(0,0);render()},0))};
 nv.addEventListener('pointerup',end);nv.addEventListener('pointercancel',e=>{dr=null;settle();render()});
