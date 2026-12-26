@@ -3,7 +3,7 @@ const m=(a,b,t)=>a+(b-a)*t,PI=Math.PI;
 const banc=(A,g,z0=-.90,z1=.13,h=.45,l=.29)=>{const {v}=A,c=A.coussin(l,z1-z0,.075);c.position.set(0,h-.0375,(z0+z1)/2);g.add(c);g.add(A.poutre(v(0,h-.115,z0+.06),v(0,h-.115,z1-.08),.06,'cadre'));for(const z of [z0+.14,z1-.12]){g.add(A.poutre(v(0,.03,z),v(0,h-.10,z),.06,'cadre'),A.poutre(v(-.24,.03,z),v(.24,.03,z),.055,'cadre'));for(const x of [-.245,.245]){const q=A.boite(.03,.06,.062,'gomme',.008);q.position.set(x,.03,z);g.add(q)}}g.add(A.poutre(v(0,.03,z0+.14),v(0,.03,z1-.12),.05,'cadre'))};
 export const EXOS={
  debout:{nom:'Le corps',prim:[],sec:[],vue:{dir:[0,.02,1],c:[0,.92,0],r:3.9,asp:.55},zooms:[],tourne:true,temps:[2,.1,2,.1],
-  pose(f){const r=m(0,.012,f);return {bassin:[0,.97,0],rot:[0,0,0],dos1:[0,0,0],dos2:[-r,0,0],cou:[r,0,0],tete:[0,0,0],clav:[-.03,0],main:{prise:[.375,.835,.045],doigts:[.16,-1,.06],pouce:[1,.12,.25],coude:[.35,0,-1],ferme:.12},pied:{p:[.118,.085,-.012],genou:[.12,0,1],ouvre:.16}}},
+  pose(f){const r=m(0,.012,f);return {bassin:[0,.97,0],rot:[0,0,0],dos1:[0,0,0],dos2:[-r,0,0],cou:[r,0,0],tete:[0,0,0],clav:[-.03,0],main:{prise:[.292,.822,.040],doigts:[.10,-1,.06],pouce:[1,.12,.25],coude:[.35,0,-1],ferme:.12},pied:{p:[.118,.085,-.012],genou:[.12,0,1],ouvre:.16}}},
   materiel(){return null}},
  bench:{nom:'Développé couché',prim:['pectoraux','pec-haut'],sec:['triceps','epaule-avant'],
   vue:{dir:[.86,.62,.95],c:[.02,.64,-.22],r:4.55},

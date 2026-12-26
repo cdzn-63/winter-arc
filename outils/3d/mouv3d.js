@@ -37,11 +37,11 @@ float br(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(hs(i),h
 float bd=smoothstep(.0,.55,vBord),px=fwidth(vFib),wob=sin(vR.y*47.+vR.x*39.)*.30+sin(vR.z*59.)*.25,fx=vFib+wob;
 // fibres a trois echelles : fines de pres, faisceaux de loin
 float f1=(br(fx*1.7)-.5)*smoothstep(.75,.15,px),f2=(br(fx*.62+9.)-.5)*smoothstep(2.1,.45,px),f3=(br(fx*.24+31.)-.5)*smoothstep(6.,1.6,px),f4=(br(fx*.105+5.)-.5)*smoothstep(12.,4.,px);
-float fin=f1*.7+f2*.75+f3*.75+f4*.55;
+float fin=f1*.75+f2*.95+f3*.72+f4*.32;
 float te=smoothstep(.52,.92,vTen+(f1*.35+f2*.5+f3*.6+f4*.4)*smoothstep(1.02,.7,vTen)),pl=smoothstep(.05,.75,vTen),tt=vAct.z-.5;
 vec3 chair=mix(vec3(.47,.105,.070),vec3(.55,.165,.110),vAct.z);chair*=1.+tt*.16;
-chair=mix(chair,vec3(.66,.30,.215),pl*.45);chair=mix(chair,chair*vec3(.40,.27,.26),smoothstep(.0,-.50,fin));chair=mix(chair,vec3(.84,.56,.46),smoothstep(.05,.62,fin)*.80);
-vec3 nacre=vec3(.74,.67,.575)*(1.+fin*.35);chair=mix(chair,nacre,te);
+chair=mix(chair,vec3(.66,.30,.215),pl*.45);chair=mix(chair,chair*vec3(.52,.38,.36),smoothstep(.0,-.50,fin));chair=mix(chair,vec3(.84,.56,.46),smoothstep(.05,.62,fin)*.80);
+vec3 nacre=vec3(.74,.67,.575)*(1.+fin*.16);chair=mix(chair,nacre,te);
 float a1=smoothstep(.12,.8,vAct.x),a2=smoothstep(.12,.8,vAct.y),a=max(a1,a2),e=mix(.55,1.,uEffort);
 vec3 r1=vec3(.82,.010,.008),r2=vec3(.98,.235,.012);
 r1=mix(r1,r1*.13,smoothstep(.09,-.36,fin));r2=mix(r2,r2*.22,smoothstep(.06,-.42,fin));r1=mix(r1,vec3(1.,.33,.27),smoothstep(.10,.65,fin)*.62);r2=mix(r2,vec3(1.,.62,.32),smoothstep(.10,.65,fin)*.6);
