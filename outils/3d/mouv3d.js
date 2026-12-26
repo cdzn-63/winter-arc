@@ -38,20 +38,22 @@ float hs(float n){return fract(sin(n*127.1)*43758.5453);}
 float br(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(hs(i),hs(i+1.),f);}`).replace('#include <color_fragment>',`
 float bd=smoothstep(.04,.62,vBord),px=fwidth(vFib),wob=sin(vR.y*47.+vR.x*39.)*.30+sin(vR.z*59.)*.25,fx=vFib+wob;
 // fibres a trois echelles : fines de pres, faisceaux de loin
-float f1=(br(fx*1.7)-.5)*smoothstep(.75,.15,px),f2=(br(fx*.62+9.)-.5)*smoothstep(2.7,.6,px),f3=(br(fx*.24+31.)-.5)*smoothstep(6.,1.6,px),f4=(br(fx*.105+5.)-.5)*smoothstep(12.,4.,px);
-float fin=f1*.62+f2*.95+f3*.62+f4*.05;
+float f1=(br(fx*1.7)-.5)*smoothstep(.75,.15,px),f2=(br(fx*.62+9.)-.5)*smoothstep(2.1,.45,px),f3=(br(fx*.24+31.)-.5)*smoothstep(6.,1.6,px),f4=(br(fx*.105+5.)-.5)*smoothstep(12.,4.,px);
+float fin=f1*.6+f2*.85+f3*.95+f4*.16;
 fin*=smoothstep(.06,.32,px/max(length(fwidth(vR))*1000.,1e-4));
-float tet=smoothstep(1.625,1.66,vR.y);fin*=1.-.9*smoothstep(1.56,1.62,vR.y);
+float tet=smoothstep(1.625,1.66,vR.y);fin*=1.-.9*smoothstep(1.535,1.565,vR.y);
 float te=smoothstep(.52,.92,vTen+(f1*.35+f2*.5+f3*.6+f4*.4)*smoothstep(1.02,.7,vTen)*(1.-.9*tet)*.75),pl=smoothstep(.05,.75,vTen),tt=vAct.z-.5;
-vec3 chair=mix(vec3(.52,.080,.055),vec3(.58,.115,.076),vAct.z);chair*=1.+tt*.12;float ven=smoothstep(.04,.80,vMat);
-chair=mix(chair*.62,vec3(.76,.245,.165),ven*.85);chair=mix(chair,vec3(.80,.47,.40),pl*.45);chair=mix(chair,chair*vec3(.58,.40,.38),smoothstep(.0,-.55,fin));chair=mix(chair,vec3(.90,.52,.42),smoothstep(.02,.62,fin)*(.40+.42*ven));
+vec3 chair=mix(vec3(.46,.060,.044),vec3(.54,.095,.066),vAct.z);chair*=1.+tt*.12;float ven=smoothstep(.04,.80,vMat);
+chair=mix(chair*.62,vec3(.66,.185,.130),ven*.82);chair=mix(chair,vec3(.80,.47,.40),pl*.45);chair=mix(chair,chair*vec3(.58,.40,.38),smoothstep(.0,-.55,fin));chair=mix(chair,vec3(.90,.52,.42),smoothstep(.02,.62,fin)*(.40+.42*ven));
 vec3 nacre=mix(vec3(.62,.555,.545),vec3(.70,.645,.61),smoothstep(.8,1.,vTen))*(1.+fin*.16);chair=mix(chair,nacre,te);
 float a1=smoothstep(.12,.8,vAct.x),a2=smoothstep(.12,.8,vAct.y),a=max(a1,a2),e=mix(.55,1.,uEffort);
 vec3 r1=vec3(.82,.010,.008),r2=vec3(.98,.235,.012);
 r1=mix(r1,r1*.13,smoothstep(.09,-.36,fin));r2=mix(r2,r2*.22,smoothstep(.06,-.42,fin));r1=mix(r1,vec3(1.,.33,.27),smoothstep(.10,.65,fin)*.62);r2=mix(r2,vec3(1.,.62,.32),smoothstep(.10,.65,fin)*.6);
 vec3 ca=mix(r2,r1,a1/max(a1+a2,.001))*e;ca=mix(ca,nacre*vec3(1.,.72,.62),te*.45);
 chair=mix(chair,mix(vec3(dot(chair,vec3(.3,.6,.1))),chair,.88)*.86,uCalme);vec3 c0=mix(chair,ca,a);
-diffuseColor.rgb=c0*mix(vec3(.24,.09,.08),vec3(1.),max(bd,te))*mix(vec3(.40,.28,.26),vec3(1.),min(1.,vAo+te*.45));gRel=fin*.00050*(1.-te*.6);`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+diffuseColor.rgb=c0*mix(vec3(.24,.09,.08),vec3(1.),max(bd,te))*mix(vec3(.40,.28,.26),vec3(1.),min(1.,vAo+te*.45));gRel=fin*.00050*(1.-te*.6);
+if(vTen<-.3){vec2 oe=vec2(abs(vR.x)-.0306,vR.y-1.6856);float ro=length(oe);vec3 iris=mix(vec3(.20,.095,.035),vec3(.045,.02,.01),smoothstep(.0036,.0060,ro));iris=mix(vec3(.004),iris,smoothstep(.0022,.0027,ro));
+diffuseColor.rgb=mix(iris,vec3(.62,.58,.55),smoothstep(.0058,.0064,ro))*mix(.45,1.,smoothstep(.0085,.0015,oe.y));diffuseColor.rgb+=vec3(.8)*smoothstep(.0013,.0008,length(vec2(vR.x,vR.y)-vec2(vR.x>0.?.0322:-.0290,1.6880)));gRel=0.;}`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
 {vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);vec3 gr=sign(dt)*(dFdx(gRel)*r1+dFdy(gRel)*r2);normal=normalize(max(abs(dt),1e-9)*normal-gr);
 float fa=clamp(dot(normal,normalize(vViewPosition)),0.,1.);diffuseColor.rgb*=mix(vec3(.40,.27,.26),vec3(1.06),smoothstep(.05,.80,fa));}`).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
 totalEmissiveRadiance+=vec3(1.,.05,.02)*a*uEffort*.02*bd*(1.-te);`)};
