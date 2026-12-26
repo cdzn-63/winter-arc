@@ -119,16 +119,16 @@ export async function monter(el,{exo='bench',corps='corps3d.bin',ratio,auto=true
   const sol=new T.Mesh(new T.CircleGeometry(3,64),new T.ShadowMaterial({opacity:.5}));sol.rotation.x=-Math.PI/2;sol.receiveShadow=true;sc.add(sol);
   const src=String(D.materiel);if(D.libre===undefined)D.libre=/halteres\(/.test(src);if(D.barre===undefined)D.barre=/barre\(/.test(src);const co=new Corps(d);sc.add(co.mesh);co.muscles(D.prim,D.sec);const A=atelier(),mat=new T.Group();const maj=D.materiel(A,mat);A.ombre(mat);sc.add(mat);
   const cam=new T.PerspectiveCamera(30,1,.05,30),vue={d:arr(D.vue.dir).normalize(),c:arr(D.vue.c),r:D.vue.r};const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;let vie=false,zoom=null,za=0,yaw=0,pit=0,vy=0,touche=false,libre=0,mort=false,vis=true;
-  const cad=()=>{let t=0;return D.temps||[1.15,.35,1.9,.25]},TT=cad(),CY=TT.reduce((a,b)=>a+b);
+  const cad=()=>{let t=0;return D.temps||[1.15,.35,1.9,.25]},TT=cad(),CY=D.cycle?3.2:TT.reduce((a,b)=>a+b),TC=Math.max(CY,3.2);
   // tempo humain : depart et arrivee en douceur, un passage difficile, des repetitions jamais tout a fait pareilles
   const ha=n=>{const x=Math.sin(n*127.1+3.7)*43758.5453;return x-Math.floor(x)},mj=q=>q*q*q*(10-15*q+6*q*q),onde=(t,a,b=0)=>Math.sin(t*a+b)*.6+Math.sin(t*a*.53+b*2.1+1.3)*.4;
-  const phase=t0=>{const n=Math.floor(t0/CY),h=ha(n)-.5,h2=ha(n+50),T0=TT[0]*(1+h*.22),T2=TT[2]*(1+(ha(n+9)-.5)*.16),k1=(CY-T0-T2)/(TT[1]+TT[3]),T1=Math.max(.08,TT[1]*k1),haut=1-.022*h2,bas=.018*ha(n+20),bas2=.018*ha(n+21);let t=t0-n*CY;
+  const phase=t0=>{if(D.cycle)return [((t0/D.cycle)%1+1)%1,.78,0];const n=Math.floor(t0/CY),h=ha(n)-.5,h2=ha(n+50),T0=TT[0]*(1+h*.22),T2=TT[2]*(1+(ha(n+9)-.5)*.16),k1=(CY-T0-T2)/(TT[1]+TT[3]),T1=Math.max(.08,TT[1]*k1),haut=1-.022*h2,bas=.018*ha(n+20),bas2=.018*ha(n+21);let t=t0-n*CY;
     if(t<T0){const q=t/T0,g=q-.030*Math.sin(q*2*Math.PI)*(1+h2);return [mel(bas,haut,mj(Math.max(0,Math.min(1,g)))),.62+.38*Math.sin(Math.PI*Math.pow(q,.8)),1]}t-=T0;
     if(t<T1){const q=t/T1;return [haut+(1-haut)*.6*Math.sin(q*Math.PI),.62+.12*Math.sin(q*Math.PI),0]}t-=T1;
     if(t<T2){const q=t/T2;return [mel(haut,bas2,mj(Math.pow(q,.92))),.58-.18*Math.sin(q*Math.PI),-1]}return [bas2,.52,0]};
   // la vie autour du geste : respiration, tete, bassin et epaules qui accompagnent, sans lacher les prises ni bouger les pieds
   const POIDS=D.souple??1;let vf=0,fp=null,tp=0;
-  const vivre=(p,t,f,e)=>{const dt=t-tp;if(fp!==null&&dt>0&&dt<.2)vf+=((f-fp)/dt-vf)*Math.min(1,dt*7);else vf=0;fp=f;tp=t;
+  const vivre=(p,t,f,e)=>{const dt=t-tp;if(fp!==null&&dt>0&&dt<.2)vf+=((f-fp)/dt-vf)*Math.min(1,dt*7);else vf=0;if(D.cycle)vf=0;fp=f;tp=t;
     const S=POIDS,so=Math.sin(t*2*Math.PI/CY-1.9),ef=Math.max(0,e-.62)*2.6,q={...p},pl=(k,x=0,y=0,z=0)=>{const a=p[k]||[0,0,0];q[k]=[a[0]+x,a[1]+y,a[2]+z]},v1=Math.max(-1,Math.min(1,vf));
     const br=.5+.5*so;q.bassin=[p.bassin[0]+S*.0045*onde(t,.9),p.bassin[1]+S*.0022*onde(t,1.3,2),p.bassin[2]+S*(.0040*onde(t,.75,4)-.006*v1)];
     pl('rot',S*.006*onde(t,.8,1),S*.010*onde(t,.6,3),S*.008*onde(t,.9));pl('dos1',S*(-.006*so+.010*v1),S*-.008*onde(t,.6,2.7),S*-.007*onde(t,.9,-.3));pl('dos2',-.020*br*S-.012*ef*S,S*.006*onde(t,.7),S*.004*onde(t,1.1));
@@ -167,8 +167,8 @@ export async function monter(el,{exo='bench',corps='corps3d.bin',ratio,auto=true
     const op=mel(1,.10,za);for(const m of Object.values(A.M)){m.transparent=op<.98;m.opacity=op;m.depthWrite=op>.6}
     const ba=zoom||touche?0:(D.tourne?t*.45:Math.sin(t*.32)*.28),s=new T.Spherical().setFromVector3(cur.d);s.theta+=yaw+ba+(zoom&&!touche?Math.sin(t*.7)*.16:0);s.phi=Math.max(.12,Math.min(1.52,s.phi-pit));const po=Math.max(1,(D.vue.asp||.93)/cam.aspect);cam.position.setFromSpherical(s).multiplyScalar(cur.r*(zoom?1:po)).add(cur.c);cam.lookAt(cur.c);r.render(sc,cam)}
   // visite guidee : 2 repetitions, puis un zoom par muscle, jusqu'a ce que la personne touche
-  let t0=0,der=0,etape=-1,pro=CY*2;
-  function boucle(n){if(mort)return;if(!el.isConnected){fin();return}requestAnimationFrame(boucle);if(!vis||document.hidden){der=n;return}const dt=Math.min((n-der)/1000||0,.05);der=n;if(!pause)t0+=dt;if(auto&&!touche&&!calme&&t0>pro){etape=etape+1>=cibles.length?-1:etape+1;va(etape<0?null:cibles[etape]);pro=t0+(etape<0?CY*2:CY*1.5)}image(calme&&!touche?TT[0]*.5:t0,dt)}
+  let t0=0,der=0,etape=-1,pro=TC*2;
+  function boucle(n){if(mort)return;if(!el.isConnected){fin();return}requestAnimationFrame(boucle);if(!vis||document.hidden){der=n;return}const dt=Math.min((n-der)/1000||0,.05);der=n;if(!pause)t0+=dt;if(auto&&!touche&&!calme&&t0>pro){etape=etape+1>=cibles.length?-1:etape+1;va(etape<0?null:cibles[etape]);pro=t0+(etape<0?TC*2:TC*1.5)}image(calme&&!touche?TT[0]*.5:t0,dt)}
   const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(el);
   function fin(){mort=true;ro.disconnect();io.disconnect();sc.traverse(o=>{o.geometry&&o.geometry.dispose()});r.dispose();r.forceContextLoss()}
   const api={fin,L,image,libre:()=>va(LIB),va:i=>{touche=true;va(i<0?null:cibles[i])},fige(t,i=-1,y=0,v=false){vie=v;mort=true;va(i<0?null:cibles[i]);touche=true;yaw=y;taille();image(t,null)},CY,TT,co,cam,vue,cur};if(!test)requestAnimationFrame(boucle);return api}

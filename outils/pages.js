@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'), SITE = 'https://gopeak-sport.vercel.app/';
 const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const cut = (a, b) => { const i = src.indexOf('\n' + a), j = src.indexOf('\n' + b, i + 1); if (i < 0 || j < 0) throw new Error('Repère introuvable : ' + a + ' / ' + b); return src.slice(i, j) };
-const D = vm.runInNewContext(cut('const esc=', 'const ').concat(cut('const PROGS=', 'function progGoalDays'), cut('const EXI=', 'function exInfoH'), cut('const OB_X=', 'const QZ_BASE'),
+const D = vm.runInNewContext(cut('const esc=', 'const ').concat(cut('const TY=', 'const kmOk'), cut('const PROGS=', 'function progGoalDays'), cut('const EXI=', 'function exInfoH'), cut('const OB_X=', 'const QZ_BASE'),
   '\n;({esc,PROGS,progSes,exInfo,mvSvg,bodyMap,CAT})'));
 const { esc, PROGS, progSes, exInfo, mvSvg, bodyMap, CAT } = D;
 const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -128,7 +128,7 @@ ${[['En salle', 'gym'], ['À la maison', 'home']].map(([t, k]) => `<h2>${t}</h2>
 ${cta('Réponds à 8 questions dans l’appli pour avoir un programme sur mesure, installe un de ces programmes, ou crée tes propres séances.')}` });
 
 /* ---------- exercices ---------- */
-const EX = []; for (const [n, m] of [...CAT, ...PROGS.flatMap(p => progSes(p).flatMap(s => s.ex))]) if (!EX.some(e => slug(nom(e[0])) === slug(nom(n)))) EX.push([n, m]);
+const EX = []; for (const [n, m] of [...CAT.filter(c => !c[2]), ...PROGS.flatMap(p => progSes(p).flatMap(s => s.ex))]) if (!EX.some(e => slug(nom(e[0])) === slug(nom(n)))) EX.push([n, m]);
 for (const [n] of EX) if (!exInfo({ name: n })) throw new Error('Pas de fiche pour ' + n);
 // Le dessin de l'appli est celui d'un mouvement voisin : on ne le montre pas ici.
 const SANS = new Set(['crunch-a-la-machine', 'dips-sur-chaise', 'extension-triceps-haltere', 'rowing-inverse-sous-une-table', 'squat-bulgare', 'pont-fessier', 'developpe-halteres-au-sol', 'developpe-halteres-assis', 'developpe-epaules-halteres', 'pompes-inclinees']);

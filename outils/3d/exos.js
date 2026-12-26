@@ -1,4 +1,5 @@
 // Chaque exercice : la pose du corps (f = 0 au depart, 1 en fin d'effort), le materiel, les muscles et les vues.
+import {SOUFFLE} from './souffle.js';
 import {m,PI,add,lv,sag,sup,pro,buste,main,bras,hanche,pieces} from './gestes.js';
 const PEC=['pectoraux','pec-haut'],TRI=['triceps'],EAV=['epaule-avant'],ECO=['epaule-cote'],EAR=['epaule-arriere'],BIC=['biceps'],BRA=['brachial','long-supinateur'],LAT=['dorsaux'],TRA=['trapezes'],THA=['trapezes-haut'],ROT=['rotateurs'],QUA=['droit-femoral','vaste-externe','vaste-interne'],ISC=['biceps-femoral','semi'],FES=['fessiers'],MFE=['moyen-fessier'],ADD=['adducteurs'],MOL=['mollet-interne','mollet-externe'],SOL=['soleaire'],LOM=['lombaires'],ABD=['abdos'],OBL=['obliques'],FLE=['flechisseurs'],EXT=['extenseurs'];
 const Z=(nom,texte,m,dir,r=1.2,cote=0)=>({nom,texte,m,dir,r,cote});
@@ -155,7 +156,8 @@ export const EXOS={
  plank:{nom:'Gainage',prim:ABD,sec:[...OBL,...FES,...EAV],temps:[1.8,.3,1.8,.3],vue:V([1,.24,.62],[0,.26,-.20],4.0),
   zooms:[Z('Abdos','Ils gardent le corps droit',ABD,[1,-.13,.12],1.2),Z('Obliques','Ils tiennent les côtés',OBL,[1,.2,0],1.2,1),Z('Fessiers','Ils bloquent le bassin',FES,[.8,.8,-.6],1.4)],
   pose(f){const t=Math.asin((m(.340,.348,f)-.15)/1.36),p=buste({b:[0,.15+.885*Math.sin(t)+m(0,.006,f),-.86+.885*Math.cos(t)],rx:PI/2-t,cou:-.10,clav:[0,.08]});p.main=main([.13,.052,p.ep[2]+.345],[-.1,0,1],[-1,0,0],[.08,-1,-.3]);p.pied={p:[.09,.15,-.86],genou:[0,-1,0],pointe:1.32};return p},
-  materiel(A,g){pieces(A,g).pose(A.boite(.95,.012,2.05,'tapis',.005),0,.004,-.10);return null}}
+  materiel(A,g){pieces(A,g).pose(A.boite(.95,.012,2.05,'tapis',.005),0,.004,-.10);return null}},
+ ...SOUFFLE
 };
 /* ---------- postures et machines communes ---------- */
 function fente(p){p.piedG={p:[.11,.085,.22],genou:[0,0,1],ouvre:.05};p.piedD={p:[-.11,.115,-.36],genou:[0,0,1],ouvre:.1,pointe:.28}}
