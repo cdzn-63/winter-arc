@@ -7,7 +7,7 @@ const PIEDS={p:[.13,.085,-.012],genou:[.18,0,1],ouvre:.18},ASSIS={p:[.16,.085,.4
 const debout=(o={})=>buste({b:[0,.965,0],...o}),couche=(o={})=>{const p=buste({b:[0,.583,.02],rx:-PI/2+.05,d1:-.12,d2:.02,cou:.10,tete:.06,...o});p.pied={p:[.25,.085,.40],genou:[.12,1,.35],ouvre:.30};return p};
 export const EXOS={
  debout:{nom:'Le corps',prim:[],sec:[],vue:{dir:[0,.02,1],c:[0,.92,0],r:3.9,asp:.55},zooms:[],tourne:true,temps:[2,.1,2,.1],
-  pose(f){const r=m(0,.012,f);return {bassin:[0,.97,0],rot:[0,0,0],dos1:[0,0,0],dos2:[-r,0,0],cou:[r,0,0],tete:[0,0,0],clav:[-.03,0],main:{prise:[.292,.822,.040],doigts:[.10,-1,.06],pouce:[1,.12,.25],coude:[.35,0,-1],ferme:.12},pied:{p:[.118,.085,-.012],genou:[.12,0,1],ouvre:.16}}},
+  pose(f){const r=m(0,.012,f);return {bassin:[0,.97,.062],rot:[-.05,0,0],dos1:[-.05,0,0],dos2:[.10-r,0,0],cou:[.16+r,0,0],tete:[-.10,0,0],clav:[-.05,0],main:{prise:[.262,.822,.085],doigts:[.10,-1,.10],pouce:[1,.12,-.10],coude:[.35,0,-1],ferme:.10},pied:{p:[.066,.085,-.012],genou:[.05,0,1],ouvre:.10}}},
   materiel(){return null}},
  bench:{nom:'Développé couché',prim:['pectoraux','pec-haut'],sec:['triceps','epaule-avant'],
   vue:{dir:[.86,.62,.95],c:[.02,.64,-.22],r:4.55},
@@ -112,7 +112,7 @@ export const EXOS={
   materiel(A,g){const q=pieces(A,g),b=q.barre();for(const s of [-1,1]){q.po([s*.56,0,-.72],[s*.56,1.75,-.72],.065);q.po([s*.56,.03,-1.05],[s*.56,.03,.42],.06);const c=A.boite(.05,.02,.11,'rouge',.006);q.pose(c,s*.56,1.36,-.65);q.pose(A.boite(.05,.06,.016,'rouge',.006),s*.56,1.385,-.60)}q.po([-.56,1.72,-.72],[.56,1.72,-.72],.06);q.po([-.56,.03,-1.02],[.56,.03,-1.02],.055);return (f,p)=>b(p)}},
  lunge:{nom:'Fentes',prim:[...QUA,...FES],sec:[...ISC,...ADD],vue:V([1,.18,.45],[0,.80,-.02],4.0,.90),
   zooms:[Z('Quadriceps','Ils tendent le genou avant',QUA,[.85,.2,1],1.3,1),Z('Fessiers','Ils remontent les hanches',FES,[.8,.1,-1],1.4,1),Z('Ischios','Ils aident les fessiers',ISC,[1,-.1,-.7],1.3,1)],
-  pose(f){const p=buste({b:[0,m(.53,.885,f),m(.0,-.03,f)],rx:.06,cou:-.04});p.main=bras(p,sag(.0,.12),sag(.08,.04),[-1,0,0],{pole:[.1,0,-1]});p.piedG={p:[.10,.085,.40],genou:[.05,.2,1],ouvre:.05};p.piedD={p:[-.10,m(.165,.150,f),-.44],genou:[0,-.8,1],pointe:m(1.0,.72,f)};return p},
+  pose(f){const p=buste({b:[0,m(.53,.835,f),m(.0,-.03,f)],rx:.06,cou:-.04});p.main=bras(p,sag(.0,.12),sag(.08,.04),[-1,0,0],{pole:[.1,0,-1]});p.piedG={p:[.10,.085,.40],genou:[.05,.2,1],ouvre:.05};p.piedD={p:[-.10,m(.165,.150,f),-.44],genou:[0,-.8,1],pointe:m(1.0,.72,f)};return p},
   materiel(A,g){const h=pieces(A,g).halteres();return (f,p)=>h(p)}},
  legpress:{nom:'Presse à cuisses',prim:[...QUA,...FES],sec:[...ISC,...ADD],vue:V([1,.40,.18],[0,.68,.12],4.5,1.05),
   zooms:[Z('Quadriceps','Ils tendent les genoux',QUA,[.8,1,-.1],1.4),Z('Fessiers','Ils poussent la plateforme',FES,[1,-.25,.25],1.4,1),Z('Ischios','Ils aident les fessiers',ISC,[1,-.35,.5],1.4,1)],
