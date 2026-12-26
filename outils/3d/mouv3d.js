@@ -38,13 +38,13 @@ float hs(float n){return fract(sin(n*127.1)*43758.5453);}
 float br(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(hs(i),hs(i+1.),f);}`).replace('#include <color_fragment>',`
 float bd=smoothstep(.04,.62,vBord),px=fwidth(vFib),wob=sin(vR.y*47.+vR.x*39.)*.30+sin(vR.z*59.)*.25,fx=vFib+wob;
 // fibres a trois echelles : fines de pres, faisceaux de loin
-float f1=(br(fx*1.7)-.5)*smoothstep(.75,.15,px),f2=(br(fx*.62+9.)-.5)*smoothstep(2.1,.45,px),f3=(br(fx*.24+31.)-.5)*smoothstep(6.,1.6,px),f4=(br(fx*.105+5.)-.5)*smoothstep(12.,4.,px);
-float fin=f1*.6+f2*.85+f3*.95+f4*.16;
+float f1=(br(fx*1.7)-.5)*smoothstep(.75,.15,px),f2=(br(fx*.62+9.)-.5)*smoothstep(2.7,.6,px),f3=(br(fx*.24+31.)-.5)*smoothstep(6.,1.6,px),f4=(br(fx*.105+5.)-.5)*smoothstep(12.,4.,px);
+float fin=f1*.62+f2*.95+f3*.62+f4*.05;
 fin*=smoothstep(.06,.32,px/max(length(fwidth(vR))*1000.,1e-4));
 float tet=smoothstep(1.625,1.66,vR.y);fin*=1.-.9*smoothstep(1.56,1.62,vR.y);
 float te=smoothstep(.52,.92,vTen+(f1*.35+f2*.5+f3*.6+f4*.4)*smoothstep(1.02,.7,vTen)*(1.-.9*tet)*.75),pl=smoothstep(.05,.75,vTen),tt=vAct.z-.5;
-vec3 chair=mix(vec3(.46,.060,.044),vec3(.54,.095,.066),vAct.z);chair*=1.+tt*.12;float ven=smoothstep(.04,.80,vMat);
-chair=mix(chair*.62,vec3(.66,.185,.130),ven*.82);chair=mix(chair,vec3(.80,.47,.40),pl*.45);chair=mix(chair,chair*vec3(.58,.40,.38),smoothstep(.0,-.55,fin));chair=mix(chair,vec3(.90,.52,.42),smoothstep(.02,.62,fin)*(.40+.42*ven));
+vec3 chair=mix(vec3(.52,.080,.055),vec3(.58,.115,.076),vAct.z);chair*=1.+tt*.12;float ven=smoothstep(.04,.80,vMat);
+chair=mix(chair*.62,vec3(.76,.245,.165),ven*.85);chair=mix(chair,vec3(.80,.47,.40),pl*.45);chair=mix(chair,chair*vec3(.58,.40,.38),smoothstep(.0,-.55,fin));chair=mix(chair,vec3(.90,.52,.42),smoothstep(.02,.62,fin)*(.40+.42*ven));
 vec3 nacre=mix(vec3(.62,.555,.545),vec3(.70,.645,.61),smoothstep(.8,1.,vTen))*(1.+fin*.16);chair=mix(chair,nacre,te);
 float a1=smoothstep(.12,.8,vAct.x),a2=smoothstep(.12,.8,vAct.y),a=max(a1,a2),e=mix(.55,1.,uEffort);
 vec3 r1=vec3(.82,.010,.008),r2=vec3(.98,.235,.012);
@@ -75,7 +75,7 @@ totalEmissiveRadiance+=vec3(1.,.05,.02)*a*uEffort*.02*bd*(1.-te);`)};
     for(const c of 'GD'){const s=c==='G'?1:-1,r=this.R[c],m=p['main'+c]||p.main,G=arr(m.prise),X=s,mx=a=>v(a[0]*X,a[1],a[2]);if(!p['main'+c])G.x*=X;
       // main : axe des doigts et cote du pouce
       const hd=mx(m.doigts).normalize(),po=mx(m.pouce).normalize(),qm=rep(hd,po).multiply(rep(r.d,r.p).invert()),wr=G.clone().sub(r.prise.clone().applyQuaternion(qm));
-      const cl=p.clav||[0,0];let qc=W.Dos2.q.clone().multiply(Q([0,-s*cl[1],s*cl[0]]));pl('Clav'+c,'Dos2',qc);pl('Bras'+c,'Clav'+c,null);
+      const cl=[...(p.clav||[0,0])];{const o0=W.Dos2.p.clone().add(J['Bras'+c].clone().sub(J.Dos2).applyQuaternion(W.Dos2.q)),dl=wr.clone().sub(o0).normalize().applyQuaternion(W.Dos2.q.clone().invert()),h=Math.max(0,Math.min(1,(dl.y+.15)/1.05)),av=Math.max(0,dl.z);cl[0]=Math.max(cl[0],mel(cl[0],.40,h*h*(3-2*h)));cl[1]+=.05*av*(1-h)}let qc=W.Dos2.q.clone().multiply(Q([0,-s*cl[1],s*cl[0]]));pl('Clav'+c,'Dos2',qc);pl('Bras'+c,'Clav'+c,null);
       const S=W['Bras'+c].p,dv=wr.clone().sub(S);let L=dv.length();const mxL=(r.l1+r.l2)*.9985;{const l=doux(L,mxL);if(l<L){wr.copy(S).addScaledVector(dv,l/L);L=l}}const D=dv.normalize(),pol=mx(m.coude),e=pol.addScaledVector(D,-pol.dot(D)).normalize(),A=(r.l1*r.l1-r.l2*r.l2+L*L)/(2*L),H=Math.sqrt(Math.max(r.l1*r.l1-A*A,0));
       const E=S.clone().addScaledVector(D,A).addScaledVector(e,H),hin=D.clone().cross(e).negate(),q1=rep(E.clone().sub(S),hin).multiply(rep(r.u,r.hb).invert()),q2=rep(wr.clone().sub(E),hin).multiply(rep(r.w,r.hb).invert());
       const t1=torsion(qc.clone().invert().multiply(q1),r.u);W['Bras0'+c]={p:S,q:q1.clone().multiply(fraction(t1,.65).invert())};W['Bras'+c]={p:S,q:q1};
@@ -115,7 +115,7 @@ export async function monter(el,{exo='bench',corps='corps3d.bin',ratio,auto=true
   const sc=new T.Scene(),pm=new T.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;sc.environmentIntensity=.62;pm.dispose();
   const k=new T.DirectionalLight(0xfff4ea,2.7);k.position.set(1.6,3.4,2.0);k.castShadow=true;k.shadow.mapSize.set(2048,2048);const kc=k.shadow.camera;kc.left=kc.bottom=-1.6;kc.right=kc.top=1.6;kc.near=.5;kc.far=8;k.shadow.radius=5;k.shadow.bias=-.0004;k.shadow.normalBias=.012;const l2=new T.DirectionalLight(0xf6f2ff,2.7);l2.position.set(-2.4,1.8,-2.2);const l3=new T.DirectionalLight(0xffffff,.5);l3.position.set(-2,1,2.5);sc.add(k,k.target,l2,l3);
   const sol=new T.Mesh(new T.CircleGeometry(3,64),new T.ShadowMaterial({opacity:.5}));sol.rotation.x=-Math.PI/2;sol.receiveShadow=true;sc.add(sol);
-  const co=new Corps(d);sc.add(co.mesh);co.muscles(D.prim,D.sec);const A=atelier(),mat=new T.Group();const maj=D.materiel(A,mat);A.ombre(mat);sc.add(mat);
+  const src=String(D.materiel);if(D.libre===undefined)D.libre=/halteres\(/.test(src);if(D.barre===undefined)D.barre=/barre\(/.test(src);const co=new Corps(d);sc.add(co.mesh);co.muscles(D.prim,D.sec);const A=atelier(),mat=new T.Group();const maj=D.materiel(A,mat);A.ombre(mat);sc.add(mat);
   const cam=new T.PerspectiveCamera(30,1,.05,30),vue={d:arr(D.vue.dir).normalize(),c:arr(D.vue.c),r:D.vue.r};const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;let vie=false,zoom=null,za=0,yaw=0,pit=0,vy=0,touche=false,libre=0,mort=false,vis=true;
   const cad=()=>{let t=0;return D.temps||[1.15,.35,1.9,.25]},TT=cad(),CY=TT.reduce((a,b)=>a+b);
   // tempo humain : depart et arrivee en douceur, un passage difficile, des repetitions jamais tout a fait pareilles
@@ -137,7 +137,11 @@ export async function monter(el,{exo='bench',corps='corps3d.bin',ratio,auto=true
     const mir=m=>({...m,prise:[-m.prise[0],m.prise[1],m.prise[2]]});if(p.main){q.mainG=cote(p.mainG||p.main,1);q.mainD=cote(p.mainD||mir(p.main),2)}
     const gen=(j,s)=>({...j,genou:[j.genou[0]+.035*ef+.02*onde(t,.9,s*2),j.genou[1],j.genou[2]]}),mi2=j=>({...j,p:[-j.p[0],j.p[1],j.p[2]]});if(p.pied){q.piedG=gen(p.piedG||p.pied,1);q.piedD=gen(p.piedD||mi2(p.pied),2)}return q};
   // cible de zoom par muscle, calculee au milieu du mouvement
-  const placer=(f,t,e)=>{const p=D.pose(f);co.pose(t===undefined||calme?p:vivre(p,t,f,e));maj&&maj(f,p,co)};placer(.5);const cibles=D.zooms.map(z=>({...z,c:co.centre(z.m,z.cote||0),dir:arr(z.dir).normalize()}));
+  const moy=(a,b,k)=>a.map((q,i)=>q+(b[i]-q)*k),sou=D.souple??1;
+  const compose=(f,t)=>{const p=D.pose(f),a=D.pose(phase(t+.09)[0]),d=D.pose(phase(Math.max(0,t-.16))[0]),q={...p};
+    if(sou){for(const k of ['rot','dos1','dos2'])if(p[k])q[k]=moy(p[k],a[k],.75);for(const k of ['cou','tete'])if(p[k])q[k]=moy(p[k],d[k],.9);if(p.clav)q.clav=moy(p.clav,a.clav,.9);
+      if(D.libre&&!p.mainG){const b=D.pose(phase(Math.max(0,t-.055-.03*Math.sin(t*.7)))[0]).main;q.mainG=p.main;q.mainD={...b,prise:[-b.prise[0],b.prise[1],b.prise[2]]}}}return q};
+  const placer=(f,t,e)=>{const vif=t!==undefined&&!calme,p=vif?compose(f,t):D.pose(f);if(vif&&D.barre){const tr=Math.max(0,e-.7)*.0035*Math.sin(t*47)+.0035*onde(t,1.2),av=.004*onde(t,.95,2);p.main={...p.main,prise:[p.main.prise[0],p.main.prise[1]+tr,p.main.prise[2]+av]};if(p.b)p.b=[p.b[0]+tr,p.b[1]+av]}co.pose(vif?vivre(p,t,f,e):p);maj&&maj(f,p,co)};placer(.5);const cibles=D.zooms.map(z=>({...z,c:co.centre(z.m,z.cote||0),dir:arr(z.dir).normalize()}));
   const c=r.domElement,nom=document.createElement('div');nom.className='m3n';const bar=document.createElement('div');bar.className='m3c';el.append(nom,bar);const bt=[];const bouton=(t,z)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{touche=true;va(z)};bar.appendChild(b);bt.push([b,z])};bouton(D.tourne?'Tour complet':'Mouvement',null);cibles.forEach(z=>{bouton(z.nom,z);const i=document.createElement('i');if(!z.m.some(n=>D.prim.includes(n)))i.className='o';bt[bt.length-1][0].prepend(i)});const LIB={libre:1};bouton('Vue libre',LIB);bar.insertBefore(bt[bt.length-1][0],bar.children[1]);
   // vue libre : tourner, zoomer (pincer, molette, boutons), se deplacer (deux doigts, clic droit), pause
   const L={on:false,c:v(),r:3,th:0,ph:1},ico={plus:'<path d="M12 5v14M5 12h14"/>',moins:'<path d="M5 12h14"/>',pause:'<path d="M9 6v12M15 6v12"/>',lire:'<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>'},pan=document.createElement('div');pan.className='m3p';el.append(pan);let pause=false;
