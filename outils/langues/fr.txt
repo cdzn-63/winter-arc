@@ -1,0 +1,1362 @@
+Dimanche
+Lundi
+Mardi
+Mercredi
+Jeudi
+Vendredi
+Samedi
+Petit-déjeuner
+Déjeuner
+Collation
+Dîner
+Face
+Profil
+Accueil
+Muscu
+Alimentation
+Suivi
+Paramètres
+Enregistré
+Échec de l’enregistrement
+Échec de la suppression
+Objectif calories atteint : surplus coché ✓
+Musculation
+Étirements
+{} min(s)
+{} km
+/côté
+Repos
+Sommeil
+habitude cochée ✓
+Ton poids bouge peu ({} kg/sem) : +150 kcal.
+Tu prends vite (+{} kg/sem) : −150 kcal.
+Tu prends {} kg/sem, c’est le bon rythme.
+Bienvenue sur GoPeak
+Petit tour en 30 secondes pour bien démarrer.
+Ton jour du défi, ta séance du jour, ton poids et tes habitudes. Touche un rond pour cocher une habitude. Ta flamme grandit chaque jour où tu suis ton planning : touche-la pour voir tes jokers. Tu y vois aussi ta série de semaines réussies et ton bilan de la semaine.
+Lance une séance et note tes séries et tes charges. « Créer ma séance » te prépare une séance selon tes réponses. Juste en dessous, tu vois depuis combien de temps tu récupères, muscle par muscle. Dans Exercices, ouvre Musculation, Cardio ou Étirements pour voir tous les exercices, avec une recherche. Le cardio se note en minutes et en km, les étirements en secondes. Touche « Fiche » pour voir le mouvement en 3D, avec les muscles qui travaillent en rouge, et comment bien faire l’exercice. Tu peux zoomer sur un muscle ou tourner autour avec « Vue libre ». Tu peux aussi ajouter un échauffement, changer l’ordre des exercices, en enchaîner deux en superset et calculer les disques à mettre sur la barre. À la fin, partage ta séance en image. Quand tu veux, va dans Programmes : réponds à 8 questions pour avoir un programme sur mesure, ou crée tes propres séances.
+Prends ton assiette en photo ou écris ce que tu as mangé : les calories, les protéines, les glucides et les lipides sont calculés pour toi. Sur ta photo, ajuste chaque quantité avec − et +. La première fois, GoPeak te demande ton accord avant de l’envoyer à l’IA de Google.
+Ta courbe de poids, tes records, ton volume d’entraînement par semaine et par muscle, et tes photos pour voir ton évolution. Glisse le doigt sur la courbe pour lire ton poids à chaque date.
+Ton objectif, tes habitudes, la langue et le thème clair ou sombre : tout se change ici. Tu y trouves aussi la page confidentialité et la suppression du compte.
+Fixons tes objectifs
+Quelques réglages rapides pour que tes habitudes collent à ta vie.
+Bienvenue, {} !
+Plus tard
+C’est parti
+Commencer
+Suivant
+Passer
+Tutoriel
+Plus tôt
+À quelle heure tu te lèves ?
+Pour te dire à quelle heure aller au lit.
+réveil
+Combien d’heures de sommeil ?
+Couche-toi avant
+Moins
+Plus
+Combien de séances par semaine ?
+Ton habitude Musculation sera à cocher ce nombre de fois.
+séances
+Combien d’eau par jour ?
+Environ 35 ml par kilo, c’est un bon repère.
+Au lit avant
+séances par semaine
+d’eau par jour
+Tes objectifs sont prêts
+Tu les retrouves sur l’accueil, et tu peux les changer dans Paramètres.
+Retour
+Objectifs
+Débutant
+Tout le corps à chaque séance, 3 fois par semaine. Idéal pour démarrer ou reprendre.
+Full body A
+Quadriceps
+Développé couché
+Pectoraux
+Rowing barre
+Développé militaire
+Épaules
+Curl biceps
+Gainage (secondes)
+Abdos
+Full body B
+Soulevé de terre roumain
+Ischios
+Tirage vertical
+Développé incliné haltères
+Fentes
+Élévations latérales
+Extension triceps à la poulie
+Haut / Bas
+Intermédiaire
+Haut du corps et bas du corps en alternance, chaque muscle 2 fois par semaine.
+Haut A
+Presse à cuisses
+Leg curl
+Mollets debout
+Mollets
+Haut B
+Tractions
+Rowing haltère
+Curl marteau
+Soulevé de terre
+Leg extension
+Push Pull Leg
+Poussée, tirage, jambes : une séance par groupe, 3 fois par semaine.
+Push Pull Leg ×2
+Avancé
+Le Push Pull Leg deux fois par semaine, pour s’entraîner presque tous les jours.
+Poids du corps
+Sans matériel, à la maison. Augmente les répétitions au fil des semaines.
+Corps A
+Pompes
+Squats
+Rowing inversé sous une table
+Pont fessier
+Fessiers
+Dips sur chaise
+Corps B
+Pompes inclinées
+Superman
+Squat bulgare
+Pompes diamant
+Mountain climbers (secondes)
+Haltères à la maison
+Haut et bas du corps avec une paire d’haltères, 4 fois par semaine.
+Haut maison
+Développé haltères au sol
+Développé épaules haltères
+Curl haltères
+Extension triceps haltère
+Bas maison
+Goblet squat
+Soulevé de terre roumain haltères
+Fentes haltères
+Programme « {} » installé
+Recommandé pour toi
+Maison
+Salle
+Ton programme actuel
+Choisir ce programme
+Voir et changer des exercices
+{} jours/semaine(s)
+Voir les {} séances
+Refaire le questionnaire
+Créer mon programme
+8 questions rapides sur ton objectif, ton niveau, ton matériel et tes jours. Ton programme est construit selon tes réponses.
+Voir les programmes tout prêts ({})
+Adducteurs
+Hip thrust
+Abducteurs à la machine
+Adducteurs à la machine
+Développé incliné à la machine
+Pec fly à la machine
+Écarté à la poulie
+Développé haltères assis
+Reverse fly à la machine
+Tirage horizontal à la poulie
+Curl pupitre à la machine
+Curl barre
+Extension triceps au-dessus de la tête
+Barre au front
+Crunch à la machine
+Relevé de jambes
+Crunch
+Full body C
+Haut C
+Push A
+Push B
+Pull A
+Pull B
+Jambes A
+Jambes B
+Bras
+Cuisses
+Prendre du muscle
+Gagner en force
+Perdre du gras
+Rester en forme
+Mon programme
+Sur mesure
+priorité
+{}, {} séances de {} min maximum(s).
+Tout le corps à chaque séance : chaque muscle travaille plusieurs fois par semaine.
+Les séances sont rangées par mouvement : pousser, tirer, jambes.
+Le haut et le bas du corps sont séparés pour bien récupérer.
+Charges lourdes et peu de répétitions : repose-toi 2 à 3 minutes sur les gros exercices.
+La musculation t’aide à garder ton muscle. La perte de gras se joue surtout dans l’assiette.
+Ajoute une ou deux répétitions dès que ça devient facile, puis ralentis la descente.
+Quand tu atteins le haut des répétitions sur toutes les séries, augmente un peu la charge.
+Tu as choisi des jours qui se suivent : si tu peux, laisse un jour de repos entre deux séances.
+Pour débuter, 3 ou 4 séances suffisent largement. Baisse si tu te sens fatigué.
+Avec ton matériel et tes réponses, certaines séances sont plus courtes que prévu : tu peux y ajouter des séries.
+J’ai retiré les exercices les plus risqués pour ta gêne, mais ce n’est pas un avis médical. Si tu as mal, arrête et vois un médecin ou un kiné.
+Pas d’autre exercice équivalent avec ton matériel
+Changer {}
+Changer
+{} min
+Commencer ce programme
+Il remplit ton planning de la semaine. Tes propres séances et ton historique restent.
+Ton programme est prêt
+Modifier mes réponses
+Fermer
+Ton objectif ?
+Volume et charges progressives
+Charges lourdes, peu de répétitions
+Garder ton muscle pendant la perte
+Un programme équilibré
+Ton niveau en muscu ?
+Moins de 6 mois, ou je reprends
+Je connais les mouvements de base
+Plusieurs années de pratique régulière
+Tu as quel matériel ?
+Une salle de sport
+Machines, barres et haltères
+Des haltères à la maison
+Une paire suffit
+Aucun matériel
+Au poids du corps, avec une table et une chaise solides
+Choisis ce que tu peux vraiment tenir.
+L’essentiel
+Idéal pour débuter
+Un bon équilibre
+Pour les réguliers
+Pour les plus entraînés
+Quels jours ?
+Choisis {} jours.
+Encore {} à choisir
+Combien de temps par séance ?
+Échauffement et repos compris.
+Court et efficace
+Le plus courant
+Un muscle à travailler en priorité ?
+Deux au maximum. Tu peux passer.
+Aucune priorité
+Une gêne ou une douleur ?
+On évitera les exercices les plus risqués pour cette zone.
+Genoux
+Bas du dos
+Poignets
+Aucune, créer mon programme
+Un peu de tout
+Marche rapide
+Vélo
+Marche inclinée
+Vélo elliptique
+Séance complète
+{} par côté
+{} × {} secondes{}
+{} doucement, {} plus vite, {} doucement
+Pas d’autre exercice équivalent avec tes réponses
+C’est un circuit : enchaîne les exercices, souffle un peu, puis recommence.
+Elle est plus courte que prévu avec tes réponses : choisis plus de muscles pour l’allonger.
+J’ai évité les exercices les plus risqués pour ta gêne, mais ce n’est pas un avis médical. Si tu as mal, arrête.
+Gardée
+La garder
+Tu la retrouves dans « Commencer » sous le nom {}.
+Ta séance est prête
+environ {} min
+Commencer la séance
+Autre idée
+Tu veux faire quoi ?
+Avec des charges ou au poids du corps
+Pour le souffle et brûler des calories
+Pour se détendre et gagner en souplesse
+Échauffement, muscu, puis étirements
+Quelle zone étirer ?
+Quels muscles ?
+Trois au maximum. Ne choisis rien pour travailler tout le corps.
+Tout le corps
+Où ça ?
+À la salle
+Tapis, vélo, rameur…
+Dehors
+Course ou marche rapide
+À la maison
+Un circuit sans matériel
+Des haltères
+Au poids du corps
+Tu as combien de temps ?
+Ton niveau ?
+Je suis à l’aise
+Plusieurs années de pratique
+Créer ma séance
+Aucune, créer ma séance
+Donne un nom à ta séance
+Choisis au moins un exercice
+Une séance porte déjà ce nom
+Séance enregistrée
+Modifier la séance
+Nouvelle séance
+({}, dans l’ordre choisi)
+Retirer
+Supprimer la séance
+Nom (ex : Pecs dos)
+Nom de la séance
+Chercher ou créer un exercice
+Chercher un exercice
+Exercices{}
+Créer
+Enregistrer
+Annuler
+Tu suis le programme « {} ». Tu peux aussi créer tes propres séances.
+Pas besoin de programme : crée tes séances, choisis tes exercices et tes jours.
+pas de jour
+{} exercices{}
+Arrêter le programme
+Mes séances
+Dessin du mouvement
+Chargement de la 3D…
+Rouge : muscle étiré. Orange : muscle étiré un peu moins.
+Rouge : muscle principal. Orange : muscle qui aide.
+Glisse pour tourner autour.
+Création…
+Créer la fiche avec l’IA
+Pas encore de fiche pour cet exercice.
+Muscles
+Comment faire
+À éviter
+Jambes
+Autre
+Tes records et ta progression apparaîtront ici après ta première séance.
+{} nouveau(s) record(s) cette semaine
+Nouveau
+{} kg(s)
+Derniers records
+{} séances au total
+{} ces 30 derniers jours{}
+Volume par semaine
+Charge totale soulevée (kg × répétitions). Cette semaine
+en {} séance(s).{}
+Séries par muscle
+Ces 4 dernières semaines.
+Jour {} sur {}
+Encore {} jours, jusqu’au {}.
+Séance en cours
+Aujourd’hui
+Jour de repos
+{} séries
+Reprendre la séance
+{} faite(s)
+voir le détail
+Commencer {}
+Faire une séance quand même
+Modifier
+Ajouter
+Poids du jour
+{} au départ
+objectif {}
+encore {}
+Ton bilan est prêt
+La semaine du {}
+Voir
+Ma semaine
+{}/{} aujourd’hui
+Bilan de la semaine
+Semaine précédente
+Semaine suivante
+Exercices
+Séances
+Programmes
+Planning
+{} exercice(s)
+Séance libre
+Quelques questions, et ta séance est prête : muscu, cardio, étirements ou un peu de tout.
+{} exo(s)
+Pas encore de séance.
+Historique des séances
+Type d’exercice
+pas encore fait
+Pas encore fait
+{} reps max
+score {}
+max {}
+4·6·max
+Exercice ou muscle
+Aucun exercice ici pour l’instant.
+Séance du {}
+La séance prévue chaque jour, proposée sur l’accueil.
+Changer l’ordre
+Date
+{} séries faites
+Calcul des disques
+Première fois sur cet exercice.
+Dernière fois ({}) : {}
+Durée en secondes. Fais chaque côté si besoin.
+Écris les minutes, ou « 20:30 »{}
+max {} =
+{} reps
+Tu as atteint 30 reps : monte d’une plaque(s).
+Objectif : battre {} reps au total (ou 30 pour monter).
+record {}
+4 lentes
+6 demi
+max
+{}Poids par côté
+Disques
+Fiche de l’exercice
+Fiche
+Échauffement
+Dégressive
+{}Superset avec {}
+Superset : enchaîne sans repos
+Série
+Enregistrer les modifications
+Terminer la séance
+Confirmer l’abandon
+Annuler la modification
+Abandonner la séance
+Une note (facultatif)
+Note
+terminé
+{} sur {} série(s)
+superset avec le suivant
+Monter {}
+Descendre {}
+Ordre des exercices
+Glisse les traits, ou touche les flèches.
+Échauffement, toucher pour en faire une vraie série
+toucher pour en faire un échauffement
+Échauffement fait
+Retirer la série
+Charge dégressive
+Reps dégressive
+Retirer la dégressive
+Ajouter un exercice
+Rechercher…
+Rechercher
+Nouvel exercice
+Nom du nouvel exercice
+Jour précédent
+Jour suivant
+Objectif atteint
+Encore
+Protéines
+Glucides
+Lipides
+Objectif {} kcal
+{} Photo
+Saisir à la main
+Ex : 200 g de pâtes, 2 œufs
+Décris ton repas
+Calculer
+Je calcule les valeurs…
+Favoris et habituels
+Repas
+Aucun repas noté ce jour-là.
+tendance {} kg/semaine
+Poids actuel
+Pesée
+Objectif {}
+Terminé
+Gérer
+Photos
+L’ajout de photos n’est pas disponible ici.
+Aucune
+Toutes
+Modifier la pose ou la date
+Touche les photos à supprimer, ou une seule pour changer sa pose ou sa date.
+Supprimer
+Touche deux photos pour les comparer.
+Comparer avant / après
+Ajoute une ou plusieurs photos de face, de profil ou de dos depuis ta photothèque.
+Photo du {}
+Historique des pesées
+Poids par date
+Glisse sur la courbe pour voir chaque pesée
+Progression
+Mon objectif
+Ton défi a une date de début et de fin, et un poids à atteindre. L’accueil s’en sert pour afficher les jours restants et ta progression.
+Début
+Prénom
+Poids visé (kg)
+Jours visés
+Retirer {}
+Nouvelle habitude
+Mes habitudes
+Ce que tu veux faire chaque semaine, à cocher sur l’accueil. Le chiffre indique combien de jours sur 7 tu vises.
+prise de masse
+perte de gras
+Calories
+Sert à calculer combien manger chaque jour pour ton objectif. Ces infos restent dans ton compte.
+Taille (cm)
+Né en
+Sexe
+Homme
+Femme
+Objectif
+Garder mon poids
+Activité hors salle
+Faible, assis presque toute la journée
+Modérée, sport 3 à 5 fois par semaine
+Élevée, je bouge beaucoup
+Dépense estimée {} kcal
+objectif {} kcal ({})
+{} g de protéines. {}
+Mon objectif kcal (facultatif)
+Mes protéines en g (facultatif)
+Ton heure de réveil et ta durée de sommeil donnent l’heure du coucher affichée sur l’accueil.
+Réveil
+Par défaut
+Clair
+Sombre
+Apparence
+Clair, sombre, ou par défaut comme ton téléphone.
+Thème
+Tout est enregistré dans ton compte. Tu peux en télécharger une copie, par sécurité ou pour la garder.
+Tout est gardé sur cet appareil : télécharge une sauvegarde de temps en temps.
+Télécharger une sauvegarde complète
+Sauvegarde
+{} séances, {} pesées, {} repas, {} photos.{}
+Copier mes données
+Importer un fichier
+Tutoriel et test
+Revois le tour du site, ou rejoue l’inscription comme un nouveau venu, sans rien changer à ton compte.
+Revoir le tutoriel
+Tester l’inscription
+Connecté : {}. Tes données sont enregistrées dans ton compte.
+Mode essai, sans compte. Tes données disparaissent si tu te déconnectes.
+Supprimer mon compte
+Mon compte
+Se déconnecter
+autorisée
+pas autorisée
+Tes photos et textes de repas sont envoyés à Google quand tu demandes une analyse.
+Rien n’est envoyé à Google sans ton accord.
+Retirer mon accord
+Confidentialité
+Ce que GoPeak enregistre, pourquoi, et comment tout effacer.
+Lire la page confidentialité
+Analyse par l’IA de Google
+Au lit à
+Envoyer à l’IA de Google ?
+Pour calculer un repas ou écrire une fiche d’exercice, GoPeak envoie à
+la photo ou le texte que tu donnes. Ton nom, ton email et ton poids ne sont pas envoyés.
+Google peut s’en servir pour améliorer ses produits, et des personnes peuvent les relire. Évite les photos où l’on voit quelqu’un ou des infos privées.
+Autoriser
+Refuser
+Si tu refuses, tu peux saisir tes repas à la main. Tu peux changer d’avis dans Paramètres.
+En savoir plus
+Ton compte, tes séances, tes repas, tes pesées, tes habitudes et tes photos seront effacés pour toujours, ici et sur tes autres appareils.
+On ne pourra pas les récupérer.
+Télécharger d’abord une sauvegarde
+Supprimer définitivement
+Écris SUPPRIMER pour confirmer
+Suppression…
+La suppression n’est pas encore disponible
+Toutes les photos n’ont pas pu être effacées. Ton compte existe encore, réessaie.
+La suppression n’a pas marché. Vérifie ta connexion et réessaie.
+Compte supprimé
+Tes données et tes photos ont été effacées.
+Revenir à l’accueil
+Pesée du jour
+Supprimer cette pesée
+Poids en kg
+Poids en kilos
+{} série(s) d’échauffement
+En superset avec le suivant
+Partager en image
+{} séance(s)
+et {} km
+Secondes
+Minutes
+{} par séance
+{} séances
+Score 4·6·max (charge × reps max)
+Charge max par séance
+Méthode 4 lentes
+Écart entre plaques (kg)
+Unilatéral
+Oui (G/D)
+Protéines {} g
+Glucides {} g
+Lipides {} g
+Modifier le repas
+Nouveau repas
+Grammes de {}
+{} kcal / 100 g
+En favori
+Mettre en favori
+Supprimer ce repas
+Nom du repas
+Moment
+Ajoute un aliment : ex. 2 œufs
+Aliment à calculer
+Aliment
+Grammes
+Protéines / 100 g
+Protéines pour 100 g
+Glucides / 100 g
+Glucides pour 100 g
+Lipides / 100 g
+Lipides pour 100 g
+Aliments
+quantité en grammes
+Chercher un produit (Open Food Facts)
+Saisir les valeurs à la main
+Avant / après
+{} jours d’écart
+Supprimer la plus récente
+Vérifie la durée et la distance
+Coche au moins une série (sans compter l’échauffement)
+Vérifie les charges et les répétitions
+Séance
+Séance modifiée
+Séance terminée
+{} série(s)
+bravo
+{} kg
+Écris le poids total, barre comprise.
+Poids total (kg)
+Barre
+Les disques de ta salle
+Écris un poids entre 0 et 600 kg.
+La barre pèse déjà {} kg.
+De chaque côté
+Juste la barre
+Avec tes disques, le plus proche en dessous est {}.
+durée
+d’effort
+soulevés
+séries
+série
+{} kg × {}
+Nouveau record
+{} autre(s) exercice(s)
+Partager la séance
+nouveaux records
+Aperçu de l’image de ta séance
+Une image à mettre en story ou à envoyer. Ton poids et tes notes n’y sont pas.
+Préparation…
+Partager l’image
+Image indisponible
+Image téléchargée
+Temps restant avant 48 h de repos par muscle. C’est un repère général, écoute aussi tes sensations.
+Reposés
+Récupération depuis ta dernière séance
+Étincelle
+Flamme rose
+Flamme violette
+Flamme bleue
+Flamme dorée
+Mets tes séances dans le planning pour l’allumer
+Séance faite, ta flamme est allumée
+Jour de repos, ta flamme reste allumée
+Fais la séance du jour pour la garder
+Elle s’allume à ta prochaine séance
+Fais la séance du jour pour l’allumer
+{} joker(s)
+{} jour(s)
+encore {} jours avant la suivante
+Un joker a sauvé ta flamme
+{} jour(s) de flamme
+Record : {} jour(s)
+Comment elle s’allume
+Fais la séance prévue dans ton planning. Une autre séance le même jour compte aussi. Les jours de repos la gardent allumée.
+Tes jokers : {} sur 2
+Tu en gagnes un tous les 7 jours de flamme. Si tu rates une séance prévue, un joker la remplace tout seul. Sans joker, la flamme repart de zéro.
+{} jours d’affilée
+{} séance(s) sur {} cette semaine. Nouveau départ lundi.
+Objectif atteint : {} séance(s) cette semaine
+continuer ta série
+réussir cette semaine
+Encore {} séance(s) pour {}
+semaines réussies d’affilée
+semaine réussie
+Lance ta série
+et {} autre(s) record(s)
+{} kg sur {}. Bravo !
+Tu as soulevé {} % de plus que la semaine d’avant.
+Objectif de séances atteint, continue comme ça.
+{} % de tes habitudes tenues, bien joué.
+Rien d’enregistré cette semaine.
+La semaine n’est pas finie, il reste du temps.
+Une semaine plus calme. Celle d’après repart de zéro.
+Bilan
+dont {} de cardio
+dernière pesée
+pas de pesée
+protéines par jour
+pas de repas noté
+kcal par jour
+Moyennes sur {} jour(s) avec des repas notés.
+Records battus
+séance(s)
+soulevés{}
+des habitudes tenues
+Go !
+Moins 15 secondes
+Plus 15 secondes
+Arrêter le repos
+Rien n’a été envoyé. Tu peux saisir les valeurs à la main.
+Trop de demandes, réessaie dans un instant
+Le service d'analyse est saturé, réessaie dans une minute
+Réponse de l'IA illisible, réessaie
+Calcul automatique indisponible, saisis les valeurs
+Calcul impossible
+réessaie
+Je n’ai pas reconnu d’aliment
+Je n’ai pas reconnu d’aliment, ajoute-les à la main
+Analyse de photo indisponible, saisis les aliments
+IA des repas
+Analyse impossible
+Hydratation
+Objectif alimentation
+Créatine
+Révisions
+Élévations frontales
+Curl poignets
+Course sur tapis
+Rameur
+Montée d’escaliers
+Course à pied
+Corde à sauter
+Jumping jacks
+Burpees
+Montées de genoux
+Mountain climbers
+Étirement des quadriceps
+Étirement des ischios
+Étirement des mollets
+Étirement des fessiers
+Étirement des adducteurs
+Étirement de l’avant de la hanche
+Étirement des pectoraux
+Étirement des épaules
+Étirement des triceps
+Étirement du dos
+Étirement des abdos
+Comment tu t’appelles ?
+Pour te dire bonjour sur l’accueil.
+Ton prénom
+Tu es…
+Ça change le calcul de tes calories.
+Un homme
+Une femme
+Tu pourras le changer quand tu veux.
+Manger un peu plus que tes besoins
+Rester stable en progressant
+Manger un peu moins, garder le muscle
+Tu mesures combien ?
+Et tu pèses ?
+Ton poids d’aujourd’hui, à peu près.
+Tu vises quel poids ?
+Tu es né(e) en ?
+année
+Ta journée, hors salle ?
+Plutôt assis
+Bureau, cours, peu de marche
+Je marche un peu
+Quelques trajets à pied
+Je bouge beaucoup
+Debout ou en mouvement
+Tu t’entraînes où ?
+Ça servira pour te proposer des programmes adaptés.
+Avec machines et poids libres
+Avec peu ou pas de matériel
+Les deux
+Selon les jours
+Tu te donnes combien de temps ?
+Un défi court et intense
+Le bon rythme pour voir du changement
+Une vraie transformation
+Qu’est-ce que tu veux suivre ?
+Tu les cocheras chaque jour sur l’accueil.
+Autre habitude
+Ajoute d’autres habitudes
+C’est prêt !
+Voici ce que GoPeak te propose pour commencer.
+Créer mon compte
+g de protéines
+Compléments alimentaires
+Pas de sucre
+Pas de grignotage
+Fruits et légumes
+Gainage
+Marcher 30 min
+Pas d’écran avant de dormir
+Lecture
+C’est prêt, {} !
+prendre du muscle
+perdre du gras
+garder ton poids
+Pour {} en partant de {} kg. Tout se règle ensuite dans Paramètres.
+Quelques questions, et ton suivi est prêt.
+Déjà un compte ? Se connecter
+Connecté : {}
+Ta transformation, au même endroit.
+Envoie-les dans ton compte pour les retrouver partout.
+Envoyer mes données dans mon compte
+Changer de compte
+Tu as un fichier de transfert ?
+Choisir le fichier
+Indique ta taille en cm
+Indique ton poids actuel en kg
+{} / {} photos
+Enregistrement dans ton compte…
+Données importées
+Import interrompu, réessaie
+{} / {} séances
+Chargement de tes données…
+Lecture impossible
+Tes données n’ont pas pu être chargées. Rien n’a été modifié : recharge la page dans un instant.
+Connecte-toi
+Import de tes données…
+Importer mes données
+Mode test : rien n’est enregistré.
+Quitter
+Outils de test affichés
+Outils de test cachés
+Fichier de données introuvable
+Test terminé : ton profil n’a pas changé
+Rien trouvé sur cet appareil
+Accord retiré
+Objectifs enregistrés
+Journée parfaite
+Toutes tes habitudes sont cochées
+Exercice créé
+Séance supprimée
+Programme arrêté : tes séances restent
+Confirmer la suppression
+Termine d’abord la séance en cours
+Enchaîne
+Repas ajouté
+Nom, grammes et kcal requis
+Préparation… (photos comprises)
+Enregistrement annulé ou refusé
+Sauvegarde téléchargée
+Sauvegarde impossible
+Test en cours…
+Clé enregistrée sur cet appareil
+Clé retirée
+Tape le nom d’un produit
+Recherche…
+{} kcal/100 g
+Aucun produit trouvé.
+Recherche impossible, réessaie.
+Ajouté : 100 g, à ajuster
+Ajouté aux favoris
+Retiré des favoris
+Ajoute au moins un aliment
+Confirmer ({})
+photos supprimées
+Photo supprimée
+Confirmer
+Sommeil enregistré
+Effacé
+Données copiées
+Copie refusée
+Entre un poids entre 20 et 300 kg
+Aucun exercice trouvé.
+Créer « {} »
+Ce fichier n’est pas une sauvegarde GoPeak
+Envoi {} / {}…
+photos ajoutées
+Modifier la photo
+Nouvelle photo
+Pose
+GoPeak, ton suivi de musculation et de repas
+GoPeak réunit tes séances, ton alimentation et tes progrès au même endroit, à la salle comme à la maison.
+Suis un programme ou crée tes séances. Note tes charges et tes répétitions, avec un minuteur de repos et une fiche pour les exercices.
+Ajoute un repas en photo ou en quelques mots. GoPeak estime les calories, les protéines, les glucides et les lipides, et tu peux corriger.
+Regarde ton poids, tes records et tes photos de progression évoluer.
+Objectifs et habitudes
+Prise de muscle, maintien ou perte de poids : coche chaque jour tes habitudes, comme le sommeil ou l’hydratation.
+À lire sans compte
+Programmes de musculation gratuits
+Exercices expliqués en dessins
+Calcul des calories et des protéines
+Dernière étape : crée ton compte pour enregistrer tes réponses et les retrouver sur tous tes appareils.
+Connecte-toi pour retrouver tes données.
+(8 caractères min.)
+Se connecter
+J’ai déjà un compte
+Créer un compte
+Mot de passe oublié ?
+Continuer avec Apple
+Continuer avec Google
+Avec mon numéro de téléphone
+Email
+Mot de passe
+Email ou mot de passe incorrect.
+Un compte existe déjà avec cet email.
+Confirme d’abord ton email (regarde ta boîte mail).
+Mot de passe trop faible : 8 caractères minimum.
+Trop d’essais, réessaie dans quelques minutes.
+Ça n’a pas marché. Vérifie ta connexion et réessaie.
+Ouverture…
+Connexion annulée ou impossible. Réessaie.
+Ton numéro de téléphone (ex : 06 12 34 56 78)
+Envoi du code par SMS…
+Code reçu par SMS
+Code incorrect ou expiré.
+Écris ton email au-dessus.
+Si ce compte existe, un lien t’a été envoyé par mail.
+Remplis l’email et le mot de passe.
+Mot de passe trop court : 8 caractères minimum.
+Création du compte…
+Connexion…
+Compte créé. Ouvre le mail de confirmation, puis reviens te connecter.
+Choisis ton nouveau mot de passe (8 caractères minimum)
+Le mot de passe n’a pas pu être changé.
+Mot de passe changé.
+jour
+jours
+semaine
+kg
+Dos
+Leg
+Rose
+gauche
+Machine
+Avant-bras
+Bas du corps
+Haut du corps
+prot.
+{} jours/semaine
+{} kcal
+et
+Langue
+La langue de tout le site. Les pages d’articles restent en français.
+{} par jour
+Semaine
+Curl concentré
+Quadriceps, mollets, fessiers, ischios
+Commence en marchant 3 à 5 minutes, puis accélère peu à peu.
+Pose le pied sous toi, pas loin devant, avec des petits pas rapides.
+Garde le buste droit et les épaules relâchées.
+Se tenir aux barres.
+Descendre du tapis avant qu’il soit arrêté.
+Pose le pied sous toi, pas loin devant.
+Mollets, fessiers, ischios, quadriceps
+Marche assez vite pour respirer plus fort, mais en pouvant encore parler.
+Déroule le pied du talon vers les orteils.
+Balance les bras, coudes pliés.
+Faire de trop grands pas.
+Regarder ses pieds.
+Fessiers, mollets, ischios, quadriceps
+Sur tapis, règle une pente de 5 à 12 % et une vitesse où tu peux encore parler.
+Pousse le sol derrière toi avec le talon, puis l’avant du pied.
+Balance les bras et penche-toi à peine vers l’avant.
+S’accrocher aux barres : la pente ne sert plus à rien.
+Mettre la pente au maximum dès le départ.
+Quadriceps, fessiers, ischios, dos
+Pieds bien à plat sur les pédales, buste droit.
+Pousse avec les jambes et tire les poignées en même temps.
+Garde un rythme régulier, puis augmente la résistance.
+Se pencher sur la machine.
+Laisser l’élan faire le travail.
+Quadriceps, fessiers, ischios, mollets
+Règle la selle à la hauteur de ta hanche : jambe presque tendue en bas.
+Pédale rond, avec une résistance que tu sens.
+Garde le dos long et les épaules basses.
+Selle trop basse : ça tire sur les genoux.
+Résistance à zéro.
+Règle la selle à la hauteur de ta hanche.
+Garde toujours un peu de résistance.
+Alterne passages rapides et passages plus durs.
+Selle trop basse.
+Pédaler dans le vide.
+Dos, quadriceps, fessiers, biceps
+Pousse d’abord avec les jambes, bras tendus.
+Quand les jambes sont presque tendues, ouvre le buste puis tire la poignée vers le bas des côtes.
+Reviens dans l’ordre inverse : bras, buste, jambes.
+Tirer avec les bras en premier.
+Arrondir le dos.
+Ouvre le buste, puis tire la poignée vers le bas des côtes.
+Reviens dans l’ordre inverse.
+Fessiers, quadriceps, ischios, mollets
+Pose tout le pied sur la marche.
+Pousse dans le talon pour monter, buste presque droit.
+Garde un rythme que tu peux tenir plusieurs minutes.
+S’appuyer de tout son poids sur les barres.
+Monter seulement sur la pointe des pieds.
+Pose tout le pied sur la pédale.
+Pousse dans le talon, buste presque droit.
+Garde un rythme régulier.
+S’appuyer sur les barres.
+Faire des tout petits mouvements.
+Mollets, quadriceps, avant-bras
+Coudes près du corps, fais tourner la corde avec les poignets.
+Saute bas, 2 à 3 cm, sur l’avant des pieds.
+Fais des passages de 30 secondes à 1 minute, avec des pauses.
+Sauter trop haut.
+Retomber jambes raides.
+Épaules, fessiers, mollets
+Debout, pieds serrés, bras le long du corps.
+Saute en écartant les pieds et monte les bras au-dessus de la tête.
+Reviens en sautant, genoux souples.
+Retomber lourdement sur les talons.
+Monter les bras à moitié.
+Quadriceps, pectoraux, triceps, abdos
+Accroupis-toi, pose les mains et envoie les pieds derrière.
+Fais une pompe, corps droit.
+Ramène les pieds, puis saute bras en l’air.
+Creuser le dos en planche.
+Aller si vite que la pompe n’en est plus une.
+Quadriceps, abdos, mollets
+Cours sur place en montant les genoux à la hauteur des hanches.
+Reste sur l’avant des pieds, buste droit.
+Rythme avec les bras.
+Se pencher en arrière.
+Monter les genoux trop bas.
+Abdos, épaules, quadriceps
+En position de pompe, bras tendus, mains sous les épaules.
+Ramène un genou vers la poitrine, puis l’autre, vite.
+Garde les hanches basses.
+Fesses en l’air.
+Mains trop en avant.
+Dos, épaules, abdos
+Commence par quelques longueurs lentes.
+Allonge chaque mouvement au lieu d’accélérer les bras.
+Souffle dans l’eau, inspire sur le côté.
+Bloquer sa respiration.
+Partir trop vite.
+Commence doucement : tu dois pouvoir parler en courant.
+Fais des petits pas rapides, le pied posé sous toi.
+Garde les épaules relâchées et les bras près du corps.
+Augmenter la distance d’un coup.
+Garde les épaules relâchées.
+Debout, attrape ta cheville derrière toi. Tiens un mur si tu perds l’équilibre.
+Garde les genoux serrés et amène le talon vers la fesse.
+Serre la fesse, tiens 30 secondes, puis change de jambe.
+Cambrer le bas du dos.
+Écarter le genou sur le côté.
+Ischios, mollets, bas du dos
+Debout, pieds serrés, penche-toi à partir des hanches.
+Laisse descendre les bras et la tête, sans forcer.
+Souffle lentement et tiens 30 secondes.
+Donner des à-coups.
+Tirer sur les genoux : plie-les un peu si ça tire trop.
+Mains contre un mur, une jambe loin derrière.
+Garde la jambe arrière tendue et le talon au sol.
+Avance le bassin vers le mur, tiens 30 secondes, puis change.
+Décoller le talon.
+Tourner le pied arrière vers l’extérieur.
+Pectoraux, épaules avant, biceps
+Dans l’encadrement d’une porte, avant-bras posés de chaque côté.
+Fais un pas en avant et laisse la poitrine s’ouvrir.
+Tiens 30 secondes en respirant lentement.
+Cambrer le dos.
+Forcer si ça fait mal à l’épaule.
+Épaules, haut du dos
+Passe un bras tendu devant la poitrine.
+Avec l’autre bras, ramène-le vers toi.
+Garde l’épaule basse, tiens 30 secondes, puis change.
+Monter l’épaule vers l’oreille.
+Appuyer sur le coude.
+Triceps, dorsaux
+Monte un bras et plie le coude : la main descend dans le dos.
+Avec l’autre main, pousse doucement le coude vers l’arrière.
+Tiens 30 secondes, puis change.
+Pencher la tête en avant.
+Creuser le dos.
+Dorsaux, bas du dos, épaules
+À genoux, assieds-toi sur les talons.
+Penche-toi et avance les mains le plus loin possible.
+Laisse le dos se relâcher et tiens 30 à 60 secondes.
+Décoller les fesses des talons.
+Quadriceps, fessiers
+Un genou au sol, l’autre pied loin devant.
+Serre la fesse de la jambe arrière et avance le bassin.
+Garde le buste droit, tiens 30 secondes, puis change.
+Cambrer au lieu d’avancer le bassin.
+Mettre le genou avant loin devant le pied.
+Fessiers, bas du dos
+Sur le dos, attrape tes jambes et amène les genoux vers la poitrine.
+Garde la tête et les épaules posées au sol.
+Souffle et tiens 30 secondes.
+Décoller la tête.
+Tirer par à-coups.
+Assis, plantes de pieds l’une contre l’autre.
+Tiens tes pieds et laisse les genoux descendre.
+Penche-toi un peu, dos long, et tiens 30 secondes.
+Appuyer fort sur les genoux.
+Abdos, pectoraux
+Sur le ventre, mains au sol à côté des épaules.
+Pousse doucement dans les mains pour relever la poitrine.
+Garde le bassin près du sol et tiens 20 à 30 secondes.
+Forcer sur le bas du dos : monte moins haut.
+Rentrer la tête dans les épaules.
+Pectoraux, épaules avant, triceps
+Mains sur un support stable et surélevé (banc, table solide), corps bien droit.
+Descends la poitrine vers le support, coudes à 45°.
+Pousse en gardant le gainage.
+Support qui bouge.
+Dos creusé ou fesses en l’air.
+Avant-bras
+Assis, avant-bras posés sur les cuisses ou un banc, poignets dans le vide.
+Monte la charge en pliant seulement les poignets.
+Redescends lentement.
+Charge trop lourde.
+Décoller les avant-bras.
+Assis, dos calé, poignées en main.
+Enroule le buste vers l’avant en soufflant.
+Reviens lentement sans relâcher les abdos.
+Tirer avec les bras.
+Assis, bras posés à plat sur le pupitre.
+Monte la charge en contractant les biceps.
+Redescends lentement, presque jusqu’à bras tendus.
+Décoller les bras du pupitre.
+Laisser tomber la charge en bas.
+Triceps, épaules avant
+Mains sur le bord d’une chaise stable, fesses juste devant, pieds au sol.
+Plie les coudes vers l’arrière pour descendre, dos près de la chaise.
+Remonte en poussant dans les mains.
+Chaise qui glisse : cale-la contre un mur.
+Descendre trop bas ou hausser les épaules.
+Bras levés, coudes près de la tête, charge derrière la nuque.
+Tends les bras vers le haut sans bouger les coudes.
+Redescends lentement derrière la tête.
+Coudes qui s’écartent.
+Assis ou debout, haltère tenu à deux mains au-dessus de la tête.
+Plie les coudes pour descendre l’haltère derrière la tête.
+Tends les bras pour remonter.
+Épaules, triceps
+Assis dos droit contre le dossier, haltères à hauteur des oreilles.
+Pousse au-dessus de la tête sans claquer les haltères.
+Redescends lentement jusqu’aux oreilles.
+Descendre trop peu.
+Arrière des épaules, haut du dos
+Assis face à la machine, poitrine contre le dossier, bras tendus devant.
+Ouvre les bras vers l’arrière en serrant les omoplates.
+Reviens lentement devant.
+Hausser les épaules.
+Prendre de l’élan avec le buste.
+tirage horizontal
+Dos (milieu), biceps
+Assis, pieds calés, dos droit, bras tendus.
+Tire la poignée vers le ventre en serrant les omoplates.
+Reviens lentement sans arrondir le dos.
+Se balancer d’avant en arrière.
+Allongé sur un banc, barre au-dessus du front, bras tendus.
+Plie les coudes pour descendre la barre vers le front, coudes fixes.
+Bouger les épaules pendant le mouvement.
+Fessiers, ischios
+Haut du dos contre un banc, barre sur les hanches, pieds à plat.
+Monte les hanches jusqu’à aligner épaules, hanches et genoux.
+Serre les fessiers en haut, puis redescends lentement.
+Cambrer le bas du dos en haut.
+Pieds trop loin ou trop près des fesses.
+Haut des pectoraux, épaules avant, triceps
+Banc incliné à 30-45°, omoplates serrées et collées au banc.
+Descends la barre ou les haltères vers le haut de la poitrine.
+Pousse vers le haut sans verrouiller les coudes.
+Banc trop incliné : ça devient un exercice d’épaules.
+Décoller les fesses du banc.
+Banc incliné à 30-45°, haltères au-dessus des épaules.
+Descends lentement, coudes à 45° du buste.
+Pousse en rapprochant légèrement les haltères en haut.
+Banc trop incliné.
+Descendre trop vite sans contrôle.
+Banc incliné à 30-45°, omoplates serrées.
+Descends la charge vers le haut de la poitrine.
+Allongé, omoplates serrées, pieds bien à plat.
+Descends la barre au milieu de la poitrine, coudes à 45°.
+Pousse vers le haut en gardant le dos légèrement cambré.
+Faire rebondir la barre sur la poitrine.
+Coudes trop écartés (à 90°), mauvais pour les épaules.
+Pectoraux, triceps
+Allongé au sol, haltères au-dessus de la poitrine.
+Descends jusqu’à ce que les coudes touchent le sol.
+Pousse vers le haut en contrôlant.
+Laisser tomber les coudes au sol.
+Cambrer fort le dos.
+Assis à la machine, bras légèrement fléchis.
+Ramène les bras devant toi en serrant les pectoraux.
+Reviens lentement en sentant l’étirement.
+Pousser avec les bras au lieu de serrer.
+Aller trop loin en arrière.
+Bras légèrement fléchis, buste stable.
+Ouvre les bras en arc de cercle jusqu’à sentir l’étirement.
+Referme en serrant les pectoraux.
+Plier puis tendre les coudes (ça devient un développé).
+Pectoraux bas, triceps
+Bras tendus, buste légèrement penché en avant.
+Descends jusqu’à avoir les coudes à 90°.
+Remonte en poussant fort.
+Descendre trop bas : mauvais pour les épaules.
+Balancer les jambes.
+Triceps, pectoraux
+Mains rapprochées sous la poitrine, index et pouces qui se touchent.
+Descends en gardant le corps gainé.
+Pousse en gardant les coudes près du corps.
+Fesses en l’air ou dos creusé.
+Amplitude trop courte.
+Mains un peu plus larges que les épaules, corps bien droit.
+Descends la poitrine près du sol, coudes à 45°.
+Descendre à moitié.
+Debout ou assis, barre au niveau des clavicules.
+Pousse au-dessus de la tête en serrant les abdos.
+Redescends lentement aux clavicules.
+Cambrer fort le bas du dos.
+Pousser la barre devant le visage au lieu de au-dessus.
+Assis dos droit, haltères à hauteur des oreilles.
+Épaules avant
+Debout, haltères ou poulie devant les cuisses.
+Monte bras presque tendus jusqu’à hauteur des épaules.
+Se balancer pour monter.
+Monter plus haut que les épaules.
+Épaules (faisceau latéral)
+Debout, légère flexion des coudes.
+Monte les bras sur les côtés jusqu’à hauteur des épaules.
+Redescends lentement, sans laisser tomber.
+Hausser les épaules (trapèzes).
+Dos (grand dorsal), biceps
+Mains un peu plus larges que les épaules, bras tendus.
+Tire en amenant la poitrine vers la barre, omoplates serrées.
+Redescends jusqu’en bas en contrôlant.
+Demi-répétitions.
+Se balancer.
+Assis, cuisses calées, bras tendus.
+Tire la barre vers le haut de la poitrine, buste légèrement penché.
+Remonte lentement jusqu’à bras tendus.
+Tirer derrière la nuque.
+Se pencher trop en arrière.
+Dos, biceps
+Allongé sous une table solide, mains sur le bord.
+Tire la poitrine vers la table, corps gainé.
+Redescends en contrôlant.
+Bassin qui tombe.
+Table pas assez solide : vérifie avant.
+Dos (milieu, grand dorsal), biceps
+Buste penché, dos bien droit, genoux fléchis.
+Tire vers le bas du ventre en serrant les omoplates.
+Dos arrondi.
+Se relever pour tricher.
+Assis, dos droit, bras tendus.
+Se pencher d’avant en arrière.
+Dos droit, buste stable.
+Tire en serrant les omoplates.
+Reviens lentement.
+Tirer avec les bras seulement.
+Grand dorsal, pectoraux
+Allongé, haltère ou barre au-dessus de la poitrine, bras presque tendus.
+Descends derrière la tête en arc de cercle.
+Ramène au-dessus de la poitrine.
+Plier beaucoup les coudes.
+Descendre trop loin.
+Ischios, fessiers, bas du dos
+Debout, charge devant les cuisses, genoux légèrement fléchis.
+Descends en poussant les fesses en arrière, dos droit.
+Remonte en serrant les fessiers.
+Plier trop les genoux (ça devient un squat).
+Dos, fessiers, ischios
+Barre au-dessus du milieu des pieds, dos droit.
+Pousse dans le sol et redresse-toi en gardant la barre contre les jambes.
+Dos arrondi : danger.
+Barre loin du corps.
+Bas du dos, fessiers
+Allongé sur le ventre, bras devant.
+Lève bras et jambes en même temps, regard vers le sol.
+Tiens 1 à 2 secondes et redescends.
+Lever la tête vers le haut.
+Aller trop vite.
+Avant-bras posés, poignets dans le vide.
+Monte la charge avec les poignets.
+Utiliser les bras.
+Biceps, avant-bras
+Debout, haltères en prise neutre (pouces vers le haut).
+Monte en gardant les coudes collés au corps.
+Balancer le buste.
+Décoller les coudes.
+Machine réglée, genoux dans l’axe.
+Ramène les talons vers les fesses.
+Décoller les hanches.
+Debout, coudes collés au corps.
+Redescends lentement jusqu’à bras tendus.
+Ne pas descendre complètement.
+Coudes fixes près du corps.
+Tends les bras complètement.
+Coudes qui bougent.
+Pencher le buste pour tricher.
+Pied arrière posé sur un banc ou une chaise.
+Descends le genou arrière vers le sol, buste droit.
+Remonte en poussant sur le pied avant.
+Genou avant qui rentre vers l’intérieur.
+Pied avant trop près du banc.
+Haltère tenu contre la poitrine, pieds largeur d’épaules.
+Descends entre les genoux, dos droit.
+Remonte en poussant dans les talons.
+Talons qui décollent.
+Pieds largeur d’épaules, pointes un peu ouvertes.
+Descends les fesses en arrière, cuisses au moins parallèles au sol.
+Genoux qui rentrent vers l’intérieur.
+Dos arrondi ou talons qui décollent.
+Dos bien collé au dossier, pieds largeur d’épaules.
+Descends jusqu’à avoir les genoux à 90°.
+Pousse sans verrouiller les genoux.
+Bas du dos qui décolle.
+Verrouiller les genoux en haut.
+Assis, genoux alignés avec l’axe de la machine.
+Tends les jambes complètement.
+Grand pas en avant, buste droit.
+Descends le genou arrière près du sol.
+Pousse sur le pied avant pour remonter.
+Genou avant qui dépasse beaucoup les orteils.
+Buste penché en avant.
+Allongé sur le dos, pieds à plat, genoux fléchis.
+Monte le bassin en serrant les fessiers.
+Tiens 1 seconde et redescends.
+Pousser avec les orteils.
+Adducteurs (intérieur des cuisses)
+Assis, dos collé au dossier.
+Serre les jambes ensemble.
+Fessiers (moyen fessier)
+Écarte les jambes.
+Se pencher en avant.
+Debout, l’avant du pied sur une marche.
+Monte sur la pointe des pieds le plus haut possible.
+Redescends talons sous la marche.
+Rebondir en bas.
+Abdos, tout le tronc
+Sur les avant-bras et les pointes de pieds.
+Corps bien droit de la tête aux talons, abdos et fessiers serrés.
+Respire calmement et tiens.
+Fesses trop hautes ou bassin qui tombe.
+Bloquer la respiration.
+Abdos (bas)
+Suspendu ou allongé, jambes tendues.
+Monte les jambes en enroulant le bassin.
+Obliques
+Buste stable, abdos serrés.
+Tourne ou penche le buste sur le côté.
+Reviens lentement et change de côté.
+Tirer avec la nuque.
+Allongé, genoux fléchis, mains près des tempes.
+Enroule le haut du dos en soufflant.
+Tirer sur la nuque.
+Décoller le bas du dos.
+Pieds largeur d’épaules.
+Descends les fesses en arrière.
+Genoux qui rentrent.
+Dos droit, poitrine sortie.
+alimentation
+Nouvelle
+Bas A
+Bas B
+Bas C
+heure
+facultatif
+Non
+Oui
+Animation 3D du mouvement
+Mouvement
+Vue libre
+Zoomer
+Dézoomer
+Mettre en pause
+Reprendre
+Voir le mouvement
+La distance est facultative.
+secondes
+Ajouter un
+kcal pour 100 g
+{} nouveaux records cette semaine
+Fin
+Nom
+{} min et {} km
+minutes
+Photo
+jokers
+auto

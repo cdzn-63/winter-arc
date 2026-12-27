@@ -1,0 +1,1362 @@
+Sunday
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday
+Breakfast
+Lunch
+Snack
+Dinner
+Front
+Side
+Home
+Gym
+Food
+Progress
+Settings
+Saved
+Could not save
+Could not delete
+Calorie goal reached: surplus ticked ✓
+Strength
+Stretching
+{} min
+{} km
+/side
+Rest
+Sleep
+habit ticked ✓
+Your weight is barely moving ({} kg/wk): +150 kcal.
+You are gaining fast (+{} kg/wk): −150 kcal.
+You are gaining {} kg/wk, that’s the right pace.
+Welcome to GoPeak
+A 30-second tour to get you started.
+Your challenge day, today’s workout, your weight and your habits. Tap a circle to tick a habit. Your flame grows every day you follow your schedule: tap it to see your jokers. You’ll also find your run of successful weeks and your weekly review.
+Start a workout and log your sets and weights. “Build my workout” prepares one from your answers. Just below, you can see how long you have been recovering, muscle by muscle. In Exercises, open Strength, Cardio or Stretching to see every exercise, with a search. Cardio is logged in minutes and km, stretches in seconds. Tap “Guide” to see the movement in 3D, with the working muscles in red, and how to do it well. You can zoom in on a muscle or turn around it with “Free view”. You can also add a warm-up, reorder exercises, link two as a superset and work out which plates to load on the bar. At the end, share your workout as an image.
+Take a photo of your plate or write what you ate: calories, protein, carbs and fat are calculated for you. On your photo, adjust each amount with − and +. The first time, GoPeak asks for your consent before sending it to Google’s AI.
+Your weight curve, your records, your training volume by week and by muscle, and your photos to see how you change. Slide your finger along the curve to read your weight on any date.
+Your goal, your habits, the language, the light or dark theme: change it all here. You’ll also find the privacy page and account deletion.
+Let’s set your goals
+A few quick settings so your habits fit your life.
+Welcome, {}!
+Later
+Let’s go
+Start
+Next
+Skip
+Tutorial
+Earlier
+What time do you get up?
+So we can tell you when to go to bed.
+wake-up
+How many hours of sleep?
+Be in bed by
+Less
+More
+How many workouts per week?
+Your Strength habit will be ticked this many times.
+workouts
+How much water per day?
+About 35 ml per kilo is a good guide.
+In bed by
+workouts per week
+of water per day
+Your goals are ready
+You’ll find them on the home page, and you can change them in Settings.
+Back
+Goals
+Beginner
+Full body every workout, 3 times a week. Ideal to start or get back into it.
+Full body A
+Quads
+Bench press
+Chest
+Barbell row
+Overhead press
+Shoulders
+Biceps curl
+Plank (seconds)
+Abs
+Full body B
+Romanian deadlift
+Hamstrings
+Lat pulldown
+Incline dumbbell press
+Lunges
+Lateral raises
+Cable triceps pushdown
+Upper / Lower
+Intermediate
+Upper body and lower body alternating, each muscle twice a week.
+Upper A
+Leg press
+Leg curl
+Standing calf raise
+Calves
+Upper B
+Pull-ups
+Dumbbell row
+Hammer curl
+Deadlift
+Leg extension
+Push Pull Legs
+Push, pull, legs: one workout per group, 3 times a week.
+Push Pull Legs ×2
+Advanced
+Push Pull Legs twice a week, to train almost every day.
+Bodyweight
+No equipment, at home. Add reps as the weeks go by.
+Body A
+Push-ups
+Squats
+Inverted row under a table
+Glute bridge
+Glutes
+Chair dips
+Body B
+Incline push-ups
+Superman
+Bulgarian split squat
+Diamond push-ups
+Mountain climbers (seconds)
+Dumbbells at home
+Upper and lower body with a pair of dumbbells, 4 times a week.
+Home upper
+Dumbbell floor press
+Dumbbell shoulder press
+Dumbbell curl
+Dumbbell triceps extension
+Home lower
+Goblet squat
+Dumbbell Romanian deadlift
+Dumbbell lunges
+Program “{}” installed
+Recommended for you
+Home
+Gym
+Your current program
+Choose this program
+See and change exercises
+{} days/week
+See the {} workouts
+Redo the questionnaire
+Build my program
+8 quick questions about your goal, level, equipment and days. Your program is built from your answers.
+See ready-made programs ({})
+Adductors
+Hip thrust
+Hip abduction machine
+Hip adduction machine
+Incline machine press
+Pec deck fly
+Cable fly
+Seated dumbbell press
+Reverse fly machine
+Seated cable row
+Machine preacher curl
+Barbell curl
+Overhead triceps extension
+Skull crusher
+Machine crunch
+Leg raise
+Crunch
+Full body C
+Upper C
+Push A
+Push B
+Pull A
+Pull B
+Legs A
+Legs B
+Arms
+Thighs
+Build muscle
+Get stronger
+Lose fat
+Stay fit
+My program
+Custom
+priority
+{}, {} workouts of {} min maximum.
+Full body every workout: each muscle works several times a week.
+Workouts are grouped by movement: push, pull, legs.
+Upper and lower body are split so you recover well.
+Heavy weights and few reps: rest 2 to 3 minutes on the big lifts.
+Strength training helps you keep your muscle. Fat loss mostly happens on your plate.
+Add one or two reps as soon as it gets easy, then slow down the lowering phase.
+When you hit the top of the rep range on every set, add a little weight.
+You picked back-to-back days: if you can, leave a rest day between two workouts.
+To begin with, 3 or 4 workouts are plenty. Cut back if you feel tired.
+With your equipment and answers, some workouts are shorter than planned: you can add sets.
+I removed the riskiest exercises for your discomfort, but this is not medical advice. If it hurts, stop and see a doctor or a physio.
+No other equivalent exercise with your equipment
+Change {}
+Change
+{} min
+Start this program
+It fills your weekly schedule. Your own workouts and your history stay.
+Your program is ready
+Edit my answers
+Close
+Your goal?
+Volume and progressive weights
+Heavy weights, few reps
+Keep your muscle while losing
+A balanced program
+Your lifting level?
+Less than 6 months, or getting back into it
+I know the basic movements
+Several years of regular training
+What equipment do you have?
+A gym
+Machines, barbells and dumbbells
+Dumbbells at home
+One pair is enough
+No equipment
+Bodyweight, with a sturdy table and chair
+Choose what you can really stick to.
+The essentials
+Ideal to begin
+A good balance
+For regulars
+For the most trained
+Which days?
+Choose {} days.
+{} left to choose
+How long per workout?
+Warm-up and rest included.
+Short and effective
+The most common
+A muscle to prioritise?
+Two at most. You can skip.
+No priority
+Any discomfort or pain?
+We’ll avoid the riskiest exercises for that area.
+Knees
+Lower back
+Wrists
+None, build my program
+A bit of everything
+Brisk walk
+Bike
+Incline walk
+Elliptical
+Full workout
+{} per side
+{} × {} seconds{}
+{} easy, {} faster, {} easy
+No other equivalent exercise with your answers
+It’s a circuit: do the exercises back to back, catch your breath, then repeat.
+It’s shorter than planned with your answers: choose more muscles to make it longer.
+I avoided the riskiest exercises for your discomfort, but this is not medical advice. If it hurts, stop.
+Kept
+Keep it
+You’ll find it in “Start” under the name {}.
+Your workout is ready
+about {} min
+Start the workout
+Another idea
+What do you want to do?
+With weights or bodyweight
+For your breath and to burn calories
+To unwind and get more flexible
+Warm-up, strength, then stretching
+Which area to stretch?
+Which muscles?
+Three at most. Choose nothing to train the whole body.
+Full body
+Where?
+At the gym
+Treadmill, bike, rower…
+Outside
+Run or brisk walk
+At home
+A circuit with no equipment
+Dumbbells
+Bodyweight
+How much time do you have?
+Your level?
+I’m comfortable
+Several years of training
+Build my workout
+None, build my workout
+Give your workout a name
+Choose at least one exercise
+A workout already has this name
+Workout saved
+Edit workout
+New workout
+({}, in the order chosen)
+Remove
+Delete workout
+Name (e.g. Chest back)
+Workout name
+Find or create an exercise
+Find an exercise
+Exercises{}
+Create
+Save
+Cancel
+You are following the “{}” program. You can also create your own workouts.
+No need for a program: create your workouts, choose your exercises and your days.
+no day set
+{} exercises{}
+Stop the program
+My workouts
+Movement drawing
+Loading 3D…
+Red: stretched muscle. Orange: muscle stretched a little less.
+Red: main muscle. Orange: helping muscle.
+Drag to turn around.
+Creating…
+Create the guide with AI
+No guide for this exercise yet.
+Muscles
+How to do it
+Avoid
+Legs
+Other
+Your records and progress will appear here after your first workout.
+{} new [record|records] this week
+New
+{} kg
+Latest records
+{} workouts in total
+{} in the last 30 days{}
+Weekly volume
+Total weight lifted (kg × reps). This week
+in {} [workout|workouts].{}
+Sets per muscle
+The last 4 weeks.
+Day {} of {}
+{} days left, until {}.
+Workout in progress
+Today
+Rest day
+{} sets
+Resume the workout
+{} done
+see details
+Start {}
+Do a workout anyway
+Edit
+Add
+Today’s weight
+{} at the start
+goal {}
+{} to go
+Your review is ready
+The week of {}
+See
+My week
+{}/{} today
+Weekly review
+Previous week
+Next week
+Exercises
+Workouts
+Programs
+Schedule
+{} [exercise|exercises]
+Free workout
+A few questions and your workout is ready: strength, cardio, stretching or a bit of everything.
+{} [exercise|exercises]
+No workouts yet.
+Workout history
+Exercise type
+not done yet
+Not done yet
+{} max reps
+score {}
+max {}
+4·6·max
+Exercise or muscle
+No exercises here yet.
+{} workout
+The workout planned for each day, suggested on the home page.
+Change order
+Date
+{} sets done
+Plate calculator
+First time on this exercise.
+Last time ({}): {}
+Duration in seconds. Do each side if needed.
+Write the minutes, or “20:30”{}
+max {} =
+{} reps
+You reached 30 reps: go up one plate.
+Goal: beat {} total reps (or 30 to move up).
+record {}
+4 slow
+6 half
+max
+{}Weight per side
+Plates
+Exercise guide
+Guide
+Warm-up
+Drop set
+{}Superset with {}
+Superset: no rest between
+Set
+Save changes
+Finish workout
+Confirm discard
+Cancel editing
+Discard workout
+A note (optional)
+Note
+done
+{} of {} [set|sets]
+superset with the next one
+Move up {}
+Move down {}
+Exercise order
+Drag the lines, or tap the arrows.
+Warm-up, tap to make it a real set
+tap to make it a warm-up
+Warm-up done
+Remove set
+Drop set weight
+Drop set reps
+Remove drop set
+Add an exercise
+Search…
+Search
+New exercise
+New exercise name
+Previous day
+Next day
+Goal reached
+Still
+Protein
+Carbs
+Fat
+Goal {} kcal
+{} Photo
+Enter by hand
+E.g. 200 g pasta, 2 eggs
+Describe your meal
+Calculate
+Calculating the values…
+Favourites and regulars
+Meal
+No meals logged that day.
+trend {} kg/week
+Current weight
+Weigh-in
+Goal {}
+Done
+Manage
+Photos
+Adding photos is not available here.
+None
+All
+Change pose or date
+Tap the photos to delete, or just one to change its pose or date.
+Delete
+Tap two photos to compare them.
+Compare before / after
+Add one or more front, side or back photos from your library.
+Photo from {}
+Weigh-in history
+Weight by date
+Slide along the curve to see each weigh-in
+Progress
+My goal
+Your challenge has a start and end date, and a target weight. The home page uses it to show the days left and your progress.
+Start
+First name
+Target weight (kg)
+Target days
+Remove {}
+New habit
+My habits
+What you want to do each week, to tick on the home page. The number is how many days out of 7 you aim for.
+bulking
+fat loss
+Calories
+Used to work out how much to eat each day for your goal. This stays in your account.
+Height (cm)
+Born in
+Sex
+Man
+Woman
+Goal
+Keep my weight
+Activity outside the gym
+Low, sitting most of the day
+Moderate, sport 3 to 5 times a week
+High, I move a lot
+Estimated burn {} kcal
+goal {} kcal ({})
+{} g of protein. {}
+My kcal goal (optional)
+My protein in g (optional)
+Your wake-up time and sleep duration give the bedtime shown on the home page.
+Wake-up
+Default
+Light
+Dark
+Appearance
+Light, dark, or default like your phone.
+Theme
+Everything is saved in your account. You can download a copy, for safety or to keep.
+Everything is kept on this device: download a backup from time to time.
+Download a full backup
+Backup
+{} workouts, {} weigh-ins, {} meals, {} photos.{}
+Copy my data
+Import a file
+Tutorial and test
+Take the tour again, or replay sign-up like a newcomer, without changing your account.
+Replay the tutorial
+Test sign-up
+Signed in: {}. Your data is saved in your account.
+Trial mode, no account. Your data disappears if you sign out.
+Delete my account
+My account
+Sign out
+allowed
+not allowed
+Your meal photos and texts are sent to Google when you ask for an analysis.
+Nothing is sent to Google without your consent.
+Withdraw my consent
+Privacy
+What GoPeak stores, why, and how to erase everything.
+Read the privacy page
+Analysis by Google’s AI
+In bed at
+Send to Google’s AI?
+To calculate a meal or write an exercise guide, GoPeak sends to
+the photo or text you provide. Your name, email and weight are not sent.
+Google may use it to improve its products, and people may review it. Avoid photos showing someone or private information.
+Allow
+Refuse
+If you refuse, you can enter your meals by hand. You can change your mind in Settings.
+Learn more
+Your account, workouts, meals, weigh-ins, habits and photos will be erased forever, here and on your other devices.
+They cannot be recovered.
+Download a backup first
+Delete permanently
+Type SUPPRIMER to confirm
+Deleting…
+Deletion is not available yet
+Some photos could not be erased. Your account still exists, try again.
+Deletion failed. Check your connection and try again.
+Account deleted
+Your data and photos have been erased.
+Back to home
+Today’s weigh-in
+Delete this weigh-in
+Weight in kg
+Weight in kilos
+{} warm-up [set|sets]
+Superset with the next one
+Share as image
+{} [workout|workouts]
+and {} km
+Seconds
+Minutes
+{} per workout
+{} workouts
+Score 4·6·max (weight × max reps)
+Max weight per workout
+Method 4 slow
+Step between plates (kg)
+Unilateral
+Yes (L/R)
+Protein {} g
+Carbs {} g
+Fat {} g
+Edit meal
+New meal
+Grams of {}
+{} kcal / 100 g
+Favourite
+Add to favourites
+Delete this meal
+Meal name
+Time of day
+Add a food: e.g. 2 eggs
+Food to calculate
+Food
+Grams
+Protein / 100 g
+Protein per 100 g
+Carbs / 100 g
+Carbs per 100 g
+Fat / 100 g
+Fat per 100 g
+Foods
+amount in grams
+Search a product (Open Food Facts)
+Enter the values by hand
+Before / after
+{} days apart
+Delete the most recent
+Check the duration and distance
+Tick at least one set (not counting warm-up)
+Check the weights and reps
+Workout
+Workout updated
+Workout finished
+{} [set|sets]
+well done
+{} kg
+Enter the total weight, bar included.
+Total weight (kg)
+Bar
+Your gym’s plates
+Enter a weight between 0 and 600 kg.
+The bar alone weighs {} kg.
+On each side
+Just the bar
+With your plates, the closest below is {}.
+duration
+of effort
+lifted
+sets
+set
+{} kg × {}
+New record
+{} more [exercise|exercises]
+Share workout
+new records
+Preview of your workout image
+An image to post in a story or send. Your weight and notes are not on it.
+Preparing…
+Share image
+Image unavailable
+Image downloaded
+Time left before 48 h of rest per muscle. This is a general guide, listen to your body too.
+Rested
+Recovery since your last workout
+Spark
+Pink flame
+Purple flame
+Blue flame
+Golden flame
+Add workouts to your schedule to light it
+Workout done, your flame is lit
+Rest day, your flame stays lit
+Do today’s workout to keep it
+It will light at your next workout
+Do today’s workout to light it
+{} [joker|jokers]
+{} [day|days]
+{} days until the next one
+A joker saved your flame
+{}-day flame
+Record: {} [day|days]
+How it lights up
+Do the workout planned in your schedule. Another workout on the same day counts too. Rest days keep it lit.
+Your jokers: {} of 2
+You earn one every 7 days of flame. If you miss a planned workout, a joker covers it automatically. Without a joker, the flame starts again from zero.
+{} days in a row
+{} of {} workouts this week. Fresh start on Monday.
+Goal reached: {} [workout|workouts] this week
+continue your streak
+succeed this week
+{} more [workout|workouts] to {}
+successful weeks in a row
+successful week
+Start your streak
+and {} other [record|records]
+{} kg on {}. Well done!
+You lifted {}% more than the week before.
+Workout goal reached, keep it up.
+{}% of your habits kept, nice work.
+Nothing logged this week.
+The week isn’t over, there’s still time.
+A quieter week. The next one starts from zero.
+Review
+including {} of cardio
+last weigh-in
+no weigh-in
+protein per day
+no meals logged
+kcal per day
+Averages over {} [day|days] with meals logged.
+Records broken
+[workout|workouts]
+lifted{}
+of habits kept
+Go!
+Minus 15 seconds
+Plus 15 seconds
+Stop the rest
+Nothing was sent. You can enter the values by hand.
+Too many requests, try again in a moment
+The analysis service is busy, try again in a minute
+Unreadable AI answer, try again
+Automatic calculation unavailable, enter the values
+Calculation failed
+try again
+I didn’t recognise any food
+I didn’t recognise any food, add it by hand
+Photo analysis unavailable, enter the foods
+Meal AI
+Analysis failed
+Hydration
+Food goal
+Creatine
+Studying
+Front raises
+Wrist curl
+Treadmill run
+Rower
+Stair climber
+Running
+Jump rope
+Jumping jacks
+Burpees
+High knees
+Mountain climbers
+Quad stretch
+Hamstring stretch
+Calf stretch
+Glute stretch
+Adductor stretch
+Hip flexor stretch
+Chest stretch
+Shoulder stretch
+Triceps stretch
+Back stretch
+Ab stretch
+What’s your name?
+So we can say hello on the home page.
+Your first name
+You are…
+It changes how your calories are calculated.
+A man
+A woman
+You can change it whenever you want.
+Eat a little more than you need
+Stay stable while progressing
+Eat a little less, keep the muscle
+How tall are you?
+And your weight?
+Your weight today, roughly.
+What’s your target weight?
+What year were you born?
+year
+Your day, outside the gym?
+Mostly sitting
+Office, classes, little walking
+I walk a bit
+A few trips on foot
+I move a lot
+Standing or on the move
+Where do you train?
+It helps us suggest suitable programs.
+With machines and free weights
+With little or no equipment
+Both
+Depends on the day
+How long are you giving yourself?
+A short, intense challenge
+The right pace to see change
+A real transformation
+What do you want to track?
+You’ll tick them every day on the home page.
+Another habit
+Add other habits
+All set!
+Here’s what GoPeak suggests to start.
+Create my account
+g of protein
+Supplements
+No sugar
+No snacking
+Fruit and vegetables
+Core work
+Walk 30 min
+No screens before bed
+Reading
+All set, {}!
+build muscle
+lose fat
+keep your weight
+To {} starting from {} kg. Everything can be adjusted later in Settings.
+A few questions and your tracker is ready.
+Already have an account? Sign in
+Signed in: {}
+Your transformation, all in one place.
+Send it to your account to find it everywhere.
+Send my data to my account
+Switch account
+Do you have a transfer file?
+Choose the file
+Enter your height in cm
+Enter your current weight in kg
+{} / {} photos
+Saving to your account…
+Data imported
+Import interrupted, try again
+{} / {} workouts
+Loading your data…
+Could not load
+Your data could not be loaded. Nothing was changed: reload the page in a moment.
+Sign in
+Importing your data…
+Import my data
+Test mode: nothing is saved.
+Quit
+Test tools shown
+Test tools hidden
+Data file not found
+Test finished: your profile has not changed
+Nothing found on this device
+Consent withdrawn
+Goals saved
+Perfect day
+All your habits are ticked
+Exercise created
+Workout deleted
+Program stopped: your workouts stay
+Confirm deletion
+Finish the current workout first
+Keep going
+Meal added
+Name, grams and kcal required
+Preparing… (photos included)
+Saving cancelled or refused
+Backup downloaded
+Backup failed
+Testing…
+Key saved on this device
+Key removed
+Type a product name
+Searching…
+{} kcal/100 g
+No product found.
+Search failed, try again.
+Added: 100 g, adjust it
+Added to favourites
+Removed from favourites
+Add at least one food
+Confirm ({})
+photos deleted
+Photo deleted
+Confirm
+Sleep saved
+Erased
+Data copied
+Copy refused
+Enter a weight between 20 and 300 kg
+No exercise found.
+Create “{}”
+This file is not a GoPeak backup
+Sending {} / {}…
+photos added
+Edit photo
+New photo
+Pose
+GoPeak, your workout and meal tracker
+GoPeak brings your workouts, your food and your progress together, at the gym or at home.
+Follow a program or create your workouts. Log your weights and reps, with a rest timer and a guide for the exercises.
+Add a meal with a photo or a few words. GoPeak estimates calories, protein, carbs and fat, and you can correct it.
+Watch your weight, your records and your progress photos evolve.
+Goals and habits
+Muscle gain, maintenance or weight loss: tick your habits every day, like sleep or hydration.
+Read without an account
+Free workout programs
+Exercises explained with drawings
+Calorie and protein calculator
+Last step: create your account to save your answers and find them on all your devices.
+Sign in to find your data.
+(8 characters min.)
+Sign in
+I already have an account
+Create an account
+Forgot your password?
+Continue with Apple
+Continue with Google
+With my phone number
+Email
+Password
+Wrong email or password.
+An account already exists with this email.
+Confirm your email first (check your inbox).
+Password too weak: 8 characters minimum.
+Too many attempts, try again in a few minutes.
+That didn’t work. Check your connection and try again.
+Opening…
+Sign-in cancelled or impossible. Try again.
+Your phone number (with country code)
+Sending the code by SMS…
+Code received by SMS
+Wrong or expired code.
+Write your email above.
+If this account exists, a link has been emailed to you.
+Fill in the email and password.
+Password too short: 8 characters minimum.
+Creating the account…
+Signing in…
+Account created. Open the confirmation email, then come back to sign in.
+Choose your new password (8 characters minimum)
+The password could not be changed.
+Password changed.
+day
+days
+week
+kg
+Back
+Legs
+Pink
+left
+Machine
+Forearms
+Lower body
+Upper body
+prot.
+{} days/week
+{} kcal
+and
+Language
+The language of the whole site. The article pages stay in French.
+{} per day
+Week
+Concentration curl
+Quads, calves, glutes, hamstrings
+Start by walking 3 to 5 minutes, then speed up little by little.
+Land your foot under you, not far in front, with short quick steps.
+Keep your torso upright and shoulders relaxed.
+Holding on to the bars.
+Getting off the treadmill before it has stopped.
+Land your foot under you, not far in front.
+Calves, glutes, hamstrings, quads
+Walk fast enough to breathe harder, but while still able to talk.
+Roll your foot from heel to toes.
+Swing your arms, elbows bent.
+Taking strides that are too long.
+Looking at your feet.
+Glutes, calves, hamstrings, quads
+On a treadmill, set a 5 to 12% incline and a speed at which you can still talk.
+Push the ground behind you with the heel, then the front of the foot.
+Swing your arms and lean forward just slightly.
+Hanging on to the bars: the incline becomes useless.
+Setting the incline to maximum from the start.
+Quads, glutes, hamstrings, back
+Feet flat on the pedals, torso upright.
+Push with your legs and pull the handles at the same time.
+Keep a steady pace, then increase the resistance.
+Leaning on the machine.
+Letting momentum do the work.
+Quads, glutes, hamstrings, calves
+Set the saddle at hip height: leg almost straight at the bottom.
+Pedal in smooth circles, with a resistance you can feel.
+Keep your back long and shoulders low.
+Saddle too low: it strains the knees.
+Zero resistance.
+Set the saddle at hip height.
+Always keep a little resistance.
+Alternate fast stretches and harder ones.
+Saddle too low.
+Pedalling with no resistance.
+Back, quads, glutes, biceps
+Push with your legs first, arms straight.
+When your legs are almost straight, open your torso then pull the handle to your lower ribs.
+Return in reverse order: arms, torso, legs.
+Pulling with the arms first.
+Rounding your back.
+Open your torso, then pull the handle to your lower ribs.
+Return in reverse order.
+Glutes, quads, hamstrings, calves
+Place your whole foot on the step.
+Push through the heel to climb, torso almost upright.
+Keep a pace you can hold for several minutes.
+Leaning all your weight on the bars.
+Climbing on your toes only.
+Place your whole foot on the pedal.
+Push through the heel, torso almost upright.
+Keep a steady pace.
+Leaning on the bars.
+Making tiny movements.
+Calves, quads, forearms
+Elbows close to your body, turn the rope with your wrists.
+Jump low, 2 to 3 cm, on the balls of your feet.
+Do rounds of 30 seconds to 1 minute, with breaks.
+Jumping too high.
+Landing with stiff legs.
+Shoulders, glutes, calves
+Standing, feet together, arms at your sides.
+Jump your feet apart and raise your arms overhead.
+Jump back in, knees soft.
+Landing heavily on your heels.
+Raising your arms only halfway.
+Quads, chest, triceps, abs
+Squat down, place your hands and kick your feet back.
+Do a push-up, body straight.
+Bring your feet in, then jump with arms up.
+Letting your back sag in the plank.
+Going so fast that the push-up is no longer one.
+Quads, abs, calves
+Run on the spot, lifting your knees to hip height.
+Stay on the balls of your feet, torso upright.
+Set the rhythm with your arms.
+Leaning back.
+Not lifting your knees high enough.
+Abs, shoulders, quads
+In push-up position, arms straight, hands under your shoulders.
+Bring one knee to your chest, then the other, quickly.
+Keep your hips low.
+Hips up in the air.
+Hands too far forward.
+Back, shoulders, abs
+Start with a few slow lengths.
+Lengthen each stroke instead of speeding up your arms.
+Breathe out in the water, breathe in to the side.
+Holding your breath.
+Starting too fast.
+Start gently: you should be able to talk while running.
+Take short quick steps, landing your foot under you.
+Keep your shoulders relaxed and arms close to your body.
+Increasing the distance all at once.
+Keep your shoulders relaxed.
+Standing, grab your ankle behind you. Hold a wall if you lose balance.
+Keep your knees together and bring your heel to your glute.
+Squeeze the glute, hold 30 seconds, then switch legs.
+Arching your lower back.
+Letting the knee drift to the side.
+Hamstrings, calves, lower back
+Standing, feet together, bend forward from the hips.
+Let your arms and head hang, without forcing.
+Breathe out slowly and hold 30 seconds.
+Bouncing.
+Straining the knees: bend them a little if it pulls too much.
+Hands against a wall, one leg far behind.
+Keep the back leg straight and the heel on the ground.
+Move your hips toward the wall, hold 30 seconds, then switch.
+Lifting the heel.
+Turning the back foot outward.
+Chest, front shoulders, biceps
+In a doorway, forearms resting on each side.
+Take a step forward and let your chest open.
+Hold 30 seconds while breathing slowly.
+Arching your back.
+Forcing if your shoulder hurts.
+Shoulders, upper back
+Bring one straight arm across your chest.
+With the other arm, pull it toward you.
+Keep the shoulder low, hold 30 seconds, then switch.
+Raising the shoulder toward your ear.
+Pressing on the elbow.
+Triceps, lats
+Raise one arm and bend the elbow: the hand goes down your back.
+With the other hand, gently push the elbow back.
+Hold 30 seconds, then switch.
+Tilting your head forward.
+Hollowing your back.
+Lats, lower back, shoulders
+Kneeling, sit back on your heels.
+Lean forward and reach your hands as far as possible.
+Let your back relax and hold 30 to 60 seconds.
+Lifting your hips off your heels.
+Quads, glutes
+One knee on the ground, the other foot far in front.
+Squeeze the glute of the back leg and move your hips forward.
+Keep your torso upright, hold 30 seconds, then switch.
+Arching instead of moving the hips forward.
+Letting the front knee go far past the foot.
+Glutes, lower back
+On your back, grab your legs and bring your knees to your chest.
+Keep your head and shoulders on the ground.
+Breathe out and hold 30 seconds.
+Lifting your head.
+Pulling in jerks.
+Sitting, soles of your feet together.
+Hold your feet and let your knees drop.
+Lean forward a little, back long, and hold 30 seconds.
+Pressing hard on your knees.
+Abs, chest
+On your stomach, hands on the ground beside your shoulders.
+Gently push into your hands to lift your chest.
+Keep your hips near the ground and hold 20 to 30 seconds.
+Forcing your lower back: don’t go as high.
+Sinking your head into your shoulders.
+Chest, front shoulders, triceps
+Hands on a stable raised support (bench, sturdy table), body straight.
+Lower your chest to the support, elbows at 45°.
+Push while keeping your core tight.
+A support that moves.
+Sagging back or hips in the air.
+Forearms
+Sitting, forearms resting on your thighs or a bench, wrists over the edge.
+Lift the weight by bending only your wrists.
+Lower slowly.
+Weight too heavy.
+Lifting the forearms.
+Sitting, back supported, handles in hand.
+Curl your torso forward while breathing out.
+Return slowly without relaxing your abs.
+Pulling with your arms.
+Sitting, arms flat on the pad.
+Lift the weight by squeezing your biceps.
+Lower slowly, almost until your arms are straight.
+Lifting your arms off the pad.
+Dropping the weight at the bottom.
+Triceps, front shoulders
+Hands on the edge of a stable chair, hips just in front, feet on the ground.
+Bend your elbows backward to go down, back close to the chair.
+Push through your hands to come up.
+A sliding chair: wedge it against a wall.
+Going too low or shrugging your shoulders.
+Arms raised, elbows near your head, weight behind your neck.
+Straighten your arms upward without moving your elbows.
+Lower slowly behind your head.
+Elbows flaring out.
+Sitting or standing, dumbbell held with both hands overhead.
+Bend your elbows to lower the dumbbell behind your head.
+Straighten your arms to come up.
+Shoulders, triceps
+Sitting with your back against the pad, dumbbells at ear height.
+Press overhead without banging the dumbbells together.
+Lower slowly to your ears.
+Not going low enough.
+Rear shoulders, upper back
+Sitting facing the machine, chest against the pad, arms straight in front.
+Open your arms backward, squeezing your shoulder blades.
+Return slowly to the front.
+Shrugging your shoulders.
+Using your torso for momentum.
+seated row
+Back (middle), biceps
+Sitting, feet braced, back straight, arms extended.
+Pull the handle to your stomach, squeezing your shoulder blades.
+Return slowly without rounding your back.
+Rocking back and forth.
+Lying on a bench, bar above your forehead, arms straight.
+Bend your elbows to lower the bar to your forehead, elbows still.
+Moving your shoulders during the movement.
+Glutes, hamstrings
+Upper back against a bench, bar on your hips, feet flat.
+Raise your hips until shoulders, hips and knees line up.
+Squeeze your glutes at the top, then lower slowly.
+Arching your lower back at the top.
+Feet too far from or too close to your glutes.
+Upper chest, front shoulders, triceps
+Bench at 30-45°, shoulder blades squeezed and against the bench.
+Lower the bar or dumbbells to your upper chest.
+Push up without locking your elbows.
+Bench too steep: it becomes a shoulder exercise.
+Lifting your hips off the bench.
+Bench at 30-45°, dumbbells above your shoulders.
+Lower slowly, elbows at 45° from your torso.
+Press up, bringing the dumbbells slightly closer at the top.
+Bench too steep.
+Going down too fast without control.
+Bench at 30-45°, shoulder blades squeezed.
+Lower the weight to your upper chest.
+Lying down, shoulder blades squeezed, feet flat.
+Lower the bar to mid-chest, elbows at 45°.
+Push up while keeping a slight arch in your back.
+Bouncing the bar off your chest.
+Elbows flared too wide (90°), bad for the shoulders.
+Chest, triceps
+Lying on the floor, dumbbells above your chest.
+Lower until your elbows touch the floor.
+Push up with control.
+Dropping your elbows on the floor.
+Arching your back a lot.
+Sitting at the machine, arms slightly bent.
+Bring your arms in front of you, squeezing your chest.
+Return slowly, feeling the stretch.
+Pushing with your arms instead of squeezing.
+Going too far back.
+Arms slightly bent, torso stable.
+Open your arms in an arc until you feel the stretch.
+Close while squeezing your chest.
+Bending then straightening the elbows (it becomes a press).
+Lower chest, triceps
+Arms straight, torso leaning slightly forward.
+Lower until your elbows are at 90°.
+Push hard to come up.
+Going too low: bad for the shoulders.
+Swinging your legs.
+Triceps, chest
+Hands close together under your chest, index fingers and thumbs touching.
+Lower while keeping your body tight.
+Push while keeping your elbows close to your body.
+Hips in the air or sagging back.
+Range of motion too short.
+Hands slightly wider than your shoulders, body straight.
+Lower your chest close to the ground, elbows at 45°.
+Going only halfway down.
+Standing or sitting, bar at collarbone level.
+Press overhead while bracing your abs.
+Lower slowly to your collarbones.
+Arching your lower back a lot.
+Pushing the bar in front of your face instead of overhead.
+Sitting with a straight back, dumbbells at ear height.
+Front shoulders
+Standing, dumbbells or cable in front of your thighs.
+Raise with almost straight arms to shoulder height.
+Swinging to lift.
+Going higher than your shoulders.
+Shoulders (side)
+Standing, elbows slightly bent.
+Raise your arms to the sides up to shoulder height.
+Lower slowly, without dropping.
+Shrugging your shoulders (traps).
+Back (lats), biceps
+Hands slightly wider than your shoulders, arms straight.
+Pull your chest to the bar, shoulder blades squeezed.
+Lower all the way with control.
+Half reps.
+Swinging.
+Sitting, thighs braced, arms straight.
+Pull the bar to your upper chest, torso leaning slightly.
+Return slowly until your arms are straight.
+Pulling behind your neck.
+Leaning back too far.
+Back, biceps
+Lying under a sturdy table, hands on the edge.
+Pull your chest to the table, body tight.
+Lower with control.
+Hips dropping.
+Table not sturdy enough: check first.
+Back (middle, lats), biceps
+Torso bent forward, back straight, knees bent.
+Pull to your lower stomach, squeezing your shoulder blades.
+Rounded back.
+Standing up to cheat.
+Sitting, back straight, arms extended.
+Rocking back and forth.
+Back straight, torso stable.
+Pull while squeezing your shoulder blades.
+Return slowly.
+Pulling with your arms only.
+Lats, chest
+Lying down, dumbbell or bar above your chest, arms almost straight.
+Lower behind your head in an arc.
+Bring it back above your chest.
+Bending your elbows a lot.
+Going too far down.
+Hamstrings, glutes, lower back
+Standing, weight in front of your thighs, knees slightly bent.
+Lower by pushing your hips back, back straight.
+Come up squeezing your glutes.
+Bending your knees too much (it becomes a squat).
+Back, glutes, hamstrings
+Bar over mid-foot, back straight.
+Push into the floor and stand up, keeping the bar against your legs.
+Rounded back: dangerous.
+Bar away from your body.
+Lower back, glutes
+Lying on your stomach, arms in front.
+Lift arms and legs together, eyes on the floor.
+Hold 1 to 2 seconds and lower.
+Lifting your head up.
+Going too fast.
+Forearms resting, wrists over the edge.
+Lift the weight with your wrists.
+Using your arms.
+Biceps, forearms
+Standing, dumbbells in a neutral grip (thumbs up).
+Lift while keeping your elbows against your body.
+Swinging your torso.
+Moving your elbows away.
+Machine adjusted, knees in line with the pivot.
+Bring your heels to your glutes.
+Lifting your hips.
+Standing, elbows against your body.
+Lower slowly until your arms are straight.
+Not lowering all the way.
+Elbows still, close to your body.
+Straighten your arms fully.
+Elbows moving.
+Leaning your torso to cheat.
+Back foot resting on a bench or chair.
+Lower the back knee toward the ground, torso upright.
+Push through the front foot to come up.
+Front knee caving inward.
+Front foot too close to the bench.
+Dumbbell held against your chest, feet shoulder-width apart.
+Lower between your knees, back straight.
+Push through your heels to come up.
+Heels lifting.
+Feet shoulder-width apart, toes slightly out.
+Lower your hips back, thighs at least parallel to the ground.
+Knees caving inward.
+Rounded back or heels lifting.
+Back firmly against the pad, feet shoulder-width apart.
+Lower until your knees are at 90°.
+Push without locking your knees.
+Lower back lifting off.
+Locking your knees at the top.
+Sitting, knees in line with the machine’s pivot.
+Straighten your legs fully.
+Big step forward, torso upright.
+Lower the back knee close to the ground.
+Push off the front foot to come up.
+Front knee going far past your toes.
+Torso leaning forward.
+Lying on your back, feet flat, knees bent.
+Raise your hips, squeezing your glutes.
+Hold 1 second and lower.
+Pushing with your toes.
+Adductors (inner thighs)
+Sitting, back against the pad.
+Squeeze your legs together.
+Glutes (gluteus medius)
+Open your legs.
+Leaning forward.
+Standing, balls of your feet on a step.
+Rise onto your toes as high as possible.
+Lower your heels below the step.
+Bouncing at the bottom.
+Abs, whole core
+On your forearms and toes.
+Body straight from head to heels, abs and glutes tight.
+Breathe calmly and hold.
+Hips too high or dropping.
+Holding your breath.
+Abs (lower)
+Hanging or lying down, legs straight.
+Raise your legs, curling your hips.
+Obliques
+Torso stable, abs tight.
+Rotate or bend your torso to the side.
+Return slowly and switch sides.
+Pulling with your neck.
+Lying down, knees bent, hands near your temples.
+Curl your upper back while breathing out.
+Pulling on your neck.
+Lifting your lower back.
+Feet shoulder-width apart.
+Lower your hips back.
+Knees caving in.
+Back straight, chest out.
+food
+New
+Lower A
+Lower B
+Lower C
+hour
+optional
+No
+Yes
+3D animation of the movement
+Movement
+Free view
+Zoom in
+Zoom out
+Pause
+Resume
+See the movement
+Distance is optional.
+seconds
+Add an
+kcal per 100 g
+{} new records this week
+End
+Name
+{} min and {} km
+minutes
+Photo
+jokers
+auto

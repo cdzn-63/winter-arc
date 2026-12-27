@@ -10,6 +10,7 @@ for (const f of fs.readdirSync(SITE)) {
   if (/\.(html|css|js|png|bin)$/.test(f) && f !== 'sw.js') fs.copyFileSync(path.join(SITE, f), path.join(WWW, f));
 }
 fs.copyFileSync(path.join(ICI, 'node_modules/@capacitor/core/dist/capacitor.js'), path.join(WWW, 'capacitor.js'));
+fs.cpSync(path.join(SITE, 'langues'), path.join(WWW, 'langues'), { recursive: true });
 fs.copyFileSync(path.join(ICI, 'natif.js'), path.join(WWW, 'natif.js'));
 
 const page = path.join(WWW, 'index.html'), html = fs.readFileSync(page, 'utf8'), repere = '<script src="supabase.js"></script>';

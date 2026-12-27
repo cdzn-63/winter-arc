@@ -257,10 +257,10 @@ ${signup ? '' : '<button class="alt" type="button" data-k="fg">Mot de passe oubl
       }
       if (k === 'google' || k === 'apple') { msg('Ouverture…'); const { error } = await sb.auth.signInWithOAuth({ provider: k, options: { redirectTo: location.origin + location.pathname } }); if (error) msg(fr(error), 1); return }
       if (k === 'phone') {
-        const ph = (prompt('Ton numéro de téléphone (ex : 06 12 34 56 78)') || '').replace(/[\s.-]/g, ''); if (!ph) return;
+        const ph = (prompt((window.__tr||String)('Ton numéro de téléphone (ex : 06 12 34 56 78)')) || '').replace(/[\s.-]/g, ''); if (!ph) return;
         const num = ph.startsWith('+') ? ph : ph.startsWith('0') ? '+33' + ph.slice(1) : '+' + ph;
         msg('Envoi du code par SMS…'); let { error } = await sb.auth.signInWithOtp({ phone: num }); if (error) { msg(fr(error), 1); return }
-        const code = (prompt('Code reçu par SMS') || '').trim(); if (!code) { msg(''); return }
+        const code = (prompt((window.__tr||String)('Code reçu par SMS')) || '').trim(); if (!code) { msg(''); return }
         const r = await sb.auth.verifyOtp({ phone: num, token: code, type: 'sms' }); if (r.error || !r.data.session) { msg('Code incorrect ou expiré.', 1); return }
         quit(); resolve(r.data.session.user); return
       }
@@ -283,8 +283,8 @@ ${signup ? '' : '<button class="alt" type="button" data-k="fg">Mot de passe oubl
     });
   } });
   const askNewPassword = () => new Promise(resolve => {
-    const p = prompt('Choisis ton nouveau mot de passe (8 caractères minimum)');
-    if (p && p.length >= 8) sb.auth.updateUser({ password: p }).then(({ error }) => { alert(error ? 'Le mot de passe n’a pas pu être changé.' : 'Mot de passe changé.'); resolve() }); else resolve();
+    const p = prompt((window.__tr||String)('Choisis ton nouveau mot de passe (8 caractères minimum)'));
+    if (p && p.length >= 8) sb.auth.updateUser({ password: p }).then(({ error }) => { alert((window.__tr||String)(error ? 'Le mot de passe n’a pas pu être changé.' : 'Mot de passe changé.')); resolve() }); else resolve();
   });
 
   window.__authReady = (async () => {

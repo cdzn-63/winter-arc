@@ -1,0 +1,1362 @@
+Domingo
+Lunes
+Martes
+Miércoles
+Jueves
+Viernes
+Sábado
+Desayuno
+Comida
+Merienda
+Cena
+De frente
+De perfil
+Inicio
+Gym
+Comidas
+Progreso
+Ajustes
+Guardado
+No se pudo guardar
+No se pudo eliminar
+Objetivo de calorías alcanzado: superávit marcado ✓
+Fuerza
+Estiramientos
+{} min
+{} km
+/lado
+Descanso
+Sueño
+hábito marcado ✓
+Tu peso casi no cambia ({} kg/sem): +150 kcal.
+Subes rápido (+{} kg/sem): −150 kcal.
+Subes {} kg/sem, es el ritmo correcto.
+Bienvenido a GoPeak
+Un recorrido de 30 segundos para empezar bien.
+Tu día del reto, tu entrenamiento de hoy, tu peso y tus hábitos. Toca un círculo para marcar un hábito. Tu llama crece cada día que sigues tu planning: tócala para ver tus comodines. También verás tu racha de semanas logradas y tu resumen de la semana.
+Empieza un entrenamiento y anota tus series y tus pesos. «Crear mi entrenamiento» te prepara uno según tus respuestas. Justo debajo ves cuánto tiempo llevas recuperando, músculo por músculo. En Ejercicios, abre Fuerza, Cardio o Estiramientos para ver todos los ejercicios, con un buscador. El cardio se anota en minutos y km, los estiramientos en segundos. Toca «Ficha» para ver el movimiento en 3D, con los músculos que trabajan en rojo, y cómo hacerlo bien. Puedes acercarte a un músculo o girar alrededor con «Vista libre». También puedes añadir un calentamiento, cambiar el orden de los ejercicios, unir dos en superserie y calcular los discos de la barra. Al final, comparte tu entrenamiento en imagen.
+Haz una foto de tu plato o escribe lo que has comido: las calorías, las proteínas, los carbohidratos y las grasas se calculan por ti. Sobre tu foto, ajusta cada cantidad con − y +. La primera vez, GoPeak te pide permiso antes de enviarlo a la IA de Google.
+Tu curva de peso, tus récords, tu volumen de entrenamiento por semana y por músculo, y tus fotos para ver tu evolución. Desliza el dedo por la curva para leer tu peso en cada fecha.
+Tu objetivo, tus hábitos, el idioma y el tema claro u oscuro: todo se cambia aquí. También están la página de privacidad y la eliminación de la cuenta.
+Fijemos tus objetivos
+Unos ajustes rápidos para que tus hábitos encajen en tu vida.
+¡Hola, {}!
+Más tarde
+Vamos
+Empezar
+Siguiente
+Saltar
+Tutorial
+Más temprano
+¿A qué hora te levantas?
+Para decirte a qué hora acostarte.
+despertar
+¿Cuántas horas de sueño?
+Acuéstate antes de las
+Menos
+Más
+¿Cuántos entrenamientos por semana?
+Tendrás que marcar tu hábito Fuerza ese número de veces.
+entrenamientos
+¿Cuánta agua al día?
+Unos 35 ml por kilo es una buena referencia.
+En la cama antes de las
+entrenamientos por semana
+de agua al día
+Tus objetivos están listos
+Los encontrarás en el inicio y puedes cambiarlos en Ajustes.
+Atrás
+Objetivos
+Principiante
+Todo el cuerpo en cada entrenamiento, 3 veces por semana. Ideal para empezar o volver.
+Full body A
+Cuádriceps
+Press de banca
+Pectorales
+Remo con barra
+Press militar
+Hombros
+Curl de bíceps
+Plancha (segundos)
+Abdominales
+Full body B
+Peso muerto rumano
+Isquiotibiales
+Jalón al pecho
+Press inclinado con mancuernas
+Zancadas
+Elevaciones laterales
+Extensión de tríceps en polea
+Superior / Inferior
+Intermedio
+Parte superior e inferior alternadas, cada músculo 2 veces por semana.
+Superior A
+Prensa de piernas
+Curl femoral
+Elevación de talones de pie
+Gemelos
+Superior B
+Dominadas
+Remo con mancuerna
+Curl martillo
+Peso muerto
+Extensión de piernas
+Push Pull Legs
+Empuje, tirón, piernas: un entrenamiento por grupo, 3 veces por semana.
+Push Pull Legs ×2
+Avanzado
+El Push Pull Legs dos veces por semana, para entrenar casi todos los días.
+Peso corporal
+Sin material, en casa. Aumenta las repeticiones con las semanas.
+Cuerpo A
+Flexiones
+Sentadillas
+Remo invertido bajo una mesa
+Puente de glúteos
+Glúteos
+Fondos en silla
+Cuerpo B
+Flexiones inclinadas
+Superman
+Sentadilla búlgara
+Flexiones diamante
+Mountain climbers (segundos)
+Mancuernas en casa
+Parte superior e inferior con un par de mancuernas, 4 veces por semana.
+Superior en casa
+Press con mancuernas en el suelo
+Press de hombros con mancuernas
+Curl con mancuernas
+Extensión de tríceps con mancuerna
+Inferior en casa
+Sentadilla goblet
+Peso muerto rumano con mancuernas
+Zancadas con mancuernas
+Programa «{}» instalado
+Recomendado para ti
+Casa
+Gimnasio
+Tu programa actual
+Elegir este programa
+Ver y cambiar ejercicios
+{} días/semana
+Ver los {} entrenamientos
+Repetir el cuestionario
+Crear mi programa
+8 preguntas rápidas sobre tu objetivo, tu nivel, tu material y tus días. Tu programa se construye según tus respuestas.
+Ver los programas ya preparados ({})
+Aductores
+Hip thrust
+Abductores en máquina
+Aductores en máquina
+Press inclinado en máquina
+Aperturas en máquina
+Aperturas en polea
+Press de hombros sentado
+Aperturas inversas en máquina
+Remo sentado en polea
+Curl predicador en máquina
+Curl con barra
+Extensión de tríceps sobre la cabeza
+Press francés
+Crunch en máquina
+Elevación de piernas
+Crunch
+Full body C
+Superior C
+Push A
+Push B
+Pull A
+Pull B
+Piernas A
+Piernas B
+Brazos
+Muslos
+Ganar músculo
+Ganar fuerza
+Perder grasa
+Mantenerme en forma
+Mi programa
+A medida
+prioridad
+{}, {} entrenamientos de {} min como máximo.
+Todo el cuerpo en cada entrenamiento: cada músculo trabaja varias veces por semana.
+Los entrenamientos se ordenan por movimiento: empujar, tirar, piernas.
+La parte superior y la inferior van separadas para recuperar bien.
+Pesos altos y pocas repeticiones: descansa de 2 a 3 minutos en los ejercicios grandes.
+La fuerza te ayuda a conservar el músculo. La pérdida de grasa se juega sobre todo en el plato.
+Añade una o dos repeticiones en cuanto sea fácil y luego baja más despacio.
+Cuando llegues al máximo de repeticiones en todas las series, sube un poco el peso.
+Has elegido días seguidos: si puedes, deja un día de descanso entre dos entrenamientos.
+Para empezar, 3 o 4 entrenamientos bastan. Baja si te sientes cansado.
+Con tu material y tus respuestas, algunos entrenamientos son más cortos de lo previsto: puedes añadir series.
+He quitado los ejercicios más arriesgados para tu molestia, pero no es un consejo médico. Si te duele, para y consulta a un médico o fisio.
+No hay otro ejercicio equivalente con tu material
+Cambiar {}
+Cambiar
+{} min
+Empezar este programa
+Rellena tu planning de la semana. Tus propios entrenamientos y tu historial se quedan.
+Tu programa está listo
+Cambiar mis respuestas
+Cerrar
+¿Tu objetivo?
+Volumen y pesos progresivos
+Pesos altos, pocas repeticiones
+Conservar el músculo mientras pierdes
+Un programa equilibrado
+¿Tu nivel en fuerza?
+Menos de 6 meses, o vuelvo a empezar
+Conozco los movimientos básicos
+Varios años de práctica regular
+¿Qué material tienes?
+Un gimnasio
+Máquinas, barras y mancuernas
+Mancuernas en casa
+Con un par basta
+Sin material
+Con el peso corporal, una mesa y una silla sólidas
+Elige lo que de verdad puedas mantener.
+Lo esencial
+Ideal para empezar
+Un buen equilibrio
+Para los constantes
+Para los más entrenados
+¿Qué días?
+Elige {} días.
+Faltan {} por elegir
+¿Cuánto tiempo por entrenamiento?
+Calentamiento y descanso incluidos.
+Corto y eficaz
+Lo más habitual
+¿Un músculo prioritario?
+Dos como máximo. Puedes saltarlo.
+Sin prioridad
+¿Alguna molestia o dolor?
+Evitaremos los ejercicios más arriesgados para esa zona.
+Rodillas
+Zona lumbar
+Muñecas
+Ninguna, crear mi programa
+Un poco de todo
+Caminata rápida
+Bici
+Caminata inclinada
+Elíptica
+Entrenamiento completo
+{} por lado
+{} × {} segundos{}
+{} suave, {} más rápido, {} suave
+No hay otro ejercicio equivalente con tus respuestas
+Es un circuito: haz los ejercicios seguidos, respira un poco y repite.
+Es más corto de lo previsto con tus respuestas: elige más músculos para alargarlo.
+He evitado los ejercicios más arriesgados para tu molestia, pero no es un consejo médico. Si te duele, para.
+Guardado
+Guardarlo
+Lo encontrarás en «Empezar» con el nombre {}.
+Tu entrenamiento está listo
+unos {} min
+Empezar el entrenamiento
+Otra idea
+¿Qué quieres hacer?
+Con pesos o peso corporal
+Para el fondo y quemar calorías
+Para relajarte y ganar flexibilidad
+Calentamiento, fuerza y luego estiramientos
+¿Qué zona estirar?
+¿Qué músculos?
+Tres como máximo. No elijas nada para trabajar todo el cuerpo.
+Todo el cuerpo
+¿Dónde?
+En el gimnasio
+Cinta, bici, remo…
+Al aire libre
+Correr o caminar rápido
+En casa
+Un circuito sin material
+Mancuernas
+Con el peso corporal
+¿Cuánto tiempo tienes?
+¿Tu nivel?
+Me siento cómodo
+Varios años de práctica
+Crear mi entrenamiento
+Ninguna, crear mi entrenamiento
+Ponle un nombre a tu entrenamiento
+Elige al menos un ejercicio
+Ya hay un entrenamiento con ese nombre
+Entrenamiento guardado
+Editar el entrenamiento
+Nuevo entrenamiento
+({}, en el orden elegido)
+Quitar
+Eliminar el entrenamiento
+Nombre (ej.: Pecho espalda)
+Nombre del entrenamiento
+Buscar o crear un ejercicio
+Buscar un ejercicio
+Ejercicios{}
+Crear
+Guardar
+Cancelar
+Sigues el programa «{}». También puedes crear tus propios entrenamientos.
+No hace falta un programa: crea tus entrenamientos, elige tus ejercicios y tus días.
+sin día
+{} ejercicios{}
+Dejar el programa
+Mis entrenamientos
+Dibujo del movimiento
+Cargando el 3D…
+Rojo: músculo estirado. Naranja: músculo estirado un poco menos.
+Rojo: músculo principal. Naranja: músculo que ayuda.
+Desliza para girar alrededor.
+Creando…
+Crear la ficha con IA
+Aún no hay ficha para este ejercicio.
+Músculos
+Cómo hacerlo
+Evita
+Piernas
+Otro
+Tus récords y tu progreso aparecerán aquí después de tu primer entrenamiento.
+{} [récord nuevo|récords nuevos] esta semana
+Nuevo
+{} kg
+Últimos récords
+{} entrenamientos en total
+{} en los últimos 30 días{}
+Volumen por semana
+Peso total levantado (kg × repeticiones). Esta semana
+en {} [entrenamiento|entrenamientos].{}
+Series por músculo
+Las últimas 4 semanas.
+Día {} de {}
+Quedan {} días, hasta el {}.
+Entrenamiento en curso
+Hoy
+Día de descanso
+{} series
+Continuar el entrenamiento
+{} hecho
+ver el detalle
+Empezar {}
+Entrenar de todos modos
+Editar
+Añadir
+Peso de hoy
+{} al inicio
+objetivo {}
+faltan {}
+Tu resumen está listo
+La semana del {}
+Ver
+Mi semana
+{}/{} hoy
+Resumen de la semana
+Semana anterior
+Semana siguiente
+Ejercicios
+Entrenos
+Programas
+Planning
+{} [ejercicio|ejercicios]
+Entrenamiento libre
+Unas preguntas y tu entrenamiento está listo: fuerza, cardio, estiramientos o un poco de todo.
+{} [ejercicio|ejercicios]
+Aún no hay entrenamientos.
+Historial de entrenamientos
+Tipo de ejercicio
+aún no hecho
+Aún no hecho
+{} reps máx.
+puntuación {}
+máx. {}
+4·6·máx
+Ejercicio o músculo
+Aún no hay ejercicios aquí.
+Entrenamiento del {}
+El entrenamiento previsto cada día, propuesto en el inicio.
+Cambiar el orden
+Fecha
+{} series hechas
+Calculadora de discos
+Primera vez en este ejercicio.
+Última vez ({}): {}
+Duración en segundos. Haz cada lado si hace falta.
+Escribe los minutos, o «20:30»{}
+máx. {} =
+{} reps
+Has llegado a 30 reps: sube un disco.
+Objetivo: superar {} reps en total (o 30 para subir).
+récord {}
+4 lentas
+6 medias
+máx.
+{}Peso por lado
+Discos
+Ficha del ejercicio
+Ficha
+Calentamiento
+Descendente
+{}Superserie con {}
+Superserie: sin descanso entre los dos
+Serie
+Guardar los cambios
+Terminar el entrenamiento
+Confirmar el abandono
+Cancelar la edición
+Abandonar el entrenamiento
+Una nota (opcional)
+Nota
+terminado
+{} de {} [serie|series]
+superserie con el siguiente
+Subir {}
+Bajar {}
+Orden de los ejercicios
+Arrastra las líneas o toca las flechas.
+Calentamiento, toca para convertirlo en serie real
+toca para convertirlo en calentamiento
+Calentamiento hecho
+Quitar la serie
+Peso descendente
+Reps descendentes
+Quitar la descendente
+Añadir un ejercicio
+Buscar…
+Buscar
+Nuevo ejercicio
+Nombre del nuevo ejercicio
+Día anterior
+Día siguiente
+Objetivo alcanzado
+Faltan
+Proteínas
+Carbohidratos
+Grasas
+Objetivo {} kcal
+{} Foto
+Escribir a mano
+Ej.: 200 g de pasta, 2 huevos
+Describe tu comida
+Calcular
+Calculando los valores…
+Favoritos y habituales
+Comida
+Ninguna comida anotada ese día.
+tendencia {} kg/semana
+Peso actual
+Pesaje
+Objetivo {}
+Listo
+Gestionar
+Fotos
+No se pueden añadir fotos aquí.
+Ninguna
+Todas
+Cambiar la pose o la fecha
+Toca las fotos que quieras eliminar, o una sola para cambiar su pose o su fecha.
+Eliminar
+Toca dos fotos para compararlas.
+Comparar antes / después
+Añade una o varias fotos de frente, de perfil o de espalda desde tu galería.
+Foto del {}
+Historial de pesajes
+Peso por fecha
+Desliza por la curva para ver cada pesaje
+Progreso
+Mi objetivo
+Tu reto tiene una fecha de inicio y de fin, y un peso que alcanzar. El inicio lo usa para mostrar los días que quedan y tu progreso.
+Inicio
+Nombre
+Peso objetivo (kg)
+Días objetivo
+Quitar {}
+Nuevo hábito
+Mis hábitos
+Lo que quieres hacer cada semana, para marcar en el inicio. El número indica cuántos días de 7 te propones.
+volumen
+pérdida de grasa
+Calorías
+Sirve para calcular cuánto comer cada día para tu objetivo. Estos datos se quedan en tu cuenta.
+Altura (cm)
+Nacido en
+Sexo
+Hombre
+Mujer
+Objetivo
+Mantener mi peso
+Actividad fuera del gimnasio
+Baja, sentado casi todo el día
+Moderada, deporte 3 a 5 veces por semana
+Alta, me muevo mucho
+Gasto estimado {} kcal
+objetivo {} kcal ({})
+{} g de proteínas. {}
+Mi objetivo de kcal (opcional)
+Mis proteínas en g (opcional)
+Tu hora de despertar y tus horas de sueño dan la hora de acostarte que se ve en el inicio.
+Despertar
+Por defecto
+Claro
+Oscuro
+Apariencia
+Claro, oscuro o por defecto como tu teléfono.
+Tema
+Todo está guardado en tu cuenta. Puedes descargar una copia, por seguridad o para conservarla.
+Todo se guarda en este dispositivo: descarga una copia de vez en cuando.
+Descargar una copia completa
+Copia de seguridad
+{} entrenamientos, {} pesajes, {} comidas, {} fotos.{}
+Copiar mis datos
+Importar un archivo
+Tutorial y prueba
+Repite el recorrido, o vuelve a hacer el registro como si fueras nuevo, sin cambiar nada en tu cuenta.
+Ver el tutorial de nuevo
+Probar el registro
+Conectado: {}. Tus datos están guardados en tu cuenta.
+Modo de prueba, sin cuenta. Tus datos desaparecen si cierras sesión.
+Eliminar mi cuenta
+Mi cuenta
+Cerrar sesión
+permitido
+no permitido
+Tus fotos y textos de comidas se envían a Google cuando pides un análisis.
+Nada se envía a Google sin tu permiso.
+Retirar mi permiso
+Privacidad
+Lo que GoPeak guarda, por qué, y cómo borrarlo todo.
+Leer la página de privacidad
+Análisis con la IA de Google
+En la cama a las
+¿Enviar a la IA de Google?
+Para calcular una comida o escribir una ficha de ejercicio, GoPeak envía a
+la foto o el texto que das. Tu nombre, tu email y tu peso no se envían.
+Google puede usarlo para mejorar sus productos, y hay personas que pueden revisarlo. Evita fotos donde se vea a alguien o datos privados.
+Permitir
+Rechazar
+Si rechazas, puedes escribir tus comidas a mano. Puedes cambiar de idea en Ajustes.
+Saber más
+Tu cuenta, tus entrenamientos, tus comidas, tus pesajes, tus hábitos y tus fotos se borrarán para siempre, aquí y en tus otros dispositivos.
+No se podrán recuperar.
+Descargar primero una copia
+Eliminar definitivamente
+Escribe SUPPRIMER para confirmar
+Eliminando…
+La eliminación aún no está disponible
+No se pudieron borrar todas las fotos. Tu cuenta sigue existiendo, inténtalo de nuevo.
+La eliminación no ha funcionado. Comprueba tu conexión e inténtalo de nuevo.
+Cuenta eliminada
+Tus datos y tus fotos se han borrado.
+Volver al inicio
+Pesaje de hoy
+Eliminar este pesaje
+Peso en kg
+Peso en kilos
+{} [serie|series] de calentamiento
+En superserie con el siguiente
+Compartir en imagen
+{} [entrenamiento|entrenamientos]
+y {} km
+Segundos
+Minutos
+{} por entrenamiento
+{} entrenamientos
+Puntuación 4·6·máx (peso × reps máx.)
+Peso máximo por entrenamiento
+Método 4 lentas
+Diferencia entre discos (kg)
+Unilateral
+Sí (I/D)
+Proteínas {} g
+Carbohidratos {} g
+Grasas {} g
+Editar la comida
+Nueva comida
+Gramos de {}
+{} kcal / 100 g
+En favoritos
+Añadir a favoritos
+Eliminar esta comida
+Nombre de la comida
+Momento
+Añade un alimento: ej. 2 huevos
+Alimento que calcular
+Alimento
+Gramos
+Proteínas / 100 g
+Proteínas por 100 g
+Carbohidratos / 100 g
+Carbohidratos por 100 g
+Grasas / 100 g
+Grasas por 100 g
+Alimentos
+cantidad en gramos
+Buscar un producto (Open Food Facts)
+Escribir los valores a mano
+Antes / después
+{} días de diferencia
+Eliminar la más reciente
+Comprueba la duración y la distancia
+Marca al menos una serie (sin contar el calentamiento)
+Comprueba los pesos y las repeticiones
+Entrenamiento
+Entrenamiento modificado
+Entrenamiento terminado
+{} [serie|series]
+bravo
+{} kg
+Escribe el peso total, barra incluida.
+Peso total (kg)
+Barra
+Los discos de tu gimnasio
+Escribe un peso entre 0 y 600 kg.
+La barra ya pesa {} kg.
+En cada lado
+Solo la barra
+Con tus discos, lo más cercano por debajo es {}.
+duración
+de esfuerzo
+levantados
+series
+serie
+{} kg × {}
+Nuevo récord
+{} [ejercicio|ejercicios] más
+Compartir el entrenamiento
+nuevos récords
+Vista previa de la imagen de tu entrenamiento
+Una imagen para tu historia o para enviar. Tu peso y tus notas no aparecen.
+Preparando…
+Compartir la imagen
+Imagen no disponible
+Imagen descargada
+Tiempo que falta para 48 h de descanso por músculo. Es una referencia general, escucha también tus sensaciones.
+Descansados
+Recuperación desde tu último entrenamiento
+Chispa
+Llama rosa
+Llama violeta
+Llama azul
+Llama dorada
+Pon tus entrenamientos en el planning para encenderla
+Entrenamiento hecho, tu llama está encendida
+Día de descanso, tu llama sigue encendida
+Haz el entrenamiento de hoy para conservarla
+Se encenderá en tu próximo entrenamiento
+Haz el entrenamiento de hoy para encenderla
+{} [comodín|comodines]
+{} [día|días]
+{} días más para la siguiente
+Un comodín ha salvado tu llama
+{} [día|días] de llama
+Récord: {} [día|días]
+Cómo se enciende
+Haz el entrenamiento previsto en tu planning. Otro entrenamiento el mismo día también cuenta. Los días de descanso la mantienen encendida.
+Tus comodines: {} de 2
+Ganas uno cada 7 días de llama. Si te saltas un entrenamiento previsto, un comodín lo cubre solo. Sin comodín, la llama vuelve a cero.
+{} días seguidos
+{} de {} entrenamientos esta semana. Nuevo comienzo el lunes.
+Objetivo alcanzado: {} [entrenamiento|entrenamientos] esta semana
+seguir tu racha
+lograr esta semana
+{} [entrenamiento|entrenamientos] más para {}
+semanas logradas seguidas
+semana lograda
+Empieza tu racha
+y {} [récord|récords] más
+{} kg en {}. ¡Bravo!
+Has levantado un {} % más que la semana anterior.
+Objetivo de entrenamientos alcanzado, sigue así.
+{} % de tus hábitos cumplidos, bien hecho.
+Nada registrado esta semana.
+La semana no ha terminado, aún queda tiempo.
+Una semana más tranquila. La próxima empieza de cero.
+Resumen
+incluidos {} de cardio
+último pesaje
+sin pesaje
+proteínas al día
+sin comidas anotadas
+kcal al día
+Medias de {} [día|días] con comidas anotadas.
+Récords batidos
+[entrenamiento|entrenamientos]
+levantados{}
+de los hábitos cumplidos
+¡Vamos!
+Menos 15 segundos
+Más 15 segundos
+Parar el descanso
+No se ha enviado nada. Puedes escribir los valores a mano.
+Demasiadas peticiones, inténtalo en un momento
+El servicio de análisis está saturado, inténtalo en un minuto
+Respuesta de la IA ilegible, inténtalo de nuevo
+Cálculo automático no disponible, escribe los valores
+Cálculo imposible
+inténtalo de nuevo
+No he reconocido ningún alimento
+No he reconocido ningún alimento, añádelos a mano
+Análisis de foto no disponible, escribe los alimentos
+IA de comidas
+Análisis imposible
+Hidratación
+Objetivo de comida
+Creatina
+Estudiar
+Elevaciones frontales
+Curl de muñeca
+Correr en cinta
+Remo
+Escaladora
+Correr
+Saltar a la comba
+Jumping jacks
+Burpees
+Rodillas arriba
+Mountain climbers
+Estiramiento de cuádriceps
+Estiramiento de isquiotibiales
+Estiramiento de gemelos
+Estiramiento de glúteos
+Estiramiento de aductores
+Estiramiento del flexor de la cadera
+Estiramiento de pectorales
+Estiramiento de hombros
+Estiramiento de tríceps
+Estiramiento de espalda
+Estiramiento de abdominales
+¿Cómo te llamas?
+Para saludarte en el inicio.
+Tu nombre
+Eres…
+Cambia el cálculo de tus calorías.
+Un hombre
+Una mujer
+Podrás cambiarlo cuando quieras.
+Comer un poco más de lo que necesitas
+Mantenerte estable mientras progresas
+Comer un poco menos, conservar el músculo
+¿Cuánto mides?
+¿Y cuánto pesas?
+Tu peso de hoy, más o menos.
+¿Qué peso quieres alcanzar?
+¿En qué año naciste?
+año
+¿Tu día, fuera del gimnasio?
+Más bien sentado
+Oficina, clases, poca caminata
+Camino un poco
+Algunos trayectos a pie
+Me muevo mucho
+De pie o en movimiento
+¿Dónde entrenas?
+Servirá para proponerte programas adaptados.
+Con máquinas y pesos libres
+Con poco o ningún material
+Los dos
+Según el día
+¿Cuánto tiempo te das?
+Un reto corto e intenso
+El buen ritmo para ver cambios
+Una verdadera transformación
+¿Qué quieres seguir?
+Los marcarás cada día en el inicio.
+Otro hábito
+Añade otros hábitos
+¡Listo!
+Esto es lo que GoPeak te propone para empezar.
+Crear mi cuenta
+g de proteínas
+Suplementos
+Sin azúcar
+Sin picar entre horas
+Frutas y verduras
+Plancha
+Caminar 30 min
+Sin pantallas antes de dormir
+Lectura
+¡Listo, {}!
+ganar músculo
+perder grasa
+mantener tu peso
+Para {} empezando con {} kg. Todo se ajusta después en Ajustes.
+Unas preguntas y tu seguimiento está listo.
+¿Ya tienes cuenta? Iniciar sesión
+Conectado: {}
+Tu transformación, en un solo lugar.
+Envíalos a tu cuenta para tenerlos en todas partes.
+Enviar mis datos a mi cuenta
+Cambiar de cuenta
+¿Tienes un archivo de transferencia?
+Elegir el archivo
+Indica tu altura en cm
+Indica tu peso actual en kg
+{} / {} fotos
+Guardando en tu cuenta…
+Datos importados
+Importación interrumpida, inténtalo de nuevo
+{} / {} entrenamientos
+Cargando tus datos…
+No se pudo cargar
+No se pudieron cargar tus datos. No se ha cambiado nada: recarga la página en un momento.
+Inicia sesión
+Importando tus datos…
+Importar mis datos
+Modo de prueba: no se guarda nada.
+Salir
+Herramientas de prueba visibles
+Herramientas de prueba ocultas
+Archivo de datos no encontrado
+Prueba terminada: tu perfil no ha cambiado
+No se encontró nada en este dispositivo
+Permiso retirado
+Objetivos guardados
+Día perfecto
+Todos tus hábitos están marcados
+Ejercicio creado
+Entrenamiento eliminado
+Programa detenido: tus entrenamientos se quedan
+Confirmar la eliminación
+Termina primero el entrenamiento en curso
+Sigue
+Comida añadida
+Faltan nombre, gramos y kcal
+Preparando… (fotos incluidas)
+Guardado cancelado o rechazado
+Copia descargada
+Copia imposible
+Probando…
+Clave guardada en este dispositivo
+Clave retirada
+Escribe el nombre de un producto
+Buscando…
+{} kcal/100 g
+Ningún producto encontrado.
+Búsqueda imposible, inténtalo de nuevo.
+Añadido: 100 g, ajústalo
+Añadido a favoritos
+Quitado de favoritos
+Añade al menos un alimento
+Confirmar ({})
+fotos eliminadas
+Foto eliminada
+Confirmar
+Sueño guardado
+Borrado
+Datos copiados
+Copia rechazada
+Escribe un peso entre 20 y 300 kg
+Ningún ejercicio encontrado.
+Crear «{}»
+Este archivo no es una copia de GoPeak
+Enviando {} / {}…
+fotos añadidas
+Editar la foto
+Nueva foto
+Pose
+GoPeak, tu seguimiento de entrenamiento y comidas
+GoPeak reúne tus entrenamientos, tu alimentación y tu progreso en un solo lugar, en el gimnasio o en casa.
+Sigue un programa o crea tus entrenamientos. Anota tus pesos y repeticiones, con un temporizador de descanso y una ficha para los ejercicios.
+Añade una comida con una foto o unas palabras. GoPeak estima las calorías, las proteínas, los carbohidratos y las grasas, y puedes corregir.
+Mira cómo evolucionan tu peso, tus récords y tus fotos de progreso.
+Objetivos y hábitos
+Ganar músculo, mantenerte o perder peso: marca cada día tus hábitos, como el sueño o la hidratación.
+Para leer sin cuenta
+Programas de entrenamiento gratis
+Ejercicios explicados con dibujos
+Cálculo de calorías y proteínas
+Último paso: crea tu cuenta para guardar tus respuestas y tenerlas en todos tus dispositivos.
+Inicia sesión para recuperar tus datos.
+(8 caracteres mín.)
+Iniciar sesión
+Ya tengo una cuenta
+Crear una cuenta
+¿Has olvidado tu contraseña?
+Continuar con Apple
+Continuar con Google
+Con mi número de teléfono
+Email
+Contraseña
+Email o contraseña incorrectos.
+Ya existe una cuenta con este email.
+Confirma primero tu email (mira tu bandeja de entrada).
+Contraseña demasiado débil: 8 caracteres como mínimo.
+Demasiados intentos, prueba en unos minutos.
+No ha funcionado. Comprueba tu conexión e inténtalo de nuevo.
+Abriendo…
+Conexión cancelada o imposible. Inténtalo de nuevo.
+Tu número de teléfono (con prefijo del país)
+Enviando el código por SMS…
+Código recibido por SMS
+Código incorrecto o caducado.
+Escribe tu email arriba.
+Si esta cuenta existe, te hemos enviado un enlace por email.
+Rellena el email y la contraseña.
+Contraseña demasiado corta: 8 caracteres como mínimo.
+Creando la cuenta…
+Conectando…
+Cuenta creada. Abre el email de confirmación y vuelve para iniciar sesión.
+Elige tu nueva contraseña (8 caracteres como mínimo)
+No se pudo cambiar la contraseña.
+Contraseña cambiada.
+día
+días
+semana
+kg
+Espalda
+Piernas
+Rosa
+izquierda
+Máquina
+Antebrazos
+Parte inferior
+Parte superior
+prot.
+{} días/semana
+{} kcal
+y
+Idioma
+El idioma de todo el sitio. Las páginas de artículos siguen en francés.
+{} al día
+Semana
+Curl concentrado
+Cuádriceps, gemelos, glúteos, isquiotibiales
+Empieza caminando de 3 a 5 minutos y luego acelera poco a poco.
+Apoya el pie debajo de ti, no muy adelante, con pasos cortos y rápidos.
+Mantén el tronco recto y los hombros relajados.
+Agarrarse a las barras.
+Bajar de la cinta antes de que se pare.
+Apoya el pie debajo de ti, no muy adelante.
+Gemelos, glúteos, isquiotibiales, cuádriceps
+Camina lo bastante rápido para respirar más fuerte, pero pudiendo hablar.
+Apoya el pie del talón a los dedos.
+Mueve los brazos, codos doblados.
+Dar pasos demasiado largos.
+Mirarse los pies.
+Glúteos, gemelos, isquiotibiales, cuádriceps
+En la cinta, pon una inclinación del 5 al 12 % y una velocidad con la que aún puedas hablar.
+Empuja el suelo hacia atrás con el talón y luego con la parte delantera del pie.
+Mueve los brazos e inclínate apenas hacia delante.
+Colgarse de las barras: la inclinación ya no sirve.
+Poner la inclinación al máximo desde el principio.
+Cuádriceps, glúteos, isquiotibiales, espalda
+Pies bien planos en los pedales, tronco recto.
+Empuja con las piernas y tira de las asas al mismo tiempo.
+Mantén un ritmo regular y luego aumenta la resistencia.
+Inclinarse sobre la máquina.
+Dejar que la inercia haga el trabajo.
+Cuádriceps, glúteos, isquiotibiales, gemelos
+Ajusta el sillín a la altura de la cadera: pierna casi recta abajo.
+Pedalea redondo, con una resistencia que notes.
+Mantén la espalda larga y los hombros bajos.
+Sillín demasiado bajo: fuerza las rodillas.
+Resistencia a cero.
+Ajusta el sillín a la altura de la cadera.
+Mantén siempre algo de resistencia.
+Alterna tramos rápidos y tramos más duros.
+Sillín demasiado bajo.
+Pedalear en vacío.
+Espalda, cuádriceps, glúteos, bíceps
+Empuja primero con las piernas, brazos estirados.
+Cuando las piernas estén casi rectas, abre el tronco y tira del asa hacia las costillas bajas.
+Vuelve en orden inverso: brazos, tronco, piernas.
+Tirar primero con los brazos.
+Redondear la espalda.
+Abre el tronco y tira del asa hacia las costillas bajas.
+Vuelve en orden inverso.
+Glúteos, cuádriceps, isquiotibiales, gemelos
+Apoya todo el pie en el escalón.
+Empuja con el talón para subir, tronco casi recto.
+Mantén un ritmo que puedas aguantar varios minutos.
+Apoyar todo el peso en las barras.
+Subir solo de puntillas.
+Apoya todo el pie en el pedal.
+Empuja con el talón, tronco casi recto.
+Mantén un ritmo regular.
+Apoyarse en las barras.
+Hacer movimientos muy pequeños.
+Gemelos, cuádriceps, antebrazos
+Codos cerca del cuerpo, gira la cuerda con las muñecas.
+Salta bajo, 2 a 3 cm, sobre la parte delantera de los pies.
+Haz tandas de 30 segundos a 1 minuto, con pausas.
+Saltar demasiado alto.
+Caer con las piernas rígidas.
+Hombros, glúteos, gemelos
+De pie, pies juntos, brazos a los lados.
+Salta abriendo los pies y sube los brazos por encima de la cabeza.
+Vuelve saltando, rodillas blandas.
+Caer con fuerza sobre los talones.
+Subir los brazos a medias.
+Cuádriceps, pectorales, tríceps, abdominales
+Agáchate, apoya las manos y lanza los pies atrás.
+Haz una flexión, cuerpo recto.
+Trae los pies y salta con los brazos arriba.
+Hundir la espalda en la plancha.
+Ir tan rápido que la flexión deja de serlo.
+Cuádriceps, abdominales, gemelos
+Corre en el sitio subiendo las rodillas a la altura de la cadera.
+Quédate en la parte delantera de los pies, tronco recto.
+Marca el ritmo con los brazos.
+Inclinarse hacia atrás.
+Subir poco las rodillas.
+Abdominales, hombros, cuádriceps
+En posición de flexión, brazos rectos, manos bajo los hombros.
+Lleva una rodilla al pecho y luego la otra, rápido.
+Mantén la cadera baja.
+Glúteos en alto.
+Manos demasiado adelante.
+Espalda, hombros, abdominales
+Empieza con unos largos lentos.
+Alarga cada brazada en lugar de acelerar los brazos.
+Suelta el aire en el agua, inspira de lado.
+Aguantar la respiración.
+Salir demasiado rápido.
+Empieza suave: debes poder hablar mientras corres.
+Da pasos cortos y rápidos, con el pie debajo de ti.
+Mantén los hombros relajados y los brazos cerca del cuerpo.
+Aumentar la distancia de golpe.
+Mantén los hombros relajados.
+De pie, agárrate el tobillo por detrás. Apóyate en una pared si pierdes el equilibrio.
+Mantén las rodillas juntas y lleva el talón al glúteo.
+Aprieta el glúteo, aguanta 30 segundos y cambia de pierna.
+Arquear la zona lumbar.
+Separar la rodilla hacia un lado.
+Isquiotibiales, gemelos, zona lumbar
+De pie, pies juntos, inclínate desde la cadera.
+Deja caer los brazos y la cabeza, sin forzar.
+Suelta el aire despacio y aguanta 30 segundos.
+Dar tirones.
+Forzar las rodillas: dóblalas un poco si tira demasiado.
+Manos contra una pared, una pierna muy atrás.
+Mantén la pierna de atrás recta y el talón en el suelo.
+Acerca la pelvis a la pared, aguanta 30 segundos y cambia.
+Levantar el talón.
+Girar el pie de atrás hacia fuera.
+Pectorales, hombros delanteros, bíceps
+En el marco de una puerta, antebrazos apoyados a cada lado.
+Da un paso adelante y deja que el pecho se abra.
+Aguanta 30 segundos respirando despacio.
+Arquear la espalda.
+Forzar si te duele el hombro.
+Hombros, parte alta de la espalda
+Pasa un brazo recto por delante del pecho.
+Con el otro brazo, acércalo hacia ti.
+Mantén el hombro bajo, aguanta 30 segundos y cambia.
+Subir el hombro hacia la oreja.
+Apretar en el codo.
+Tríceps, dorsales
+Sube un brazo y dobla el codo: la mano baja por la espalda.
+Con la otra mano, empuja suavemente el codo hacia atrás.
+Aguanta 30 segundos y cambia.
+Inclinar la cabeza hacia delante.
+Hundir la espalda.
+Dorsales, zona lumbar, hombros
+De rodillas, siéntate sobre los talones.
+Inclínate y lleva las manos lo más lejos posible.
+Deja que la espalda se relaje y aguanta de 30 a 60 segundos.
+Separar los glúteos de los talones.
+Cuádriceps, glúteos
+Una rodilla en el suelo, el otro pie muy adelante.
+Aprieta el glúteo de la pierna de atrás y adelanta la pelvis.
+Mantén el tronco recto, aguanta 30 segundos y cambia.
+Arquearse en lugar de adelantar la pelvis.
+Poner la rodilla delantera muy por delante del pie.
+Glúteos, zona lumbar
+Boca arriba, agárrate las piernas y lleva las rodillas al pecho.
+Mantén la cabeza y los hombros en el suelo.
+Suelta el aire y aguanta 30 segundos.
+Levantar la cabeza.
+Tirar a sacudidas.
+Sentado, plantas de los pies juntas.
+Sujétate los pies y deja que las rodillas bajen.
+Inclínate un poco, espalda larga, y aguanta 30 segundos.
+Apretar fuerte sobre las rodillas.
+Abdominales, pectorales
+Boca abajo, manos en el suelo junto a los hombros.
+Empuja suavemente con las manos para subir el pecho.
+Mantén la pelvis cerca del suelo y aguanta de 20 a 30 segundos.
+Forzar la zona lumbar: sube menos.
+Meter la cabeza entre los hombros.
+Pectorales, hombros delanteros, tríceps
+Manos sobre un apoyo estable y elevado (banco, mesa sólida), cuerpo bien recto.
+Baja el pecho hacia el apoyo, codos a 45°.
+Empuja manteniendo el cuerpo firme.
+Apoyo que se mueve.
+Espalda hundida o glúteos en alto.
+Antebrazos
+Sentado, antebrazos sobre los muslos o un banco, muñecas en el aire.
+Sube el peso doblando solo las muñecas.
+Baja despacio.
+Peso demasiado alto.
+Levantar los antebrazos.
+Sentado, espalda apoyada, asas en las manos.
+Enrolla el tronco hacia delante soltando el aire.
+Vuelve despacio sin relajar los abdominales.
+Tirar con los brazos.
+Sentado, brazos planos sobre el apoyo.
+Sube el peso contrayendo los bíceps.
+Baja despacio, casi hasta estirar los brazos.
+Levantar los brazos del apoyo.
+Dejar caer el peso abajo.
+Tríceps, hombros delanteros
+Manos en el borde de una silla estable, glúteos justo delante, pies en el suelo.
+Dobla los codos hacia atrás para bajar, espalda cerca de la silla.
+Sube empujando con las manos.
+Silla que resbala: apóyala contra una pared.
+Bajar demasiado o encoger los hombros.
+Brazos arriba, codos cerca de la cabeza, peso detrás de la nuca.
+Estira los brazos hacia arriba sin mover los codos.
+Baja despacio detrás de la cabeza.
+Codos que se abren.
+Sentado o de pie, mancuerna sujeta con las dos manos sobre la cabeza.
+Dobla los codos para bajar la mancuerna detrás de la cabeza.
+Estira los brazos para subir.
+Hombros, tríceps
+Sentado, espalda recta contra el respaldo, mancuernas a la altura de las orejas.
+Empuja por encima de la cabeza sin chocar las mancuernas.
+Baja despacio hasta las orejas.
+Bajar demasiado poco.
+Parte trasera de los hombros, parte alta de la espalda
+Sentado frente a la máquina, pecho contra el respaldo, brazos rectos delante.
+Abre los brazos hacia atrás juntando los omóplatos.
+Vuelve despacio hacia delante.
+Encoger los hombros.
+Coger impulso con el tronco.
+remo sentado
+Espalda (centro), bíceps
+Sentado, pies apoyados, espalda recta, brazos estirados.
+Tira del asa hacia el vientre juntando los omóplatos.
+Vuelve despacio sin redondear la espalda.
+Balancearse adelante y atrás.
+Tumbado en un banco, barra sobre la frente, brazos rectos.
+Dobla los codos para bajar la barra hacia la frente, codos fijos.
+Mover los hombros durante el movimiento.
+Glúteos, isquiotibiales
+Parte alta de la espalda contra un banco, barra sobre la cadera, pies planos.
+Sube la cadera hasta alinear hombros, cadera y rodillas.
+Aprieta los glúteos arriba y baja despacio.
+Arquear la zona lumbar arriba.
+Pies demasiado lejos o demasiado cerca de los glúteos.
+Pectoral superior, hombros delanteros, tríceps
+Banco inclinado a 30-45°, omóplatos juntos y pegados al banco.
+Baja la barra o las mancuernas hacia la parte alta del pecho.
+Empuja hacia arriba sin bloquear los codos.
+Banco demasiado inclinado: se convierte en un ejercicio de hombros.
+Levantar los glúteos del banco.
+Banco inclinado a 30-45°, mancuernas sobre los hombros.
+Baja despacio, codos a 45° del tronco.
+Empuja acercando un poco las mancuernas arriba.
+Banco demasiado inclinado.
+Bajar demasiado rápido sin control.
+Banco inclinado a 30-45°, omóplatos juntos.
+Baja el peso hacia la parte alta del pecho.
+Tumbado, omóplatos juntos, pies bien planos.
+Baja la barra al centro del pecho, codos a 45°.
+Empuja hacia arriba con la espalda ligeramente arqueada.
+Rebotar la barra en el pecho.
+Codos demasiado abiertos (90°), malo para los hombros.
+Pectorales, tríceps
+Tumbado en el suelo, mancuernas sobre el pecho.
+Baja hasta que los codos toquen el suelo.
+Empuja hacia arriba con control.
+Dejar caer los codos al suelo.
+Arquear mucho la espalda.
+Sentado en la máquina, brazos ligeramente doblados.
+Lleva los brazos delante de ti apretando los pectorales.
+Vuelve despacio notando el estiramiento.
+Empujar con los brazos en lugar de apretar.
+Ir demasiado atrás.
+Brazos ligeramente doblados, tronco estable.
+Abre los brazos en arco hasta notar el estiramiento.
+Cierra apretando los pectorales.
+Doblar y estirar los codos (se convierte en un press).
+Pectoral inferior, tríceps
+Brazos rectos, tronco un poco inclinado hacia delante.
+Baja hasta tener los codos a 90°.
+Sube empujando fuerte.
+Bajar demasiado: malo para los hombros.
+Balancear las piernas.
+Tríceps, pectorales
+Manos juntas bajo el pecho, índices y pulgares tocándose.
+Baja con el cuerpo firme.
+Empuja con los codos cerca del cuerpo.
+Glúteos en alto o espalda hundida.
+Recorrido demasiado corto.
+Manos un poco más abiertas que los hombros, cuerpo bien recto.
+Baja el pecho cerca del suelo, codos a 45°.
+Bajar solo la mitad.
+De pie o sentado, barra a la altura de las clavículas.
+Empuja por encima de la cabeza apretando los abdominales.
+Baja despacio hasta las clavículas.
+Arquear mucho la zona lumbar.
+Empujar la barra delante de la cara en lugar de por encima.
+Sentado, espalda recta, mancuernas a la altura de las orejas.
+Hombros delanteros
+De pie, mancuernas o polea delante de los muslos.
+Sube con los brazos casi rectos hasta la altura de los hombros.
+Balancearse para subir.
+Subir por encima de los hombros.
+Hombros (parte lateral)
+De pie, codos ligeramente doblados.
+Sube los brazos a los lados hasta la altura de los hombros.
+Baja despacio, sin dejar caer.
+Encoger los hombros (trapecios).
+Espalda (dorsal ancho), bíceps
+Manos un poco más abiertas que los hombros, brazos estirados.
+Tira llevando el pecho hacia la barra, omóplatos juntos.
+Baja del todo con control.
+Medias repeticiones.
+Balancearse.
+Sentado, muslos sujetos, brazos estirados.
+Tira de la barra hacia la parte alta del pecho, tronco un poco inclinado.
+Vuelve despacio hasta estirar los brazos.
+Tirar detrás de la nuca.
+Inclinarse demasiado hacia atrás.
+Espalda, bíceps
+Tumbado bajo una mesa sólida, manos en el borde.
+Tira del pecho hacia la mesa, cuerpo firme.
+Baja con control.
+Cadera que cae.
+Mesa poco sólida: compruébala antes.
+Espalda (centro, dorsal ancho), bíceps
+Tronco inclinado, espalda bien recta, rodillas dobladas.
+Tira hacia el bajo vientre juntando los omóplatos.
+Espalda redondeada.
+Levantarse para hacer trampa.
+Sentado, espalda recta, brazos estirados.
+Balancearse hacia delante y hacia atrás.
+Espalda recta, tronco estable.
+Tira juntando los omóplatos.
+Vuelve despacio.
+Tirar solo con los brazos.
+Dorsal ancho, pectorales
+Tumbado, mancuerna o barra sobre el pecho, brazos casi rectos.
+Baja detrás de la cabeza en arco.
+Vuelve encima del pecho.
+Doblar mucho los codos.
+Bajar demasiado lejos.
+Isquiotibiales, glúteos, zona lumbar
+De pie, peso delante de los muslos, rodillas ligeramente dobladas.
+Baja llevando los glúteos atrás, espalda recta.
+Sube apretando los glúteos.
+Doblar demasiado las rodillas (se convierte en sentadilla).
+Espalda, glúteos, isquiotibiales
+Barra sobre el centro de los pies, espalda recta.
+Empuja el suelo y levántate con la barra pegada a las piernas.
+Espalda redondeada: peligro.
+Barra lejos del cuerpo.
+Zona lumbar, glúteos
+Boca abajo, brazos delante.
+Levanta brazos y piernas a la vez, mirada al suelo.
+Aguanta 1 a 2 segundos y baja.
+Levantar la cabeza hacia arriba.
+Ir demasiado rápido.
+Antebrazos apoyados, muñecas en el aire.
+Sube el peso con las muñecas.
+Usar los brazos.
+Bíceps, antebrazos
+De pie, mancuernas en agarre neutro (pulgares arriba).
+Sube con los codos pegados al cuerpo.
+Balancear el tronco.
+Separar los codos.
+Máquina ajustada, rodillas en línea con el eje.
+Lleva los talones hacia los glúteos.
+Levantar la cadera.
+De pie, codos pegados al cuerpo.
+Baja despacio hasta estirar los brazos.
+No bajar del todo.
+Codos fijos cerca del cuerpo.
+Estira los brazos del todo.
+Codos que se mueven.
+Inclinar el tronco para hacer trampa.
+Pie de atrás apoyado en un banco o una silla.
+Baja la rodilla de atrás hacia el suelo, tronco recto.
+Sube empujando con el pie delantero.
+Rodilla delantera que se va hacia dentro.
+Pie delantero demasiado cerca del banco.
+Mancuerna contra el pecho, pies a la anchura de los hombros.
+Baja entre las rodillas, espalda recta.
+Sube empujando con los talones.
+Talones que se levantan.
+Pies a la anchura de los hombros, puntas un poco abiertas.
+Baja los glúteos hacia atrás, muslos al menos paralelos al suelo.
+Rodillas que se van hacia dentro.
+Espalda redondeada o talones que se levantan.
+Espalda bien pegada al respaldo, pies a la anchura de los hombros.
+Baja hasta tener las rodillas a 90°.
+Empuja sin bloquear las rodillas.
+Zona lumbar que se despega.
+Bloquear las rodillas arriba.
+Sentado, rodillas alineadas con el eje de la máquina.
+Estira las piernas del todo.
+Paso grande hacia delante, tronco recto.
+Baja la rodilla de atrás cerca del suelo.
+Empuja con el pie delantero para subir.
+Rodilla delantera que pasa mucho los dedos del pie.
+Tronco inclinado hacia delante.
+Boca arriba, pies planos, rodillas dobladas.
+Sube la pelvis apretando los glúteos.
+Aguanta 1 segundo y baja.
+Empujar con los dedos de los pies.
+Aductores (interior de los muslos)
+Sentado, espalda pegada al respaldo.
+Junta las piernas.
+Glúteos (glúteo medio)
+Separa las piernas.
+Inclinarse hacia delante.
+De pie, parte delantera del pie en un escalón.
+Sube de puntillas lo más alto posible.
+Baja los talones por debajo del escalón.
+Rebotar abajo.
+Abdominales, todo el tronco
+Sobre los antebrazos y las puntas de los pies.
+Cuerpo bien recto de la cabeza a los talones, abdominales y glúteos apretados.
+Respira con calma y aguanta.
+Glúteos demasiado altos o cadera que cae.
+Bloquear la respiración.
+Abdominales (inferiores)
+Colgado o tumbado, piernas rectas.
+Sube las piernas enrollando la pelvis.
+Oblicuos
+Tronco estable, abdominales apretados.
+Gira o inclina el tronco hacia un lado.
+Vuelve despacio y cambia de lado.
+Tirar con el cuello.
+Tumbado, rodillas dobladas, manos cerca de las sienes.
+Enrolla la parte alta de la espalda soltando el aire.
+Tirar del cuello.
+Despegar la zona lumbar.
+Pies a la anchura de los hombros.
+Baja los glúteos hacia atrás.
+Rodillas hacia dentro.
+Espalda recta, pecho fuera.
+comida
+Nuevo
+Inferior A
+Inferior B
+Inferior C
+hora
+opcional
+No
+Sí
+Animación 3D del movimiento
+Movimiento
+Vista libre
+Acercar
+Alejar
+Pausar
+Reanudar
+Ver el movimiento
+La distancia es opcional.
+segundos
+Añadir un
+kcal por 100 g
+{} récords nuevos esta semana
+Fin
+Nombre
+{} min y {} km
+minutos
+Foto
+comodines
+auto
