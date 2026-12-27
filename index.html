@@ -27,15 +27,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased;min-height:100vh}
-#bgx{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(40px)}
-#bgx i{position:absolute;border-radius:50%;opacity:.85;animation:fl 26s ease-in-out infinite alternate}
-#bgx i:nth-child(1){width:55vmax;height:55vmax;left:5%;top:0;background:radial-gradient(circle,var(--b1),transparent 65%)}
-#bgx i:nth-child(2){width:45vmax;height:45vmax;right:0;top:30%;background:radial-gradient(circle,var(--b2),transparent 65%);animation-duration:32s;animation-delay:-8s}
-#bgx i:nth-child(3){width:50vmax;height:50vmax;left:20%;bottom:-5%;background:radial-gradient(circle,var(--b3),transparent 65%);animation-duration:38s;animation-delay:-15s}
-#bgx b{position:absolute;inset:0;background:repeating-radial-gradient(circle at 30% 20%,transparent 0 22px,light-dark(rgba(255,255,255,.18),rgba(255,160,90,.05)) 24px,transparent 30px);mix-blend-mode:overlay;animation:wv 18s linear infinite}
-@keyframes fl{to{transform:translate(12vw,-10vh) scale(1.15)}}
-@keyframes wv{to{transform:translate(-30px,40px) scale(1.04)}}
-@media(prefers-reduced-motion:reduce){#bgx i,#bgx b{animation:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .card,.pill,.chip,.seg,.btn,#sh>div{position:relative}
 /* Liquid glass : 1 réfraction, 2 bord (rim), 3 reflet */
 .g{isolation:isolate;background:light-dark(rgba(255,255,255,.16),rgba(255,255,255,.035));-webkit-backdrop-filter:blur(5px) saturate(185%) brightness(1.05);backdrop-filter:blur(5px) saturate(185%) brightness(1.05);
@@ -214,7 +206,6 @@ svg.i{width:22px;height:22px;fill:currentColor;stroke:none}
 ol.steps{margin:8px 0 0;padding-left:20px;font-size:15px;display:grid;gap:4px}
 /* ---------- Style sobre (21/12) : fond uni, cartes plates, orange seulement en accent. Le verre reste sur la barre d'onglets. ---------- */
 :root{--bg:light-dark(#f3f1ee,#0e0d0c);--sf:light-dark(#ffffff,#1a1817);--sf2:light-dark(#e9e5e0,#272321);--ln:light-dark(#e3dfda,#2e2a27);--mu:light-dark(#6f665f,#a39a92);--ink:light-dark(#191512,#f4f0ec)}
-#bgx{display:none}
 .card.g,.pill.g,.chip.g,.seg.g,.st.g,#sh>div.g{background:var(--sf);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:1px solid var(--ln)}
 .card.g::before,.card.g::after,.pill.g::before,.pill.g::after,.chip.g::before,.chip.g::after,.seg.g::before,.seg.g::after,.st.g::before,.st.g::after,#sh>div.g::before,#sh>div.g::after,.btn::before{display:none}
 .card{border-radius:18px;padding:18px}
@@ -288,6 +279,52 @@ h1{font-weight:700}
 .btn:active,.pill:active,.chip:active,.qz-o:active,[data-a="exo"]:active,[data-a="tpled"]:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){#app.enter *{animation:none!important}.btn:active,.pill:active,.chip:active,.qz-o:active{transform:none}}
 .bmap{display:flex;justify-content:center;gap:28px;margin:2px 0 12px}.bmap figure{margin:0;text-align:center}.bmap svg{height:210px;display:block}.bmap figcaption{font-size:12px;color:var(--mu);margin-top:4px}
+/* ---------- Verre partout (27/12) : une photo fixe, des panneaux de verre par-dessus, comme la fiche repas ---------- */
+:root{color-scheme:dark;--bg:light-dark(#efece9,#0c0c0d);--ink:light-dark(#111,#fff);--mu:light-dark(rgba(0,0,0,.66),rgba(255,255,255,.76));--ln:light-dark(rgba(0,0,0,.13),rgba(255,255,255,.17));--sf:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.12));--sf2:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.12));--ac3:var(--ink);--bad:light-dark(#c4271d,#ff8a80);--ac:light-dark(#d92a20,#ff5a4f);
+--vb:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.07) 45%,rgba(255,255,255,.12));--fo:linear-gradient(rgba(0,0,0,.3),transparent 20%,rgba(0,0,0,.1) 45%,rgba(0,0,0,.28));--bt:linear-gradient(145deg,rgba(255,255,255,.97),rgba(255,255,255,.86))}
+#fond{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:0;pointer-events:none;overflow:hidden;background:#0c0c0d}
+#fond>i{position:absolute;inset:0;opacity:0;transition:opacity .45s;background-size:cover;background-position:50% 0}
+.f-home{background-image:url(fonds/barre.jpg)}.f-muscu{background-image:url(fonds/halteres.jpg)}.f-repas{background-image:url(fonds/repas.jpg)}.f-corps{background-image:url(fonds/kettlebell.jpg)}
+body:not([data-fond]) .f-home,[data-fond=home] .f-home,[data-fond=muscu] .f-muscu,[data-fond=repas] .f-repas,[data-fond=corps] .f-corps{opacity:1!important}
+[data-fond=repas] #fond::after{background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.2) 40%,rgba(0,0,0,.3))}[data-theme=light] [data-fond=repas] #fond::after{background:var(--fo)}
+#app>.row .pill,#app>.grid2>.pill,#app>.row>input,#app>.col>input,.dja .pill,.lgd select{-webkit-backdrop-filter:blur(14px) saturate(150%) brightness(var(--br));backdrop-filter:blur(14px) saturate(150%) brightness(var(--br));background-color:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.14))}
+#fond .mgp{position:absolute!important;inset:0;height:100%;margin:0}
+#fond::after{content:"";position:absolute;inset:0;background:var(--fo)}
+.card.g,.seg.g,.st.g,.timer.g,.tu-c,#aiq>div{border:0;background:var(--vb);
+-webkit-backdrop-filter:blur(16px) saturate(155%) brightness(var(--br));backdrop-filter:blur(16px) saturate(155%) brightness(var(--br));box-shadow:var(--vs)}
+:root{--br:.7;--vs:inset 0 1px 0 rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.16),inset -1px 0 0 rgba(255,255,255,.1),inset 0 10px 22px -14px rgba(255,255,255,.55),inset 0 -12px 22px -16px rgba(255,255,255,.3),0 14px 34px -14px rgba(0,0,0,.6)}
+:root[data-theme=light]{--vb:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.46) 45%,rgba(255,255,255,.6));--fo:linear-gradient(rgba(244,241,238,.5),rgba(244,241,238,.82) 55%);--bt:#111;--br:1.12;--vs:inset 0 1px 0 #fff,inset 1px 0 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.6),inset 0 12px 24px -14px #fff,0 14px 34px -16px rgba(60,30,20,.35)}
+.card{border-radius:26px}
+#app.air>h1:first-child{margin-top:15dvh}#app.air>.hero{margin-top:19dvh!important}
+#app>h1{font-size:44px;letter-spacing:-.04em}#app>.hero h1{font-size:40px;letter-spacing:-.045em;font-weight:650}
+html:not([data-theme=light]) #app>h1,html:not([data-theme=light]) .hero{text-shadow:0 2px 22px rgba(0,0,0,.45)}
+.big{font-size:60px;font-weight:600;letter-spacing:-.055em;font-variant-numeric:tabular-nums}.big .mu{letter-spacing:0}
+.btn{background:var(--bt);color:light-dark(#fff,#111);border-radius:99px;font-weight:650;box-shadow:inset 0 1px 0 #fff,0 10px 26px -12px rgba(0,0,0,.6)}
+:root[data-theme=light] .btn{box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
+.pill,.chip{border-radius:99px}.pill.g,.chip.g,.tg,.chips span,.qz-pm,.qz-back{border:0;color:var(--ink);background:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.15));box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.1)}
+.tg.on{color:var(--ink);background:light-dark(rgba(0,0,0,.16),rgba(255,255,255,.32))}
+.pill.dng,.dng{color:var(--bad)}
+.seg.g{border-radius:99px;padding:4px}.seg button{border-radius:99px;color:var(--ink)}.seg button.on{background:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.27));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 12px -6px rgba(0,0,0,.5)}
+input,select,textarea{border-radius:16px;background-color:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.12));border-color:light-dark(rgba(0,0,0,.1),rgba(255,255,255,.16))}input::placeholder,textarea::placeholder{color:var(--mu);opacity:1}select option{background:light-dark(#fff,#1c1c1e);color:light-dark(#111,#fff)}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px light-dark(rgba(0,0,0,.12),rgba(255,255,255,.22))}
+.tag{border-radius:99px;background:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.18));color:var(--ink);padding:4px 10px}.lnk{color:var(--ink)}
+.bar,.mt,.vt{background:light-dark(rgba(0,0,0,.1),rgba(255,255,255,.2))}.dt{border-color:light-dark(rgba(0,0,0,.22),rgba(255,255,255,.34))}.dt.t{border-color:var(--ink)}.dt.on{background:var(--ink);color:light-dark(#fff,#111);border-color:transparent}.wk .hd.t{color:var(--ink)}
+.ck{border-color:light-dark(rgba(0,0,0,.22),rgba(255,255,255,.4))}.ck.on{background:var(--ink);color:light-dark(#fff,#111)}
+.hint{background:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.14));color:var(--ink)}
+.exf,.ser,.bil>div,.qz-o,.qz-h,.qz-chip,.tu-res,.tu-sum div,.qz-sum>div{border-radius:20px}
+.qz-chip{border-radius:99px}.qz-o.on,.qz-h.on,.qz-chip.on{border-color:var(--ink);background:light-dark(rgba(0,0,0,.1),rgba(255,255,255,.24))}.qz-sum>div,.tu-res{background:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.15))}.qz-bar i,.tu-dots i.on{background:var(--ink)}.qz-r{accent-color:var(--ink)}
+.ord{background:none}.ord.dr{background:light-dark(#fff,#4a4644)}
+#sh>div.g:not(.mg){border:0;border-radius:32px 32px 0 0;background:light-dark(rgba(246,243,241,.8),rgba(30,27,26,.62));-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 14px 26px -18px rgba(255,255,255,.5),0 -20px 50px -20px rgba(0,0,0,.6)}
+#sh .grab{background:light-dark(rgba(0,0,0,.2),rgba(255,255,255,.4))}
+.tu-c,#aiq>div{background:light-dark(rgba(250,248,246,.9),rgba(38,34,33,.82));-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%)}.tu-ar{background:light-dark(#faf8f6,#2b2726)}
+.st.g,.timer.g{-webkit-backdrop-filter:blur(22px) saturate(160%) brightness(var(--br));backdrop-filter:blur(22px) saturate(160%) brightness(var(--br))}
+.timer.g::before,.timer.g::after,nav.g::before{display:none}
+@media (max-width:999px){nav.g,.refr nav.g{background:var(--vb);box-shadow:var(--vs);-webkit-backdrop-filter:blur(14px) saturate(165%) brightness(var(--br));backdrop-filter:blur(14px) saturate(165%) brightness(var(--br))}}
+@media (hover:hover){.refr .card.g,.refr .seg.g{-webkit-backdrop-filter:url(#lgc) blur(10px) saturate(155%) brightness(var(--br));backdrop-filter:url(#lgc) blur(10px) saturate(155%) brightness(var(--br))}}
+@media (min-width:1000px){.f-home{background-image:url(fonds/barre-l.jpg)}.f-muscu{background-image:url(fonds/halteres-l.jpg)}.f-corps{background-image:url(fonds/kettlebell-l.jpg)}.f-repas{background-image:url(fonds/repas-l.jpg)}#fond>i{background-position:50% 30%}
+#app.air>h1:first-child{margin-top:6dvh}#app.air>.hero{margin-top:8dvh!important}
+nav,nav.press{background:light-dark(rgba(255,255,255,.55),rgba(20,18,18,.45));-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);border-right:1px solid var(--ln)}#sh>div.g:not(.mg){border-radius:32px}#sh>div.mg{border-radius:32px;height:88vh;max-height:88vh}}
+@media(prefers-reduced-transparency:reduce){.card.g,.seg.g,nav.g,.st.g,.timer.g,#sh>div.g:not(.mg){background:light-dark(#fff,#232325)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 /* fiche repas en verre liquide sur la photo */
 #sh>div.mg{padding:0;border:0;border-radius:0;height:100dvh;max-height:none;background:#0c0c0d;color:#fff;color-scheme:dark;overscroll-behavior:contain;scrollbar-width:none}
 .mg .grab{display:none}
@@ -318,7 +355,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.2)
 </style>
 </head>
 <body>
-<div id="bgx" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+<div id="fond" aria-hidden="true"><i class="f-home"></i><i class="f-muscu"></i><i class="f-repas"></i><i class="f-corps"></i></div>
 <main id="app"><p class="gate mu">Chargement de GoPeak…</p></main>
 <nav class="g" id="nav" hidden></nav>
 <div id="tm"></div>
@@ -395,7 +432,15 @@ let dT=0;const saveDraft=()=>{clearTimeout(dT);dT=setTimeout(()=>put(col.doc('dr
 let fT=0;function flash(t,bad){const e=$('#st');e.textContent=t;e.style.color=bad?'var(--bad)':'';e.classList.add('on');clearTimeout(fT);fT=setTimeout(()=>e.classList.remove('on'),bad?4000:1200)}
 
 /* ---------- theme ---------- */
-function theme(){const t=S?.core?.prefs?.theme||'auto';if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=t}
+function theme(){if(S?.core?.prefs?.theme==='light')document.documentElement.dataset.theme='light';else document.documentElement.removeAttribute('data-theme')}
+/* photo derrière le verre : une par onglet ; dans Alimentation, la dernière photo de repas s'il y en a une */
+let fdU='';
+function fond(){
+  const k=mode==='ok'&&!qzTest?({muscu:'muscu',repas:'repas',corps:'corps'}[tab]||'home'):'home';document.body.dataset.fond=k;
+  if(k!=='repas')return;
+  const m=[...S.meals].filter(x=>x.photoAsset).sort(byDate).at(-1),u=m?bu(m.photoAsset):'';if(u===fdU)return;fdU=u;
+  $('#fond .f-repas').innerHTML=u?`<div class="mgp"><img class="fl" src="${u}" alt=""><img class="nt" src="${u}" alt=""></div>`:'';
+}
 
 /* ---------- model helpers ---------- */
 const exById=id=>S.core.exercises.find(x=>x.id===id);
@@ -1330,14 +1375,14 @@ function profilV(){
    calories:()=>`<section class="card g col"><h2>Calories</h2><p class="mu sm">Sert à calculer combien manger chaque jour pour ton objectif. Ces infos restent dans ton compte.</p><div class="grid2"><label class="f">Taille (cm)<input data-c="profile.height" data-n="1" inputmode="numeric" value="${esc(p.height)}"></label><label class="f">Né en<input type="month" data-c="profile.birth" value="${esc(p.birth)}"></label></div><div class="grid2"><label class="f">Sexe<select data-c="profile.sex"><option value="m" ${p.sex!=='f'?'selected':''}>Homme</option><option value="f" ${p.sex==='f'?'selected':''}>Femme</option></select></label><label class="f">Objectif<select data-c="profile.goal"><option value="gain" ${(p.goal||'gain')==='gain'?'selected':''}>Prendre du muscle</option><option value="keep" ${p.goal==='keep'?'selected':''}>Garder mon poids</option><option value="cut" ${p.goal==='cut'?'selected':''}>Perdre du gras</option></select></label></div><label class="f">Activité hors salle<select data-c="profile.activity"><option value="low" ${p.activity==='low'?'selected':''}>Faible, assis presque toute la journée</option><option value="light" ${p.activity==='light'?'selected':''}>Modérée, sport 3 à 5 fois par semaine</option><option value="active" ${p.activity==='active'?'selected':''}>Élevée, je bouge beaucoup</option></select></label><p class="mu sm">Dépense estimée ${g.keep} kcal · objectif ${g.kcal} kcal (${({gain:'prise de masse',keep:'maintien',cut:'perte de gras'})[p.goal||'gain']}) · ${g.prot} g de protéines. ${esc(g.why)}</p><div class="grid2"><label class="f">Mon objectif kcal (facultatif)<input data-c="nutrition.kcal" data-n="1" inputmode="numeric" placeholder="auto" value="${esc(c.nutrition?.kcal||'')}"></label><label class="f">Mes protéines en g (facultatif)<input data-c="nutrition.prot" data-n="1" inputmode="numeric" placeholder="auto" value="${esc(c.nutrition?.prot||'')}"></label></div></section>`,
    sommeil:()=>`<section class="card g col"><h2>Sommeil</h2><p class="mu sm">Ton heure de réveil et ta durée de sommeil donnent l’heure du coucher affichée sur l’accueil.</p><div class="grid2"><label class="f">Réveil<input type="time" data-c="prefs.wake" value="${esc(pr.wake||'07:00')}"></label><label class="f">Sommeil<select data-c="prefs.sleepH">${[[420,'7 h'],[450,'7 h 30'],[480,'8 h'],[510,'8 h 30'],[540,'9 h']].map(([m,l])=>`<option value="${m/60}"${(+pr.sleepH||8)*60===m?' selected':''}>${l}</option>`).join('')}</select></label></div><p class="mu sm">Au lit avant <b>${tmS(tmM(pr.wake)-(+pr.sleepH||8)*60)}</b></p></section>`,
    langue:()=>`<section class="card g col"><h2>Langue</h2><p class="mu sm">La langue de tout le site. Les pages d’articles restent en français.</p>${langSel()}</section>`,
-   apparence:()=>`<section class="card g col"><h2>Apparence</h2><p class="mu sm">Clair, sombre, ou par défaut comme ton téléphone.</p><label class="f">Thème<select data-c="prefs.theme">${[['auto','Par défaut'],['light','Clair'],['dark','Sombre']].map(([v,l])=>`<option value="${v}"${(pr.theme||'auto')===v?' selected':''}>${l}</option>`).join('')}</select></label></section>`,
+   apparence:()=>`<section class="card g col"><h2>Apparence</h2><label class="f">Thème<select data-c="prefs.theme">${[['auto','Sombre'],['light','Clair']].map(([v,l])=>`<option value="${v}"${(pr.theme==='light'?'light':'auto')===v?' selected':''}>${l}</option>`).join('')}</select></label></section>`,
    sauvegarde:()=>`<section class="card g col"><h2>Sauvegarde</h2><p class="mu sm">${S.sessions.length} séances, ${S.weights.length} pesées, ${S.meals.length} repas, ${S.photos.length} photos.${SA?(window.__cloud?' Tout est enregistré dans ton compte. Tu peux en télécharger une copie, par sécurité ou pour la garder.':' Tout est gardé sur cet appareil : télécharge une sauvegarde de temps en temps.'):''}</p>${SA?'<button class="pill g" data-a="bkdl">Télécharger une sauvegarde complète</button>':'<button class="pill g" data-a="xfer">Transférer vers mon site</button>'}<div class="grid2"><button class="pill g" data-a="copy">Copier mes données</button><label class="pill g" style="cursor:pointer">Importer un fichier<input type="file" accept="application/json,.json" id="imp" hidden></label></div></section>`,
    outils:()=>pr.outils?`<section class="card g col"><h2>Tutoriel et test</h2><p class="mu sm">Revois le tour du site, ou rejoue l’inscription comme un nouveau venu, sans rien changer à ton compte.</p><div class="row" style="gap:8px;justify-content:flex-start"><button class="pill g" data-a="tuagain">Revoir le tutoriel</button><button class="pill g" data-a="qztest">Tester l’inscription</button></div></section>`:'',
    compte:()=>window.__account?`<section class="card g col"><h2>Mon compte</h2><p class="mu sm">${window.__account.email?`Connecté : ${esc(window.__account.email)}. Tes données sont enregistrées dans ton compte.`:'Mode essai, sans compte. Tes données disparaissent si tu te déconnectes.'}</p><button class="pill g" data-a="logout">Se déconnecter</button>${window.__account.remove?'<button class="lnk dng" data-a="accdel">Supprimer mon compte</button>':''}</section>`:'',
    confidentialite:()=>SA?`<section class="card g col"><h2>Confidentialité</h2><p class="mu sm">Ce que GoPeak enregistre, pourquoi, et comment tout effacer.</p><a class="pill g" style="text-decoration:none;color:inherit" href="confidentialite.html">Lire la page confidentialité</a><p class="mu sm">Analyse par l’IA de Google : <b>${pr.aiOk?'autorisée':'pas autorisée'}</b>. ${pr.aiOk?'Tes photos et textes de repas sont envoyés à Google quand tu demandes une analyse.':'Rien n’est envoyé à Google sans ton accord.'}</p>${pr.aiOk?'<button class="pill g" data-a="aioff">Retirer mon accord</button>':''}</section>`:'',
   };
   if(pSec&&pages[pSec]){const h=pages[pSec]();if(h)return `<button class="lnk pback" data-a="psec" data-v=""><span aria-hidden="true">‹</span> Paramètres</button>${h}`}
-  const theme={auto:'Par défaut',light:'Clair',dark:'Sombre'}[pr.theme||'auto'],nh=c.habits.filter(h=>!h.archivedAt).length;
+  const theme=pr.theme==='light'?'Clair':'Sombre',nh=c.habits.filter(h=>!h.archivedAt).length;
   const li=(k,t,d)=>`<button class="li prow" data-a="psec" data-v="${k}"><b>${t}</b><span class="mu sm">${d}</span><span class="mu" aria-hidden="true">›</span></button>`,bloc=x=>`<section class="card g plist">${x}</section>`;
   return `<h1 id="pt" style="touch-action:manipulation;-webkit-user-select:none;user-select:none">Paramètres</h1>${bloc(li('objectif','Mon objectif',st.weightGoal?kg(st.weightGoal):'')+li('habitudes','Mes habitudes',String(nh))+li('calories','Calories',Math.round(g.kcal)+' kcal')+li('sommeil','Sommeil','Au lit à '+tmS(tmM(pr.wake)-(+pr.sleepH||8)*60)))}${bloc(li('langue','Langue',window.__lang?window.__lang.liste.find(x=>x[0]===window.__lang.code)[1]:'')+li('apparence','Apparence',theme)+li('sauvegarde','Sauvegarde','')+(pr.outils?li('outils','Tutoriel et test',''):''))}${SA?bloc((window.__account?li('compte','Mon compte',esc(window.__account.email||'')):'')+li('confidentialite','Confidentialité','')):''}`;
 }
@@ -1825,6 +1870,7 @@ async function doImport(O,merge){
 let lastVK='',enterT;
 function render(){
   const m=$('#app');{const vk=mode+'|'+tab+'|'+sub+'|'+(draft?1:0);if(vk!==lastVK){lastVK=vk;m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');clearTimeout(enterT);enterT=setTimeout(()=>m.classList.remove('enter'),1400)}}
+  fond();m.classList.toggle('air',mode==='ok'&&!qzTest&&(tab==='home'||tab==='repas'||tab==='corps'||tab==='muscu'&&sub==='seances'&&!draft&&!sq));
   if(mode!=='ok'){$('#nav').hidden=true;
     m.innerHTML=mode==='load'?'<p class="gate mu">Chargement de tes données…</p>':mode==='err'?'<section class="card g gate"><h2>Lecture impossible</h2><p class="mu" style="margin-top:8px">Tes données n’ont pas pu être chargées. Rien n’a été modifié : recharge la page dans un instant.</p></section>':mode==='anon'?'<section class="card g gate"><h2>Connecte-toi</h2><p class="mu" style="margin-top:8px">Ouvre cette page connecté à ton compte Claude pour retrouver tes données.</p></section>':mode==='guest'?guestV():mode==='importing'?'<section class="card g gate"><span class="spin"></span><h2 style="margin-top:12px">Import de tes données…</h2><p class="mu" id="ip" style="margin-top:6px"></p></section>':SA?onboardV():
     `<section style="padding-top:12vh;text-align:center"><h1 style="font-size:44px;letter-spacing:-1px" aria-label="GoPeak"><svg viewBox="0 0 256 110" width="1.84em" height=".79em" aria-hidden="true" style="vertical-align:-.06em;margin-right:.14em"><rect x="60" y="44" width="96" height="22" rx="11" fill="currentColor"/><path d="M100 16 A42 42 0 1 0 104 84 L104 66" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="55" r="40" fill="none" stroke="currentColor" stroke-width="18"/></svg><span class="pk">PEAK</span></h1><p class="mu" style="margin:8px 0 26px">Ta transformation, au même endroit.</p></section><section class="card g gate"><h2>Récupère tes données</h2><p class="mu" style="margin-top:8px">Tes séances, pesées, habitudes et repas de l’ancien site, enregistrés le 15 décembre.</p><button class="btn w" data-a="seed">Importer mes données</button><label class="lnk" style="display:inline-flex;align-items:center;margin-top:8px;cursor:pointer">Choisir un autre fichier JSON<input type="file" accept="application/json,.json" id="imp" hidden></label></section>`;

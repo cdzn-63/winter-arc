@@ -14,26 +14,27 @@ const font = src.match(/@font-face\{font-family:'GPeak'[^}]*\}/)[0];
 const LOGO = '<svg viewBox="0 0 256 110" width="1.84em" height=".79em" aria-hidden="true"><rect x="60" y="44" width="96" height="22" rx="11" fill="currentColor"/><path d="M100 16 A42 42 0 1 0 104 84 L104 66" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="55" r="40" fill="none" stroke="currentColor" stroke-width="18"/></svg><span>PEAK</span>';
 
 const css = `${font}
-:root{color-scheme:light dark;--bg:light-dark(#f4f4f4,#000);--card:light-dark(#fff,#121212);--ink:light-dark(#111,#f2f2f2);--mu:light-dark(#5c5c5c,#a8a8a8);--li:light-dark(#dedede,#2b2b2b);--ac:#ff3b30;--lk:light-dark(#c4160c,#ff8a80);--bm:light-dark(#d9d9d9,#3a3a3a);--bm2:light-dark(#c4c4c4,#4a4a4a)}
+:root{color-scheme:dark;--bg:#0c0c0d;--ink:#fff;--mu:rgba(255,255,255,.78);--li:rgba(255,255,255,.18);--ac:#ff5a4f;--lk:#fff;--bm:#4a4644;--bm2:#5d5855}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+html{background:var(--bg)}body::before{content:"";position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:-1;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.5)),url(fonds/halteres.jpg) 50% 0/cover}@media(min-width:1000px){body::before{background-image:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url(fonds/halteres-l.jpg)}}
+body{margin:0;color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
 .w{max-width:760px;margin:0 auto;padding:0 20px}
 header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:16px}
 .logo{display:inline-flex;align-items:center;gap:.14em;font:600 25px/1 GPeak,Inter,system-ui,sans-serif;color:inherit;text-decoration:none}
 a{color:var(--lk)}h1{font-size:clamp(29px,7vw,40px);line-height:1.12;letter-spacing:-.025em;margin:20px 0 12px;text-wrap:balance}h2{font-size:23px;line-height:1.25;letter-spacing:-.015em;margin:36px 0 10px}h3{font-size:19px;line-height:1.3;margin:0 0 6px}p{margin:0 0 14px}
 .fil{font-size:14px;color:var(--mu);margin:8px 0 0}.mu{color:var(--mu)}.sm{font-size:15px}
-.c{background:var(--card);border:1px solid var(--li);border-radius:20px;padding:18px;margin:0 0 14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:14px;background:var(--ac);color:#fff;font:inherit;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
-header .btn{min-height:44px;font-size:15px;padding:0 16px;background:var(--ink);color:var(--bg)}
+.c{background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.07) 45%,rgba(255,255,255,.12));-webkit-backdrop-filter:blur(18px) saturate(155%) brightness(.62);backdrop-filter:blur(18px) saturate(155%) brightness(.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.16),inset 0 10px 22px -14px rgba(255,255,255,.55),0 14px 34px -14px rgba(0,0,0,.6);border-radius:26px;padding:18px;margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(255,255,255,.86));color:#111;font:inherit;font-weight:650;line-height:1.2;text-decoration:none;cursor:pointer}
+header .btn{min-height:44px;font-size:15px;padding:0 18px}
 .tb{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:10px 8px 10px 0;border-top:1px solid var(--li);vertical-align:top}thead th{border:0;font-size:14px;color:var(--mu);font-weight:500}td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .li{list-style:none;padding:0;margin:0}.li a.c{display:block;color:inherit;text-decoration:none}.li a.c b{display:block;font-size:19px}
 .ex{display:grid;gap:4px 22px;scroll-margin-top:12px}@media(min-width:640px){.ex{grid-template-columns:200px 1fr}}.ex ol,.ex ul{margin:0 0 10px;padding-left:20px}
 .som{columns:2;column-gap:24px;padding-left:18px;font-size:16px}.som li{break-inside:avoid;padding:4px 0}
 .mv{margin:0;text-align:center}.mv svg{width:100%;max-width:200px;height:auto;color:var(--ink)}.mv .mva{animation:mvA 2.6s ease-in-out infinite}.mv .mvb{animation:mvB 2.6s ease-in-out infinite}.mv.still .mva{animation:none}
 @keyframes mvA{0%,38%{opacity:1}50%,88%{opacity:.12}100%{opacity:1}}@keyframes mvB{0%,38%{opacity:.12}50%,88%{opacity:1}100%{opacity:.12}}@media(prefers-reduced-motion:reduce){.mv .mva{animation:none;opacity:.25}.mv .mvb{animation:none}html{scroll-behavior:auto}}
-form{display:grid;gap:14px}@media(min-width:560px){form{grid-template-columns:1fr 1fr}form .btn{grid-column:1/-1}}label{display:grid;gap:6px;font-size:15px;color:var(--mu);min-width:0}input,select{width:100%;min-height:48px;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--li);border-radius:12px;padding:0 12px}
+form{display:grid;gap:14px}@media(min-width:560px){form{grid-template-columns:1fr 1fr}form .btn{grid-column:1/-1}}label{display:grid;gap:6px;font-size:15px;color:var(--mu);min-width:0}input,select{width:100%;min-height:48px;font:inherit;font-size:17px;color:var(--ink);background:rgba(255,255,255,.12);border:1px solid var(--li);border-radius:16px;padding:0 12px}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}.res b.k{font-size:34px;letter-spacing:-.02em;display:block;line-height:1.15}
-.cta{margin:36px 0}footer{border-top:1px solid var(--li);margin-top:40px;padding:22px 0 40px;font-size:15px;color:var(--mu)}footer a{display:inline-block;margin:0 16px 8px 0}
+option{background:#1c1c1e;color:#fff}input::placeholder{color:rgba(255,255,255,.72)}.cta{margin:36px 0}footer{border-top:1px solid var(--li);margin-top:40px;padding:22px 0 40px;font-size:15px;color:var(--mu)}footer a{display:inline-block;margin:0 16px 8px 0}
 `;
 
 const PAGES = [
