@@ -3,7 +3,7 @@
 (() => {
   // code : [nom affiché, nom en français pour l'IA, « j » de jour, lettres de protéines / glucides / lipides]
   const LG = {
-    fr: ['Français', 'français', 'j', 'PGL'], en: ['English', 'anglais', 'd', 'PCF'], es: ['Español', 'espagnol', 'd', 'PCG'], de: ['Deutsch', 'allemand', 'T', 'EKF'], it: ['Italiano', 'italien', 'g', 'PCG']
+    fr: ['Français', 'français', 'j', 'PGL'], en: ['English', 'anglais', 'd', 'PCF'], es: ['Español', 'espagnol', 'd', 'PCG'], de: ['Deutsch', 'allemand', 'T', 'EKF'], it: ['Italiano', 'italien', 'g', 'PCG'], pt: ['Português', 'portugais', 'd', 'PCG']
   };
   const lu = () => { try { const v = localStorage.getItem('gp-lang'); return LG[v] ? v : null } catch (e) { return null } };
   const auto = () => {

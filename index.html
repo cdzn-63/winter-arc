@@ -288,7 +288,6 @@ h1{font-weight:700}
 body:not([data-fond]) .f-home,[data-fond=home] .f-home,[data-fond=muscu] .f-muscu,[data-fond=repas] .f-repas,[data-fond=corps] .f-corps{opacity:1!important}
 [data-fond=repas] #fond::after{background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.2) 40%,rgba(0,0,0,.3))}[data-theme=light] [data-fond=repas] #fond::after{background:var(--fo)}
 #app>.row .pill,#app>.grid2>.pill,#app>.row>input,#app>.col>input,.dja .pill,.lgd select{-webkit-backdrop-filter:blur(calc(14px*var(--fl))) saturate(150%) brightness(var(--br));backdrop-filter:blur(calc(14px*var(--fl))) saturate(150%) brightness(var(--br));background-color:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.14))}
-#fond .mgp{position:absolute!important;inset:0;height:100%;margin:0}
 #fond::after{content:"";position:absolute;inset:0;background:var(--fo)}
 .card.g,.seg.g,.st.g,.timer.g,.tu-c,#aiq>div{border:0;background:var(--vb);
 -webkit-backdrop-filter:blur(calc(16px*var(--fl))) saturate(155%) brightness(var(--br));backdrop-filter:blur(calc(16px*var(--fl))) saturate(155%) brightness(var(--br));box-shadow:var(--vs)}
@@ -436,14 +435,8 @@ let fT=0;function flash(t,bad){const e=$('#st');e.textContent=t;e.style.color=ba
 const FLOU=()=>{const v=S?.core?.prefs?.flou;return v===undefined||v===null||isNaN(+v)?40:Math.max(0,Math.min(100,+v))};
 function flou(){const f=FLOU()/40,e=document.documentElement.style;e.setProperty('--fl',f.toFixed(3));e.setProperty('--bd',(.46+.24*Math.min(1,f)).toFixed(3))}
 function theme(){flou();if(S?.core?.prefs?.theme==='light')document.documentElement.dataset.theme='light';else document.documentElement.removeAttribute('data-theme')}
-/* photo derrière le verre : une par onglet ; dans Alimentation, la dernière photo de repas s'il y en a une */
-let fdU='';
-function fond(){
-  const k=mode==='ok'&&!qzTest?({muscu:'muscu',repas:'repas',corps:'corps'}[tab]||'home'):'home';document.body.dataset.fond=k;
-  if(k!=='repas')return;
-  const m=[...S.meals].filter(x=>x.photoAsset).sort(byDate).at(-1),u=m?bu(m.photoAsset):'';if(u===fdU)return;fdU=u;
-  $('#fond .f-repas').innerHTML=u?`<div class="mgp"><img class="fl" src="${u}" alt=""><img class="nt" src="${u}" alt=""></div>`:'';
-}
+/* photo derrière le verre : une par onglet */
+function fond(){document.body.dataset.fond=mode==='ok'&&!qzTest?({muscu:'muscu',repas:'repas',corps:'corps'}[tab]||'home'):'home'}
 
 /* ---------- model helpers ---------- */
 const exById=id=>S.core.exercises.find(x=>x.id===id);
