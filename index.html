@@ -1185,9 +1185,20 @@ function ordSheet(){
 }
 function ordMove(i,j){
   const L=draft.entries;if(i===j||!L[i]||j<0||j>=L.length)return;
+  const av=new Map([...document.querySelectorAll('#ordl .ord')].map((x,k)=>[L[k],x.getBoundingClientRect().top])),moi=L[i];   // places d'avant, pour l'animation
   const sui=new Map(L.map((e,k)=>[e,e.lk?L[k+1]:null]));L.splice(j,0,L.splice(i,1)[0]);
   L.forEach((e,k)=>{if(e.lk&&(!L[k+1]||sui.get(e)!==L[k+1]))e.lk=false});
-  saveDraft();render();const y=$('#shc').scrollTop;ordSheet();$('#shc').scrollTop=y;
+  saveDraft();render();const y=$('#shc').scrollTop;ordSheet();$('#shc').scrollTop=y;ordAnim(L,av,moi);
+}
+/* chaque ligne glisse de son ancienne place à la nouvelle ; celle qu'on déplace passe devant, soulevée */
+function ordAnim(L,av,moi){
+  const doux=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.querySelectorAll('#ordl .ord').forEach((x,k)=>{const m=L[k]===moi,d=(av.get(L[k])??0)-x.getBoundingClientRect().top;if(!x.animate)return;
+    if(m)x.animate([{backgroundColor:'var(--ln)'},{backgroundColor:'var(--ln)',offset:.6},{backgroundColor:'var(--sf)'}],{duration:800,easing:'ease-out'});
+    if(doux||Math.abs(d)<1)return;
+    if(m){x.style.zIndex=2;x.style.position='relative';const o='0 10px 26px rgba(0,0,0,.28)';
+      x.animate([{transform:`translateY(${d}px) scale(1)`,boxShadow:'0 0 0 rgba(0,0,0,0)',borderRadius:'14px'},{transform:`translateY(${d*.5}px) scale(1.03)`,boxShadow:o,borderRadius:'14px'},{transform:'none',boxShadow:'0 0 0 rgba(0,0,0,0)',borderRadius:'14px'}],{duration:420,easing:'ease-in-out'}).onfinish=()=>{x.style.zIndex='';x.style.position=''}}
+    else x.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:420,easing:'ease-in-out'})});
 }
 let oD=null;
 document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.ord-h');if(!h||oD)return;e.preventDefault();const el=h.closest('.ord'),R=[...document.querySelectorAll('#ordl .ord')];
@@ -1195,7 +1206,7 @@ document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.c
 document.addEventListener('pointermove',e=>{if(!oD||e.pointerId!==oD.id)return;const {el,R,B,i}=oD,d=Math.max(B[0].top-B[i].top,Math.min(B.at(-1).bottom-B[i].bottom,e.clientY-oD.y)),c=B[i].top+B[i].height/2+d;
   let j=i;B.forEach((q,k)=>{const m=q.top+q.height/2;if(k>i&&c>m-q.height/2)j=Math.max(j,k);if(k<i&&c<m+q.height/2)j=Math.min(j,k)});oD.j=j;el.style.transform=`translateY(${d}px)`;
   R.forEach((x,k)=>{if(k!==i)x.style.transform=k>i&&k<=j?`translateY(${-B[i].height}px)`:k<i&&k>=j?`translateY(${B[i].height}px)`:''})});
-const oFin=e=>{if(!oD||e.pointerId!==oD.id)return;const {i,j,R,el}=oD;oD=null;el.classList.remove('dr');R.forEach(x=>x.style.transform='');if(e.type==='pointerup'&&draft)ordMove(i,j)};
+const oFin=e=>{if(!oD||e.pointerId!==oD.id)return;const {i,j,R,el}=oD;oD=null;if(e.type==='pointerup'&&draft&&i!==j){ordMove(i,j);return}el.classList.remove('dr');R.forEach(x=>x.style.transform='')};
 document.addEventListener('pointerup',oFin);document.addEventListener('pointercancel',oFin);
 function setRow(e,x,i,j,ld){
   const a=`data-i="${i}" data-s="${j}"`,inp=(f,m,ph)=>`<input ${a} data-f="${f}" inputmode="${m}" placeholder="${ph}" value="${esc(x[f])}" aria-label="${ph}">`;
@@ -1796,7 +1807,7 @@ document.addEventListener('click',async e=>{
   else if(a==='addwu'){addWu(draft.entries[b.dataset.i]);saveDraft()}
   else if(a==='ss'){const en=draft.entries[b.dataset.i];en.lk=!en.lk;saveDraft()}
   else if(a==='ord'){ordSheet();return}
-  else if(a==='ordm'){const j=+v;ordMove(+b.dataset.i,j);$(`#ordl [data-i="${j}"]`)?.focus?.();return}
+  else if(a==='ordm'){const i=+b.dataset.i,j=+v;ordMove(i,j);const B=[...document.querySelectorAll(`#ordl [data-a=ordm][data-i="${j}"]`)],q=B[j>i?1:0];(q&&!q.disabled?q:B.find(x=>!x.disabled))?.focus({preventScroll:true});return}
   else if(a==='plq'){const en=b.dataset.i!==undefined?draft.entries[b.dataset.i]:null;plSheet(en);return}
   else if(a==='plt'){const l=plSet(),k=+v;S.core.prefs.plates=l.includes(k)?l.filter(z=>z!==k):[...l,k];saveCore();b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));plDraw();return}
   else if(a==='shr'){shareSheet(v);return}
