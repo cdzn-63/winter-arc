@@ -37,7 +37,7 @@ Tu día del reto, tu entrenamiento de hoy, tu peso y tus hábitos. Toca un círc
 Empieza un entrenamiento y anota tus series y tus pesos. «Crear mi entrenamiento» te prepara uno según tus respuestas. Justo debajo ves cuánto tiempo llevas recuperando, músculo por músculo. En Ejercicios, abre Fuerza, Cardio o Estiramientos para ver todos los ejercicios, con un buscador. El cardio se anota en minutos y km, los estiramientos en segundos. Toca «Ficha» para ver el movimiento en 3D, con los músculos que trabajan en rojo, y cómo hacerlo bien. Puedes acercarte a un músculo o girar alrededor con «Vista libre». También puedes añadir un calentamiento, cambiar el orden de los ejercicios, unir dos en superserie y calcular los discos de la barra. Al final, comparte tu entrenamiento en imagen.
 Haz una foto de tu plato o escribe lo que has comido: las calorías, las proteínas, los carbohidratos y las grasas se calculan por ti. Sobre tu foto, ajusta cada cantidad con − y +. La primera vez, GoPeak te pide permiso antes de enviarlo a la IA de Google.
 Tu curva de peso, tus récords, tu volumen de entrenamiento por semana y por músculo, y tus fotos para ver tu evolución. Desliza el dedo por la curva para leer tu peso en cada fecha.
-Tu objetivo, tus hábitos, el idioma y el tema claro u oscuro: todo se cambia aquí. También están la página de privacidad y la eliminación de la cuenta.
+Tu objetivo, tus hábitos, el idioma, el tema claro u oscuro y el desenfoque del cristal: todo se cambia aquí. También están la página de privacidad y la eliminación de la cuenta.
 Fijemos tus objetivos
 Unos ajustes rápidos para que tus hábitos encajen en tu vida.
 ¡Hola, {}!
@@ -1360,3 +1360,4 @@ minutos
 Foto
 comodines
 auto
+Desenfoque del cristal

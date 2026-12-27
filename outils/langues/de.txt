@@ -1,0 +1,1363 @@
+Sonntag
+Montag
+Dienstag
+Mittwoch
+Donnerstag
+Freitag
+Samstag
+Frühstück
+Mittagessen
+Snack
+Abendessen
+Vorne
+Seite
+Start
+Training
+Ernährung
+Verlauf
+Einstellungen
+Gespeichert
+Speichern fehlgeschlagen
+Löschen fehlgeschlagen
+Kalorienziel erreicht: Überschuss abgehakt ✓
+Krafttraining
+Dehnen
+{} min
+{} km
+/Seite
+Ruhetag
+Schlaf
+Gewohnheit abgehakt ✓
+Dein Gewicht ändert sich kaum ({} kg/Woche): +150 kcal.
+Du nimmst schnell zu (+{} kg/Woche): −150 kcal.
+Du nimmst {} kg/Woche zu, das ist das richtige Tempo.
+Willkommen bei GoPeak
+Ein kurzer Rundgang, 30 Sekunden, für einen guten Start.
+Dein Tag in der Challenge, dein heutiges Training, dein Gewicht und deine Gewohnheiten. Tippe auf einen Kreis, um eine Gewohnheit abzuhaken. Deine Flamme wächst mit jedem Tag, an dem du deinem Plan folgst: Tippe sie an, um deine Joker zu sehen. Hier siehst du auch deine Serie erfolgreicher Wochen und deinen Wochenrückblick.
+Starte ein Training und notiere deine Sätze und Gewichte. „Mein Training erstellen“ stellt dir ein Training nach deinen Antworten zusammen. Direkt darunter siehst du, wie lange du dich schon erholst, Muskel für Muskel. Öffne unter Übungen Krafttraining, Cardio oder Dehnen, um alle Übungen zu sehen, mit Suche. Cardio wird in Minuten und km notiert, Dehnen in Sekunden. Tippe auf „Anleitung“, um die Bewegung in 3D zu sehen, mit den arbeitenden Muskeln in Rot, und wie du die Übung richtig machst. Mit „Freie Ansicht“ kannst du auf einen Muskel zoomen oder dich herumdrehen. Du kannst auch Aufwärmsätze hinzufügen, die Reihenfolge der Übungen ändern, zwei als Supersatz verbinden und die Scheiben für die Stange berechnen. Am Ende teilst du dein Training als Bild. Wann du willst, geh zu Programme: Beantworte 8 Fragen für ein Programm nach Maß oder erstelle eigene Trainings.
+Fotografiere deinen Teller oder schreib auf, was du gegessen hast: Kalorien, Eiweiß, Kohlenhydrate und Fett werden für dich berechnet. Auf deinem Foto passt du jede Menge mit − und + an. Beim ersten Mal fragt GoPeak nach deiner Zustimmung, bevor es an die KI von Google geschickt wird.
+Deine Gewichtskurve, deine Rekorde, dein Trainingsvolumen pro Woche und pro Muskel und deine Fotos, um deine Entwicklung zu sehen. Zieh den Finger über die Kurve, um dein Gewicht an jedem Datum zu lesen.
+Dein Ziel, deine Gewohnheiten, die Sprache, das helle oder dunkle Design und die Unschärfe des Glases: Alles änderst du hier. Hier findest du auch die Datenschutzseite und die Kontolöschung.
+Legen wir deine Ziele fest
+Ein paar schnelle Einstellungen, damit deine Gewohnheiten zu deinem Leben passen.
+Willkommen, {}!
+Später
+Los geht’s
+Starten
+Weiter
+Überspringen
+Rundgang
+Früher
+Wann stehst du auf?
+Um dir zu sagen, wann du ins Bett gehen solltest.
+Aufstehen
+Wie viele Stunden Schlaf?
+Geh ins Bett vor
+Weniger
+Mehr
+Wie viele Trainings pro Woche?
+Deine Gewohnheit Krafttraining ist so oft abzuhaken.
+Trainings
+Wie viel Wasser pro Tag?
+Etwa 35 ml pro Kilo sind ein guter Richtwert.
+Im Bett vor
+Trainings pro Woche
+Wasser pro Tag
+Deine Ziele stehen
+Du findest sie auf der Startseite und kannst sie in den Einstellungen ändern.
+Zurück
+Ziele
+Einsteiger
+Der ganze Körper in jedem Training, 3-mal pro Woche. Ideal für den Einstieg oder Wiedereinstieg.
+Ganzkörper A
+Quadrizeps
+Bankdrücken
+Brust
+Langhantelrudern
+Schulterdrücken stehend
+Schultern
+Bizepscurls
+Unterarmstütz (Sekunden)
+Bauch
+Ganzkörper B
+Rumänisches Kreuzheben
+Beinbeuger
+Latzug
+Schrägbankdrücken mit Kurzhanteln
+Ausfallschritte
+Seitheben
+Trizepsdrücken am Kabel
+Oberkörper / Unterkörper
+Fortgeschritten
+Oberkörper und Unterkörper im Wechsel, jeder Muskel 2-mal pro Woche.
+Oberkörper A
+Beinpresse
+Beinbeugen
+Wadenheben stehend
+Waden
+Oberkörper B
+Klimmzüge
+Kurzhantelrudern
+Hammercurls
+Kreuzheben
+Beinstrecken
+Push Pull Legs
+Drücken, Ziehen, Beine: ein Training pro Gruppe, 3-mal pro Woche.
+Push Pull Legs ×2
+Profi
+Push Pull Legs zweimal pro Woche, um fast jeden Tag zu trainieren.
+Körpergewicht
+Ohne Geräte, zu Hause. Steigere die Wiederholungen von Woche zu Woche.
+Körper A
+Liegestütze
+Kniebeugen
+Rudern unter dem Tisch
+Glute Bridge
+Gesäß
+Dips am Stuhl
+Körper B
+Erhöhte Liegestütze
+Superman
+Bulgarische Kniebeugen
+Enge Liegestütze
+Bergsteiger (Sekunden)
+Kurzhanteln zu Hause
+Ober- und Unterkörper mit einem Paar Kurzhanteln, 4-mal pro Woche.
+Oberkörper zu Hause
+Floor Press mit Kurzhanteln
+Schulterdrücken mit Kurzhanteln
+Kurzhantelcurls
+Trizepsstrecken mit Kurzhantel
+Unterkörper zu Hause
+Goblet Squat
+Rumänisches Kreuzheben mit Kurzhanteln
+Ausfallschritte mit Kurzhanteln
+Programm „{}“ eingerichtet
+Für dich empfohlen
+Zuhause
+Studio
+Dein aktuelles Programm
+Dieses Programm wählen
+Übungen ansehen und ändern
+{} Tage/Woche
+Die {} Trainings ansehen
+Fragen neu beantworten
+Mein Programm erstellen
+8 schnelle Fragen zu deinem Ziel, deinem Niveau, deinen Geräten und deinen Tagen. Dein Programm wird nach deinen Antworten gebaut.
+Fertige Programme ansehen ({})
+Adduktoren
+Hip Thrust
+Abduktoren an der Maschine
+Adduktoren an der Maschine
+Schrägbankdrücken an der Maschine
+Butterfly an der Maschine
+Fliegende am Kabel
+Schulterdrücken sitzend mit Kurzhanteln
+Reverse Butterfly an der Maschine
+Rudern sitzend am Kabel
+Scottcurls an der Maschine
+Langhantelcurls
+Trizepsstrecken über Kopf
+Stirndrücken
+Crunch an der Maschine
+Beinheben
+Crunch
+Ganzkörper C
+Oberkörper C
+Push A
+Push B
+Pull A
+Pull B
+Beine A
+Beine B
+Arme
+Oberschenkel
+Muskeln aufbauen
+Stärker werden
+Fett verlieren
+Fit bleiben
+Mein Programm
+Nach Maß
+Priorität
+{}, {} Trainings mit höchstens {} min.
+Der ganze Körper in jedem Training: Jeder Muskel arbeitet mehrmals pro Woche.
+Die Trainings sind nach Bewegung geordnet: Drücken, Ziehen, Beine.
+Ober- und Unterkörper sind getrennt, damit du dich gut erholst.
+Schwere Gewichte und wenige Wiederholungen: Mach bei den großen Übungen 2 bis 3 Minuten Pause.
+Krafttraining hilft dir, deine Muskeln zu halten. Der Fettverlust entscheidet sich vor allem auf dem Teller.
+Mach ein oder zwei Wiederholungen mehr, sobald es leicht wird, und senke dann langsamer ab.
+Wenn du in allen Sätzen die obere Wiederholungszahl schaffst, erhöhe das Gewicht ein wenig.
+Du hast Tage hintereinander gewählt: Lass wenn möglich einen Ruhetag zwischen zwei Trainings.
+Für den Anfang reichen 3 oder 4 Trainings völlig. Mach weniger, wenn du dich müde fühlst.
+Mit deinen Geräten und Antworten sind manche Trainings kürzer als geplant: Du kannst Sätze hinzufügen.
+Ich habe die riskantesten Übungen für deine Beschwerden entfernt, aber das ist kein ärztlicher Rat. Wenn du Schmerzen hast, hör auf und geh zum Arzt oder zur Physiotherapie.
+Keine andere gleichwertige Übung mit deinen Geräten
+{} ändern
+Ändern
+{} min
+Dieses Programm starten
+Es füllt deinen Wochenplan. Deine eigenen Trainings und dein Verlauf bleiben.
+Dein Programm ist fertig
+Meine Antworten ändern
+Schließen
+Dein Ziel?
+Volumen und steigende Gewichte
+Schwere Gewichte, wenige Wiederholungen
+Muskeln beim Abnehmen halten
+Ein ausgewogenes Programm
+Dein Niveau im Krafttraining?
+Weniger als 6 Monate, oder ich steige wieder ein
+Ich kenne die Grundübungen
+Mehrere Jahre regelmäßiges Training
+Welche Geräte hast du?
+Ein Fitnessstudio
+Maschinen, Lang- und Kurzhanteln
+Kurzhanteln zu Hause
+Ein Paar reicht
+Keine Geräte
+Mit dem Körpergewicht, einem stabilen Tisch und einem Stuhl
+Wähle, was du wirklich durchhältst.
+Das Wesentliche
+Ideal für den Anfang
+Eine gute Balance
+Für Regelmäßige
+Für die Trainiertesten
+Welche Tage?
+Wähle {} Tage.
+Noch {} zu wählen
+Wie viel Zeit pro Training?
+Aufwärmen und Pausen inklusive.
+Kurz und wirksam
+Am häufigsten
+Ein Muskel mit Vorrang?
+Höchstens zwei. Du kannst überspringen.
+Kein Vorrang
+Beschwerden oder Schmerzen?
+Wir vermeiden die riskantesten Übungen für diese Zone.
+Knie
+Unterer Rücken
+Handgelenke
+Keine, mein Programm erstellen
+Von allem etwas
+Zügiges Gehen
+Radfahren
+Gehen mit Steigung
+Crosstrainer
+Komplettes Training
+{} pro Seite
+{} × {} Sekunden{}
+{} locker, {} schneller, {} locker
+Keine andere gleichwertige Übung mit deinen Antworten
+Das ist ein Zirkel: Mach die Übungen nacheinander, atme kurz durch und fang wieder von vorne an.
+Mit deinen Antworten ist es kürzer als geplant: Wähle mehr Muskeln, um es zu verlängern.
+Ich habe die riskantesten Übungen für deine Beschwerden vermieden, aber das ist kein ärztlicher Rat. Wenn du Schmerzen hast, hör auf.
+Behalten
+Merken
+Du findest es unter „Starten“ mit dem Namen {}.
+Dein Training ist fertig
+etwa {} min
+Training starten
+Andere Idee
+Was möchtest du machen?
+Mit Gewichten oder Körpergewicht
+Für die Ausdauer und um Kalorien zu verbrennen
+Zum Entspannen und für mehr Beweglichkeit
+Aufwärmen, Kraft, dann Dehnen
+Welche Zone dehnen?
+Welche Muskeln?
+Höchstens drei. Wähle nichts, um den ganzen Körper zu trainieren.
+Ganzer Körper
+Wo?
+Im Studio
+Laufband, Rad, Rudergerät…
+Draußen
+Laufen oder zügiges Gehen
+Zu Hause
+Ein Zirkel ohne Geräte
+Kurzhanteln
+Mit dem Körpergewicht
+Wie viel Zeit hast du?
+Dein Niveau?
+Ich fühle mich sicher
+Mehrere Jahre Training
+Mein Training erstellen
+Keine, mein Training erstellen
+Gib deinem Training einen Namen
+Wähle mindestens eine Übung
+Ein Training hat schon diesen Namen
+Training gespeichert
+Training bearbeiten
+Neues Training
+({}, in der gewählten Reihenfolge)
+Entfernen
+Training löschen
+Name (z. B. Brust Rücken)
+Name des Trainings
+Übung suchen oder erstellen
+Übung suchen
+Übungen{}
+Erstellen
+Speichern
+Abbrechen
+Du folgst dem Programm „{}“. Du kannst auch eigene Trainings erstellen.
+Du brauchst kein Programm: Erstelle deine Trainings, wähle deine Übungen und deine Tage.
+kein Tag
+{} Übungen{}
+Programm beenden
+Meine Trainings
+Zeichnung der Bewegung
+3D wird geladen…
+Rot: gedehnter Muskel. Orange: etwas weniger gedehnter Muskel.
+Rot: Hauptmuskel. Orange: helfender Muskel.
+Wische, um dich herumzudrehen.
+Wird erstellt…
+Anleitung mit KI erstellen
+Für diese Übung gibt es noch keine Anleitung.
+Muskeln
+So geht’s
+Vermeiden
+Beine
+Andere
+Deine Rekorde und Fortschritte erscheinen hier nach deinem ersten Training.
+{} [neuer Rekord|neue Rekorde] diese Woche
+Neu
+{} kg
+Letzte Rekorde
+{} Trainings insgesamt
+{} in den letzten 30 Tagen{}
+Volumen pro Woche
+Insgesamt bewegtes Gewicht (kg × Wiederholungen). Diese Woche
+in {} [Training|Trainings].{}
+Sätze pro Muskel
+In den letzten 4 Wochen.
+Tag {} von {}
+Noch {} Tage, bis {}.
+Laufendes Training
+Heute
+Ruhetag
+{} Sätze
+Training fortsetzen
+{} gemacht
+Details ansehen
+{} starten
+Trotzdem trainieren
+Bearbeiten
+Hinzufügen
+Heutiges Gewicht
+{} am Anfang
+Ziel {}
+noch {}
+Dein Rückblick ist fertig
+Die Woche vom {}
+Ansehen
+Meine Woche
+{}/{} heute
+Wochenrückblick
+Vorige Woche
+Nächste Woche
+Übungen
+Trainings
+Programme
+Plan
+{} [Übung|Übungen]
+Freies Training
+Ein paar Fragen, und dein Training ist fertig: Kraft, Cardio, Dehnen oder von allem etwas.
+{} [Übung|Übungen]
+Noch kein Training.
+Trainingsverlauf
+Art der Übung
+noch nicht gemacht
+Noch nicht gemacht
+{} max. Wdh.
+Score {}
+max {}
+4·6·max
+Übung oder Muskel
+Hier gibt es noch keine Übung.
+Training vom {}
+Das geplante Training für jeden Tag, vorgeschlagen auf der Startseite.
+Reihenfolge ändern
+Datum
+{} Sätze gemacht
+Scheibenrechner
+Zum ersten Mal bei dieser Übung.
+Letztes Mal ({}): {}
+Dauer in Sekunden. Mach bei Bedarf jede Seite.
+Schreib die Minuten oder „20:30“{}
+max {} =
+{} Wdh.
+Du hast 30 Wdh. erreicht: Geh eine Platte höher.
+Ziel: insgesamt {} Wdh. schlagen (oder 30, um zu steigern).
+Rekord {}
+4 langsam
+6 halb
+max
+{}Gewicht pro Seite
+Scheiben
+Anleitung zur Übung
+Anleitung
+Aufwärmen
+Dropsatz
+{}Supersatz mit {}
+Supersatz: ohne Pause weiter
+Satz
+Änderungen speichern
+Training beenden
+Abbruch bestätigen
+Änderung verwerfen
+Training abbrechen
+Eine Notiz (freiwillig)
+Notiz
+fertig
+{} von {} [Satz|Sätzen]
+Supersatz mit der nächsten
+{} nach oben
+{} nach unten
+Reihenfolge der Übungen
+Zieh an den Strichen oder tippe auf die Pfeile.
+Aufwärmen, antippen für einen echten Satz
+antippen für einen Aufwärmsatz
+Aufwärmsatz gemacht
+Satz entfernen
+Gewicht Dropsatz
+Wdh. Dropsatz
+Dropsatz entfernen
+Übung hinzufügen
+Suchen…
+Suchen
+Neue Übung
+Name der neuen Übung
+Voriger Tag
+Nächster Tag
+Ziel erreicht
+Noch
+Eiweiß
+Kohlenhydrate
+Fett
+Ziel {} kcal
+{} Foto
+Von Hand eingeben
+Z. B.: 200 g Nudeln, 2 Eier
+Beschreibe deine Mahlzeit
+Berechnen
+Ich berechne die Werte…
+Favoriten und Gewohntes
+Mahlzeiten
+Keine Mahlzeit an diesem Tag notiert.
+Trend {} kg/Woche
+Aktuelles Gewicht
+Wiegen
+Ziel {}
+Fertig
+Verwalten
+Fotos
+Fotos hinzufügen ist hier nicht möglich.
+Keine
+Alle
+Pose oder Datum ändern
+Tippe auf die Fotos, die du löschen willst, oder auf ein einziges, um Pose oder Datum zu ändern.
+Löschen
+Tippe auf zwei Fotos, um sie zu vergleichen.
+Vorher / nachher vergleichen
+Füge ein oder mehrere Fotos von vorne, von der Seite oder von hinten aus deiner Fotomediathek hinzu.
+Foto vom {}
+Verlauf der Wiegungen
+Gewicht nach Datum
+Zieh über die Kurve, um jede Wiegung zu sehen
+Fortschritt
+Mein Ziel
+Deine Challenge hat ein Start- und ein Enddatum und ein Zielgewicht. Die Startseite zeigt damit die restlichen Tage und deinen Fortschritt.
+Beginn
+Vorname
+Zielgewicht (kg)
+Angestrebte Tage
+{} entfernen
+Neue Gewohnheit
+Meine Gewohnheiten
+Was du jede Woche tun willst, zum Abhaken auf der Startseite. Die Zahl zeigt, an wie vielen von 7 Tagen du es vorhast.
+Muskelaufbau
+Fettverlust
+Kalorien
+Damit wird berechnet, wie viel du jeden Tag für dein Ziel essen solltest. Diese Angaben bleiben in deinem Konto.
+Größe (cm)
+Geburtsjahr
+Geschlecht
+Mann
+Frau
+Ziel
+Mein Gewicht halten
+Aktivität außerhalb des Trainings
+Gering, fast den ganzen Tag im Sitzen
+Mittel, 3- bis 5-mal Sport pro Woche
+Hoch, ich bewege mich viel
+Geschätzter Verbrauch {} kcal
+Ziel {} kcal ({})
+{} g Eiweiß. {}
+Mein kcal-Ziel (freiwillig)
+Mein Eiweiß in g (freiwillig)
+Deine Aufstehzeit und deine Schlafdauer ergeben die Schlafenszeit auf der Startseite.
+Aufstehen
+Standard
+Hell
+Dunkel
+Darstellung
+Hell, dunkel oder standardmäßig wie dein Handy.
+Design
+Alles ist in deinem Konto gespeichert. Du kannst zur Sicherheit oder zum Aufheben eine Kopie herunterladen.
+Alles bleibt auf diesem Gerät: Lade ab und zu eine Sicherung herunter.
+Vollständige Sicherung herunterladen
+Sicherung
+{} Trainings, {} Wiegungen, {} Mahlzeiten, {} Fotos.{}
+Meine Daten kopieren
+Datei importieren
+Rundgang und Test
+Sieh dir den Rundgang noch einmal an oder spiel die Anmeldung wie ein neuer Gast durch, ohne dein Konto zu ändern.
+Rundgang noch einmal ansehen
+Anmeldung testen
+Angemeldet: {}. Deine Daten sind in deinem Konto gespeichert.
+Testmodus, ohne Konto. Deine Daten verschwinden, wenn du dich abmeldest.
+Mein Konto löschen
+Mein Konto
+Abmelden
+erlaubt
+nicht erlaubt
+Deine Fotos und Texte zu Mahlzeiten werden an Google geschickt, wenn du eine Analyse anforderst.
+Ohne deine Zustimmung wird nichts an Google geschickt.
+Zustimmung zurückziehen
+Datenschutz
+Was GoPeak speichert, warum, und wie du alles löschst.
+Datenschutzseite lesen
+Analyse durch die KI von Google
+Im Bett um
+An die KI von Google senden?
+Um eine Mahlzeit zu berechnen oder eine Übungsanleitung zu schreiben, schickt GoPeak an
+das Foto oder den Text, den du eingibst. Dein Name, deine E-Mail und dein Gewicht werden nicht gesendet.
+Google kann sie nutzen, um seine Produkte zu verbessern, und Menschen können sie lesen. Vermeide Fotos, auf denen jemand oder private Infos zu sehen sind.
+Erlauben
+Ablehnen
+Wenn du ablehnst, kannst du deine Mahlzeiten von Hand eingeben. Du kannst es dir in den Einstellungen anders überlegen.
+Mehr erfahren
+Dein Konto, deine Trainings, Mahlzeiten, Wiegungen, Gewohnheiten und Fotos werden für immer gelöscht, hier und auf deinen anderen Geräten.
+Sie können nicht wiederhergestellt werden.
+Zuerst eine Sicherung herunterladen
+Endgültig löschen
+Schreib SUPPRIMER zur Bestätigung
+Wird gelöscht…
+Das Löschen ist noch nicht verfügbar
+Nicht alle Fotos konnten gelöscht werden. Dein Konto besteht noch, versuch es noch einmal.
+Das Löschen hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.
+Konto gelöscht
+Deine Daten und Fotos wurden gelöscht.
+Zurück zur Startseite
+Heutige Wiegung
+Diese Wiegung löschen
+Gewicht in kg
+Gewicht in Kilo
+{} [Aufwärmsatz|Aufwärmsätze]
+Supersatz mit der nächsten
+Als Bild teilen
+{} [Training|Trainings]
+und {} km
+Sekunden
+Minuten
+{} pro Training
+{} Trainings
+Score 4·6·max (Gewicht × max. Wdh.)
+Höchstes Gewicht pro Training
+Methode 4 langsam
+Abstand zwischen Platten (kg)
+Einseitig
+Ja (L/R)
+Eiweiß {} g
+Kohlenhydrate {} g
+Fett {} g
+Mahlzeit bearbeiten
+Neue Mahlzeit
+Gramm {}
+{} kcal / 100 g
+Favorit
+Zu Favoriten
+Diese Mahlzeit löschen
+Name der Mahlzeit
+Zeitpunkt
+Lebensmittel hinzufügen: z. B. 2 Eier
+Zu berechnendes Lebensmittel
+Lebensmittel
+Gramm
+Eiweiß / 100 g
+Eiweiß pro 100 g
+Kohlenhydrate / 100 g
+Kohlenhydrate pro 100 g
+Fett / 100 g
+Fett pro 100 g
+Lebensmittel
+Menge in Gramm
+Produkt suchen (Open Food Facts)
+Werte von Hand eingeben
+Vorher / nachher
+{} Tage Abstand
+Das neueste löschen
+Prüfe Dauer und Strecke
+Hake mindestens einen Satz ab (Aufwärmen zählt nicht)
+Prüfe Gewichte und Wiederholungen
+Training
+Training geändert
+Training beendet
+{} [Satz|Sätze]
+bravo
+{} kg
+Schreib das Gesamtgewicht, mit Stange.
+Gesamtgewicht (kg)
+Stange
+Die Scheiben in deinem Studio
+Schreib ein Gewicht zwischen 0 und 600 kg.
+Die Stange wiegt schon {} kg.
+Auf jeder Seite
+Nur die Stange
+Mit deinen Scheiben ist das nächste Gewicht darunter {}.
+Dauer
+Belastung
+bewegt
+Sätze
+Satz
+{} kg × {}
+Neuer Rekord
+{} weitere [Übung|Übungen]
+Training teilen
+neue Rekorde
+Vorschau deines Trainingsbilds
+Ein Bild für deine Story oder zum Verschicken. Dein Gewicht und deine Notizen stehen nicht darauf.
+Wird vorbereitet…
+Bild teilen
+Bild nicht verfügbar
+Bild heruntergeladen
+Verbleibende Zeit bis 48 h Pause pro Muskel. Das ist ein allgemeiner Richtwert, hör auch auf dein Gefühl.
+Erholt
+Erholung seit deinem letzten Training
+Funke
+Rosa Flamme
+Violette Flamme
+Blaue Flamme
+Goldene Flamme
+Trag deine Trainings in den Plan ein, um sie zu entzünden
+Training gemacht, deine Flamme brennt
+Ruhetag, deine Flamme brennt weiter
+Mach das heutige Training, um sie zu behalten
+Sie entzündet sich bei deinem nächsten Training
+Mach das heutige Training, um sie zu entzünden
+{} Joker
+{} [Tag|Tage]
+noch {} Tage bis zur nächsten
+Ein Joker hat deine Flamme gerettet
+{} [Tag|Tage] Flamme
+Rekord: {} [Tag|Tage]
+So entzündet sie sich
+Mach das Training aus deinem Plan. Ein anderes Training am selben Tag zählt auch. An Ruhetagen brennt sie weiter.
+Deine Joker: {} von 2
+Du bekommst alle 7 Flammentage einen. Verpasst du ein geplantes Training, springt ein Joker automatisch ein. Ohne Joker beginnt die Flamme wieder bei null.
+{} Tage in Folge
+{} von {} Trainings diese Woche. Neustart am Montag.
+Ziel erreicht: {} [Training|Trainings] diese Woche
+deine Serie fortzusetzen
+diese Woche zu schaffen
+Noch {} [Training|Trainings], um {}
+erfolgreiche Wochen in Folge
+erfolgreiche Woche
+Starte deine Serie
+und {} [weiterer Rekord|weitere Rekorde]
+{} kg bei {}. Bravo!
+Du hast {} % mehr bewegt als in der Woche davor.
+Trainingsziel erreicht, weiter so.
+{} % deiner Gewohnheiten geschafft, gut gemacht.
+Diese Woche ist nichts gespeichert.
+Die Woche ist noch nicht vorbei, es bleibt Zeit.
+Eine ruhigere Woche. Die nächste beginnt wieder bei null.
+Rückblick
+davon {} Cardio
+letzte Wiegung
+keine Wiegung
+Eiweiß pro Tag
+keine Mahlzeit notiert
+kcal pro Tag
+Durchschnitt über {} [Tag|Tage] mit notierten Mahlzeiten.
+Geschlagene Rekorde
+[Training|Trainings]
+bewegt{}
+der Gewohnheiten geschafft
+Los!
+Minus 15 Sekunden
+Plus 15 Sekunden
+Pause beenden
+Es wurde nichts gesendet. Du kannst die Werte von Hand eingeben.
+Zu viele Anfragen, versuch es gleich noch einmal
+Der Analysedienst ist überlastet, versuch es in einer Minute noch einmal
+Antwort der KI unlesbar, versuch es noch einmal
+Automatische Berechnung nicht verfügbar, gib die Werte ein
+Berechnung nicht möglich
+versuch es noch einmal
+Ich habe kein Lebensmittel erkannt
+Ich habe kein Lebensmittel erkannt, füge sie von Hand hinzu
+Fotoanalyse nicht verfügbar, gib die Lebensmittel ein
+KI für Mahlzeiten
+Analyse nicht möglich
+Trinken
+Ernährungsziel
+Kreatin
+Lernen
+Frontheben
+Handgelenkcurls
+Laufen auf dem Laufband
+Rudergerät
+Treppensteiger
+Laufen
+Seilspringen
+Hampelmänner
+Burpees
+Knieheben
+Bergsteiger
+Dehnung Quadrizeps
+Dehnung Beinbeuger
+Dehnung Waden
+Dehnung Gesäß
+Dehnung Adduktoren
+Dehnung Hüftbeuger
+Dehnung Brust
+Dehnung Schultern
+Dehnung Trizeps
+Dehnung Rücken
+Dehnung Bauch
+Wie heißt du?
+Um dich auf der Startseite zu begrüßen.
+Dein Vorname
+Du bist…
+Das ändert die Berechnung deiner Kalorien.
+Ein Mann
+Eine Frau
+Du kannst es jederzeit ändern.
+Etwas mehr essen, als du brauchst
+Stabil bleiben und besser werden
+Etwas weniger essen, Muskeln halten
+Wie groß bist du?
+Und dein Gewicht?
+Dein heutiges Gewicht, ungefähr.
+Welches Gewicht willst du erreichen?
+Dein Geburtsjahr?
+Jahr
+Dein Alltag, ohne Training?
+Eher sitzend
+Büro, Unterricht, wenig Gehen
+Ich gehe ein bisschen
+Ein paar Wege zu Fuß
+Ich bewege mich viel
+Im Stehen oder in Bewegung
+Wo trainierst du?
+Damit schlagen wir dir passende Programme vor.
+Mit Maschinen und freien Gewichten
+Mit wenig oder ohne Geräte
+Beides
+Je nach Tag
+Wie viel Zeit gibst du dir?
+Eine kurze, intensive Challenge
+Das richtige Tempo, um Veränderung zu sehen
+Eine echte Verwandlung
+Was willst du verfolgen?
+Du hakst sie jeden Tag auf der Startseite ab.
+Andere Gewohnheit
+Füge weitere Gewohnheiten hinzu
+Fertig!
+Das schlägt GoPeak dir für den Anfang vor.
+Mein Konto erstellen
+g Eiweiß
+Nahrungsergänzung
+Kein Zucker
+Kein Naschen
+Obst und Gemüse
+Unterarmstütz
+30 min gehen
+Kein Bildschirm vor dem Schlafen
+Lesen
+Fertig, {}!
+Muskeln aufbauen
+Fett verlieren
+dein Gewicht halten
+Um {}, ausgehend von {} kg. Alles lässt sich danach in den Einstellungen anpassen.
+Ein paar Fragen, und dein Tracking ist startklar.
+Schon ein Konto? Anmelden
+Angemeldet: {}
+Deine Verwandlung an einem Ort.
+Schick sie in dein Konto, um sie überall wiederzufinden.
+Meine Daten in mein Konto senden
+Konto wechseln
+Hast du eine Übertragungsdatei?
+Datei wählen
+Gib deine Größe in cm an
+Gib dein aktuelles Gewicht in kg an
+{} / {} Fotos
+Wird in deinem Konto gespeichert…
+Daten importiert
+Import unterbrochen, versuch es noch einmal
+{} / {} Trainings
+Deine Daten werden geladen…
+Lesen nicht möglich
+Deine Daten konnten nicht geladen werden. Es wurde nichts geändert: Lade die Seite gleich neu.
+Melde dich an
+Deine Daten werden importiert…
+Meine Daten importieren
+Testmodus: Es wird nichts gespeichert.
+Beenden
+Testwerkzeuge eingeblendet
+Testwerkzeuge ausgeblendet
+Datendatei nicht gefunden
+Test beendet: Dein Profil ist unverändert
+Auf diesem Gerät wurde nichts gefunden
+Zustimmung zurückgezogen
+Ziele gespeichert
+Perfekter Tag
+Alle deine Gewohnheiten sind abgehakt
+Übung erstellt
+Training gelöscht
+Programm beendet: Deine Trainings bleiben
+Löschen bestätigen
+Beende zuerst das laufende Training
+Weiter
+Mahlzeit hinzugefügt
+Name, Gramm und kcal nötig
+Wird vorbereitet… (mit Fotos)
+Speichern abgebrochen oder abgelehnt
+Sicherung heruntergeladen
+Sicherung nicht möglich
+Test läuft…
+Schlüssel auf diesem Gerät gespeichert
+Schlüssel entfernt
+Tippe den Namen eines Produkts ein
+Suche…
+{} kcal/100 g
+Kein Produkt gefunden.
+Suche nicht möglich, versuch es noch einmal.
+Hinzugefügt: 100 g, bitte anpassen
+Zu Favoriten hinzugefügt
+Aus Favoriten entfernt
+Füge mindestens ein Lebensmittel hinzu
+Bestätigen ({})
+Fotos gelöscht
+Foto gelöscht
+Bestätigen
+Schlaf gespeichert
+Gelöscht
+Daten kopiert
+Kopieren abgelehnt
+Gib ein Gewicht zwischen 20 und 300 kg ein
+Keine Übung gefunden.
+„{}“ erstellen
+Diese Datei ist keine GoPeak-Sicherung
+Senden {} / {}…
+Fotos hinzugefügt
+Foto bearbeiten
+Neues Foto
+Pose
+GoPeak, dein Tracker für Training und Ernährung
+GoPeak vereint deine Trainings, deine Ernährung und deine Fortschritte an einem Ort, im Studio wie zu Hause.
+Folge einem Programm oder erstelle deine Trainings. Notiere Gewichte und Wiederholungen, mit Pausentimer und einer Anleitung zu den Übungen.
+Füge eine Mahlzeit per Foto oder in ein paar Worten hinzu. GoPeak schätzt Kalorien, Eiweiß, Kohlenhydrate und Fett, und du kannst korrigieren.
+Sieh zu, wie sich dein Gewicht, deine Rekorde und deine Fortschrittsfotos entwickeln.
+Ziele und Gewohnheiten
+Muskelaufbau, Halten oder Abnehmen: Hake jeden Tag deine Gewohnheiten ab, wie Schlaf oder Trinken.
+Ohne Konto lesen
+Kostenlose Trainingsprogramme
+Übungen in Zeichnungen erklärt
+Kalorien- und Eiweißrechner
+Letzter Schritt: Erstelle dein Konto, um deine Antworten zu speichern und auf allen Geräten wiederzufinden.
+Melde dich an, um deine Daten wiederzufinden.
+(mind. 8 Zeichen)
+Anmelden
+Ich habe schon ein Konto
+Konto erstellen
+Passwort vergessen?
+Mit Apple fortfahren
+Mit Google fortfahren
+Mit meiner Telefonnummer
+E-Mail
+Passwort
+E-Mail oder Passwort falsch.
+Mit dieser E-Mail gibt es schon ein Konto.
+Bestätige zuerst deine E-Mail (sieh in dein Postfach).
+Passwort zu schwach: mindestens 8 Zeichen.
+Zu viele Versuche, versuch es in ein paar Minuten noch einmal.
+Das hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.
+Wird geöffnet…
+Anmeldung abgebrochen oder nicht möglich. Versuch es noch einmal.
+Deine Telefonnummer (z. B.: 06 12 34 56 78)
+Code wird per SMS gesendet…
+Per SMS erhaltener Code
+Code falsch oder abgelaufen.
+Schreib oben deine E-Mail hinein.
+Wenn es dieses Konto gibt, haben wir dir einen Link per E-Mail geschickt.
+Fülle E-Mail und Passwort aus.
+Passwort zu kurz: mindestens 8 Zeichen.
+Konto wird erstellt…
+Anmeldung läuft…
+Konto erstellt. Öffne die Bestätigungsmail und melde dich dann hier an.
+Wähle dein neues Passwort (mindestens 8 Zeichen)
+Das Passwort konnte nicht geändert werden.
+Passwort geändert.
+Tag
+Tage
+Woche
+kg
+Rücken
+Beine
+Rosa
+links
+Maschine
+Unterarme
+Unterkörper
+Oberkörper
+Eiweiß
+{} Tage/Woche
+{} kcal
+und
+Sprache
+Die Sprache der ganzen Seite. Die Artikelseiten bleiben auf Französisch.
+{} pro Tag
+Woche
+Konzentrationscurls
+Quadrizeps, Waden, Gesäß, Beinbeuger
+Fang mit 3 bis 5 Minuten Gehen an und werde dann langsam schneller.
+Setz den Fuß unter dir auf, nicht weit vor dir, mit kurzen, schnellen Schritten.
+Halte den Oberkörper aufrecht und die Schultern locker.
+Sich an den Griffen festhalten.
+Vom Laufband steigen, bevor es steht.
+Setz den Fuß unter dir auf, nicht weit vor dir.
+Waden, Gesäß, Beinbeuger, Quadrizeps
+Geh schnell genug, um stärker zu atmen, aber noch reden zu können.
+Rolle den Fuß von der Ferse bis zu den Zehen ab.
+Schwing die Arme mit, Ellbogen gebeugt.
+Zu große Schritte machen.
+Auf die Füße schauen.
+Gesäß, Waden, Beinbeuger, Quadrizeps
+Stell auf dem Laufband 5 bis 12 % Steigung ein und ein Tempo, bei dem du noch reden kannst.
+Drück den Boden mit der Ferse nach hinten, dann mit dem Vorfuß.
+Schwing die Arme mit und lehn dich nur ganz leicht nach vorne.
+Sich an die Griffe hängen: Dann bringt die Steigung nichts mehr.
+Die Steigung gleich am Anfang auf das Maximum stellen.
+Quadrizeps, Gesäß, Beinbeuger, Rücken
+Füße flach auf den Pedalen, Oberkörper aufrecht.
+Drück mit den Beinen und zieh gleichzeitig an den Griffen.
+Halte ein gleichmäßiges Tempo und erhöhe dann den Widerstand.
+Sich über das Gerät beugen.
+Den Schwung die Arbeit machen lassen.
+Quadrizeps, Gesäß, Beinbeuger, Waden
+Stell den Sattel auf Hüfthöhe: Bein unten fast gestreckt.
+Tritt rund, mit einem Widerstand, den du spürst.
+Halte den Rücken lang und die Schultern tief.
+Sattel zu niedrig: Das belastet die Knie.
+Widerstand auf null.
+Stell den Sattel auf Hüfthöhe.
+Behalte immer etwas Widerstand.
+Wechsle zwischen schnellen und schwereren Abschnitten.
+Sattel zu niedrig.
+Ohne Widerstand treten.
+Rücken, Quadrizeps, Gesäß, Bizeps
+Drück zuerst mit den Beinen, Arme gestreckt.
+Wenn die Beine fast gestreckt sind, öffne den Oberkörper und zieh den Griff zu den unteren Rippen.
+Geh in umgekehrter Reihenfolge zurück: Arme, Oberkörper, Beine.
+Zuerst mit den Armen ziehen.
+Den Rücken rund machen.
+Öffne den Oberkörper und zieh den Griff zu den unteren Rippen.
+Geh in umgekehrter Reihenfolge zurück.
+Gesäß, Quadrizeps, Beinbeuger, Waden
+Setz den ganzen Fuß auf die Stufe.
+Drück mit der Ferse nach oben, Oberkörper fast aufrecht.
+Halte ein Tempo, das du mehrere Minuten schaffst.
+Das ganze Gewicht auf die Griffe stützen.
+Nur auf den Zehenspitzen steigen.
+Setz den ganzen Fuß auf das Pedal.
+Drück mit der Ferse, Oberkörper fast aufrecht.
+Halte ein gleichmäßiges Tempo.
+Sich auf die Griffe stützen.
+Nur winzige Bewegungen machen.
+Waden, Quadrizeps, Unterarme
+Ellbogen nah am Körper, dreh das Seil aus den Handgelenken.
+Spring flach, 2 bis 3 cm, auf dem Vorfuß.
+Mach Runden von 30 Sekunden bis 1 Minute, mit Pausen.
+Zu hoch springen.
+Mit steifen Beinen landen.
+Schultern, Gesäß, Waden
+Steh aufrecht, Füße zusammen, Arme am Körper.
+Spring, öffne die Füße und heb die Arme über den Kopf.
+Spring zurück, Knie locker.
+Hart auf den Fersen landen.
+Die Arme nur halb heben.
+Quadrizeps, Brust, Trizeps, Bauch
+Geh in die Hocke, setz die Hände auf und wirf die Füße nach hinten.
+Mach einen Liegestütz, Körper gerade.
+Hol die Füße zurück und spring mit den Armen nach oben.
+Den Rücken in der Stützposition durchhängen lassen.
+So schnell werden, dass der Liegestütz keiner mehr ist.
+Quadrizeps, Bauch, Waden
+Lauf auf der Stelle und zieh die Knie bis auf Hüfthöhe.
+Bleib auf dem Vorfuß, Oberkörper aufrecht.
+Gib mit den Armen den Rhythmus vor.
+Sich nach hinten lehnen.
+Die Knie kaum heben.
+Bauch, Schultern, Quadrizeps
+In der Liegestützposition, Arme gestreckt, Hände unter den Schultern.
+Zieh ein Knie zur Brust, dann das andere, schnell.
+Halte die Hüfte tief.
+Gesäß in der Luft.
+Hände zu weit vorne.
+Rücken, Schultern, Bauch
+Fang mit ein paar langsamen Bahnen an.
+Mach jeden Zug lang, statt die Arme schneller zu bewegen.
+Atme im Wasser aus und zur Seite ein.
+Die Luft anhalten.
+Zu schnell starten.
+Fang locker an: Du solltest beim Laufen reden können.
+Mach kurze, schnelle Schritte, Fuß unter dir.
+Halte die Schultern locker und die Arme nah am Körper.
+Die Strecke auf einmal stark erhöhen.
+Halte die Schultern locker.
+Steh aufrecht und greif deinen Knöchel hinter dir. Halt dich an einer Wand fest, wenn du das Gleichgewicht verlierst.
+Halte die Knie zusammen und zieh die Ferse zum Gesäß.
+Spann das Gesäß an, halte 30 Sekunden und wechsle dann das Bein.
+Ins Hohlkreuz gehen.
+Das Knie zur Seite wegdrehen.
+Beinbeuger, Waden, unterer Rücken
+Steh aufrecht, Füße zusammen, und beug dich aus der Hüfte.
+Lass Arme und Kopf hängen, ohne Druck.
+Atme langsam aus und halte 30 Sekunden.
+Ruckartig wippen.
+Die Knie durchdrücken: Beug sie leicht, wenn es zu stark zieht.
+Hände an einer Wand, ein Bein weit hinten.
+Halte das hintere Bein gestreckt und die Ferse am Boden.
+Schieb das Becken zur Wand, halte 30 Sekunden und wechsle dann.
+Die Ferse abheben.
+Den hinteren Fuß nach außen drehen.
+Brust, vordere Schultern, Bizeps
+Im Türrahmen, Unterarme auf jeder Seite angelegt.
+Mach einen Schritt nach vorne und lass die Brust sich öffnen.
+Halte 30 Sekunden und atme ruhig.
+Den Rücken hohl machen.
+Weitermachen, obwohl die Schulter wehtut.
+Schultern, oberer Rücken
+Führ einen gestreckten Arm vor die Brust.
+Zieh ihn mit dem anderen Arm zu dir.
+Halte die Schulter tief, halte 30 Sekunden und wechsle dann.
+Die Schulter zum Ohr ziehen.
+Auf den Ellbogen drücken.
+Trizeps, breiter Rückenmuskel
+Heb einen Arm und beug den Ellbogen: Die Hand geht den Rücken hinunter.
+Schieb mit der anderen Hand den Ellbogen sanft nach hinten.
+Halte 30 Sekunden und wechsle dann.
+Den Kopf nach vorne neigen.
+Den Rücken durchdrücken.
+Breiter Rückenmuskel, unterer Rücken, Schultern
+Auf den Knien, setz dich auf die Fersen.
+Beug dich vor und schieb die Hände so weit wie möglich nach vorne.
+Lass den Rücken locker und halte 30 bis 60 Sekunden.
+Das Gesäß von den Fersen abheben.
+Quadrizeps, Gesäß
+Ein Knie am Boden, der andere Fuß weit vorne.
+Spann das Gesäß des hinteren Beins an und schieb das Becken vor.
+Halte den Oberkörper aufrecht, halte 30 Sekunden und wechsle dann.
+Ins Hohlkreuz gehen, statt das Becken vorzuschieben.
+Das vordere Knie weit über den Fuß schieben.
+Gesäß, unterer Rücken
+Auf dem Rücken, greif deine Beine und zieh die Knie zur Brust.
+Halte Kopf und Schultern am Boden.
+Atme aus und halte 30 Sekunden.
+Den Kopf heben.
+Ruckartig ziehen.
+Im Sitzen, Fußsohlen aneinander.
+Halte deine Füße und lass die Knie sinken.
+Beug dich leicht vor, Rücken lang, und halte 30 Sekunden.
+Fest auf die Knie drücken.
+Bauch, Brust
+Auf dem Bauch, Hände neben den Schultern am Boden.
+Drück sanft mit den Händen, um die Brust zu heben.
+Halte das Becken nah am Boden und halte 20 bis 30 Sekunden.
+Den unteren Rücken zwingen: Geh weniger hoch.
+Den Kopf zwischen die Schultern ziehen.
+Brust, vordere Schultern, Trizeps
+Hände auf einer stabilen, erhöhten Fläche (Bank, fester Tisch), Körper ganz gerade.
+Senk die Brust zur Fläche, Ellbogen bei 45°.
+Drück dich hoch und bleib dabei fest.
+Eine Fläche, die wackelt.
+Durchhängender Rücken oder Gesäß in der Luft.
+Unterarme
+Im Sitzen, Unterarme auf den Oberschenkeln oder einer Bank, Handgelenke frei.
+Heb das Gewicht nur durch Beugen der Handgelenke.
+Senk es langsam ab.
+Zu viel Gewicht.
+Die Unterarme abheben.
+Im Sitzen, Rücken angelehnt, Griffe in den Händen.
+Roll den Oberkörper nach vorne und atme dabei aus.
+Geh langsam zurück, ohne den Bauch zu lockern.
+Mit den Armen ziehen.
+Im Sitzen, Arme flach auf dem Polster.
+Heb das Gewicht, indem du den Bizeps anspannst.
+Senk es langsam ab, bis die Arme fast gestreckt sind.
+Die Arme vom Polster abheben.
+Das Gewicht unten fallen lassen.
+Trizeps, vordere Schultern
+Hände auf der Kante eines stabilen Stuhls, Gesäß knapp davor, Füße am Boden.
+Beug die Ellbogen nach hinten, um abzusenken, Rücken nah am Stuhl.
+Drück dich mit den Händen wieder hoch.
+Ein Stuhl, der rutscht: Stell ihn an eine Wand.
+Zu tief gehen oder die Schultern hochziehen.
+Arme oben, Ellbogen nah am Kopf, Gewicht hinter dem Nacken.
+Streck die Arme nach oben, ohne die Ellbogen zu bewegen.
+Senk langsam hinter den Kopf ab.
+Ellbogen, die nach außen gehen.
+Im Sitzen oder Stehen, Kurzhantel mit beiden Händen über dem Kopf.
+Beug die Ellbogen, um die Hantel hinter den Kopf zu senken.
+Streck die Arme, um sie wieder zu heben.
+Schultern, Trizeps
+Im Sitzen, Rücken gerade an der Lehne, Hanteln auf Ohrhöhe.
+Drück über den Kopf, ohne die Hanteln aneinanderzuschlagen.
+Senk langsam bis zu den Ohren ab.
+Nicht tief genug absenken.
+Hintere Schultern, oberer Rücken
+Sitz mit dem Gesicht zur Maschine, Brust an der Lehne, Arme gestreckt nach vorne.
+Führ die Arme nach hinten und zieh die Schulterblätter zusammen.
+Geh langsam nach vorne zurück.
+Die Schultern hochziehen.
+Mit dem Oberkörper Schwung holen.
+Rudern im Sitzen
+Rücken (Mitte), Bizeps
+Im Sitzen, Füße abgestützt, Rücken gerade, Arme gestreckt.
+Zieh den Griff zum Bauch und die Schulterblätter zusammen.
+Geh langsam zurück, ohne den Rücken rund zu machen.
+Vor und zurück schaukeln.
+Auf einer Bank liegend, Stange über der Stirn, Arme gestreckt.
+Beug die Ellbogen, um die Stange zur Stirn zu senken, Ellbogen fest.
+Die Schultern während der Bewegung mitbewegen.
+Gesäß, Beinbeuger
+Oberer Rücken an einer Bank, Stange auf der Hüfte, Füße flach.
+Heb die Hüfte, bis Schultern, Hüfte und Knie eine Linie bilden.
+Spann das Gesäß oben an und senk langsam ab.
+Oben ins Hohlkreuz gehen.
+Füße zu weit weg oder zu nah am Gesäß.
+Obere Brust, vordere Schultern, Trizeps
+Bank auf 30-45° gestellt, Schulterblätter zusammen und fest auf der Bank.
+Senk die Stange oder die Hanteln zur oberen Brust.
+Drück nach oben, ohne die Ellbogen durchzudrücken.
+Bank zu steil: Dann wird es eine Schulterübung.
+Das Gesäß von der Bank abheben.
+Bank auf 30-45° gestellt, Hanteln über den Schultern.
+Senk langsam ab, Ellbogen bei 45° zum Oberkörper.
+Drück hoch und bring die Hanteln oben etwas zusammen.
+Bank zu steil.
+Zu schnell und ohne Kontrolle absenken.
+Bank auf 30-45° gestellt, Schulterblätter zusammen.
+Senk das Gewicht zur oberen Brust.
+Im Liegen, Schulterblätter zusammen, Füße ganz flach.
+Senk die Stange zur Mitte der Brust, Ellbogen bei 45°.
+Drück nach oben und halte den Rücken leicht gewölbt.
+Die Stange auf der Brust abprallen lassen.
+Ellbogen zu weit außen (90°), schlecht für die Schultern.
+Brust, Trizeps
+Auf dem Boden liegend, Hanteln über der Brust.
+Senk ab, bis die Ellbogen den Boden berühren.
+Drück kontrolliert nach oben.
+Die Ellbogen auf den Boden fallen lassen.
+Den Rücken stark wölben.
+An der Maschine sitzend, Arme leicht gebeugt.
+Führ die Arme vor dir zusammen und spann die Brust an.
+Geh langsam zurück und spür die Dehnung.
+Mit den Armen drücken, statt zusammenzuführen.
+Zu weit nach hinten gehen.
+Arme leicht gebeugt, Oberkörper stabil.
+Öffne die Arme im Bogen, bis du die Dehnung spürst.
+Schließ sie und spann die Brust an.
+Die Ellbogen beugen und strecken (dann wird es Bankdrücken).
+Untere Brust, Trizeps
+Arme gestreckt, Oberkörper leicht nach vorne geneigt.
+Senk ab, bis die Ellbogen bei 90° sind.
+Drück dich kräftig wieder hoch.
+Zu tief absenken: schlecht für die Schultern.
+Mit den Beinen schaukeln.
+Trizeps, Brust
+Hände zusammen unter der Brust, Zeigefinger und Daumen berühren sich.
+Senk ab und halte den Körper fest.
+Drück hoch und halte die Ellbogen nah am Körper.
+Gesäß in der Luft oder durchhängender Rücken.
+Zu kurze Bewegung.
+Hände etwas breiter als die Schultern, Körper ganz gerade.
+Senk die Brust bis knapp über den Boden, Ellbogen bei 45°.
+Nur halb absenken.
+Im Stehen oder Sitzen, Stange auf Höhe der Schlüsselbeine.
+Drück über den Kopf und spann den Bauch an.
+Senk langsam bis zu den Schlüsselbeinen ab.
+Stark ins Hohlkreuz gehen.
+Die Stange vor das Gesicht statt über den Kopf drücken.
+Im Sitzen, Rücken gerade, Hanteln auf Ohrhöhe.
+Vordere Schultern
+Im Stehen, Hanteln oder Kabel vor den Oberschenkeln.
+Heb die fast gestreckten Arme bis auf Schulterhöhe.
+Schaukeln, um hochzukommen.
+Über Schulterhöhe gehen.
+Schultern (seitlicher Teil)
+Im Stehen, Ellbogen leicht gebeugt.
+Heb die Arme zur Seite bis auf Schulterhöhe.
+Senk langsam ab, ohne fallen zu lassen.
+Die Schultern hochziehen (Trapez).
+Rücken (breiter Rückenmuskel), Bizeps
+Hände etwas breiter als die Schultern, Arme gestreckt.
+Zieh die Brust zur Stange, Schulterblätter zusammen.
+Senk dich kontrolliert ganz ab.
+Halbe Wiederholungen.
+Schaukeln.
+Im Sitzen, Oberschenkel fixiert, Arme gestreckt.
+Zieh die Stange zur oberen Brust, Oberkörper leicht geneigt.
+Geh langsam zurück, bis die Arme gestreckt sind.
+Hinter den Nacken ziehen.
+Sich zu weit nach hinten lehnen.
+Rücken, Bizeps
+Unter einem festen Tisch liegend, Hände an der Kante.
+Zieh die Brust zum Tisch, Körper fest.
+Senk kontrolliert ab.
+Hüfte, die absinkt.
+Wackeliger Tisch: Prüf ihn vorher.
+Rücken (Mitte, breiter Rückenmuskel), Bizeps
+Oberkörper vorgebeugt, Rücken ganz gerade, Knie gebeugt.
+Zieh zum Unterbauch und die Schulterblätter zusammen.
+Runder Rücken.
+Sich aufrichten, um zu schummeln.
+Im Sitzen, Rücken gerade, Arme gestreckt.
+Vor und zurück schaukeln.
+Rücken gerade, Oberkörper stabil.
+Zieh und führ die Schulterblätter zusammen.
+Geh langsam zurück.
+Nur mit den Armen ziehen.
+Breiter Rückenmuskel, Brust
+Im Liegen, Hantel oder Stange über der Brust, Arme fast gestreckt.
+Senk im Bogen hinter den Kopf ab.
+Führ wieder über die Brust zurück.
+Die Ellbogen stark beugen.
+Zu weit absenken.
+Beinbeuger, Gesäß, unterer Rücken
+Im Stehen, Gewicht vor den Oberschenkeln, Knie leicht gebeugt.
+Senk ab, indem du das Gesäß nach hinten schiebst, Rücken gerade.
+Komm hoch und spann das Gesäß an.
+Die Knie zu stark beugen (dann wird es eine Kniebeuge).
+Rücken, Gesäß, Beinbeuger
+Stange über der Mitte der Füße, Rücken gerade.
+Drück den Boden weg und richte dich auf, Stange nah an den Beinen.
+Runder Rücken: gefährlich.
+Stange weit weg vom Körper.
+Unterer Rücken, Gesäß
+Auf dem Bauch, Arme nach vorne.
+Heb Arme und Beine gleichzeitig, Blick zum Boden.
+Halte 1 bis 2 Sekunden und senk dann ab.
+Den Kopf nach oben heben.
+Zu schnell machen.
+Unterarme aufgelegt, Handgelenke frei.
+Heb das Gewicht mit den Handgelenken.
+Die Arme benutzen.
+Bizeps, Unterarme
+Im Stehen, Hanteln im neutralen Griff (Daumen nach oben).
+Heb und halte die Ellbogen am Körper.
+Mit dem Oberkörper schaukeln.
+Die Ellbogen abspreizen.
+Maschine eingestellt, Knie auf Höhe der Achse.
+Zieh die Fersen zum Gesäß.
+Die Hüfte abheben.
+Im Stehen, Ellbogen am Körper.
+Senk langsam ab, bis die Arme gestreckt sind.
+Nicht ganz absenken.
+Ellbogen fest, nah am Körper.
+Streck die Arme ganz durch.
+Ellbogen, die sich bewegen.
+Den Oberkörper beugen, um zu schummeln.
+Hinterer Fuß auf einer Bank oder einem Stuhl.
+Senk das hintere Knie zum Boden, Oberkörper aufrecht.
+Drück dich mit dem vorderen Fuß hoch.
+Vorderes Knie, das nach innen kippt.
+Vorderer Fuß zu nah an der Bank.
+Hantel an der Brust, Füße schulterbreit.
+Geh zwischen die Knie hinunter, Rücken gerade.
+Drück dich mit den Fersen hoch.
+Fersen, die abheben.
+Füße schulterbreit, Zehen leicht nach außen.
+Senk das Gesäß nach hinten, Oberschenkel mindestens parallel zum Boden.
+Knie, die nach innen kippen.
+Runder Rücken oder Fersen, die abheben.
+Rücken fest an der Lehne, Füße schulterbreit.
+Senk ab, bis die Knie bei 90° sind.
+Drück, ohne die Knie durchzudrücken.
+Unterer Rücken, der sich abhebt.
+Die Knie oben durchdrücken.
+Im Sitzen, Knie auf Höhe der Maschinenachse.
+Streck die Beine ganz durch.
+Großer Schritt nach vorne, Oberkörper aufrecht.
+Senk das hintere Knie bis knapp über den Boden.
+Drück dich mit dem vorderen Fuß wieder hoch.
+Vorderes Knie, das weit über die Zehen geht.
+Oberkörper nach vorne geneigt.
+Auf dem Rücken, Füße flach, Knie gebeugt.
+Heb das Becken und spann das Gesäß an.
+Halte 1 Sekunde und senk dann ab.
+Mit den Zehen drücken.
+Adduktoren (Innenseite der Oberschenkel)
+Im Sitzen, Rücken an der Lehne.
+Führ die Beine zusammen.
+Gesäß (mittlerer Gesäßmuskel)
+Führ die Beine auseinander.
+Sich nach vorne beugen.
+Im Stehen, Vorfuß auf einer Stufe.
+Geh so hoch wie möglich auf die Zehenspitzen.
+Senk die Fersen unter die Stufe.
+Unten federn.
+Bauch, ganzer Rumpf
+Auf den Unterarmen und Zehenspitzen.
+Körper gerade von Kopf bis Ferse, Bauch und Gesäß angespannt.
+Atme ruhig und halte.
+Gesäß zu hoch oder Hüfte, die absinkt.
+Die Luft anhalten.
+Bauch (unterer Teil)
+Im Hang oder im Liegen, Beine gestreckt.
+Heb die Beine und roll das Becken ein.
+Schräge Bauchmuskeln
+Oberkörper stabil, Bauch angespannt.
+Dreh oder neig den Oberkörper zur Seite.
+Geh langsam zurück und wechsle dann die Seite.
+Am Nacken ziehen.
+Im Liegen, Knie gebeugt, Hände an den Schläfen.
+Roll den oberen Rücken ein und atme aus.
+Am Hals ziehen.
+Den unteren Rücken abheben.
+Füße schulterbreit.
+Senk das Gesäß nach hinten.
+Knie nach innen.
+Rücken gerade, Brust raus.
+Mahlzeit
+Neu
+Unterkörper A
+Unterkörper B
+Unterkörper C
+Uhrzeit
+freiwillig
+Nein
+Ja
+3D-Animation der Bewegung
+Bewegung
+Freie Ansicht
+Vergrößern
+Verkleinern
+Anhalten
+Fortsetzen
+Bewegung ansehen
+Die Strecke ist freiwillig.
+Sekunden
+Hinzufügen
+kcal pro 100 g
+{} neue Rekorde diese Woche
+Ende
+Name
+{} min und {} km
+Minuten
+Foto
+Joker
+Standard
+Glasunschärfe

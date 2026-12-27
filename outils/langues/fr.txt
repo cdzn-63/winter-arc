@@ -37,7 +37,7 @@ Ton jour du défi, ta séance du jour, ton poids et tes habitudes. Touche un ron
 Lance une séance et note tes séries et tes charges. « Créer ma séance » te prépare une séance selon tes réponses. Juste en dessous, tu vois depuis combien de temps tu récupères, muscle par muscle. Dans Exercices, ouvre Musculation, Cardio ou Étirements pour voir tous les exercices, avec une recherche. Le cardio se note en minutes et en km, les étirements en secondes. Touche « Fiche » pour voir le mouvement en 3D, avec les muscles qui travaillent en rouge, et comment bien faire l’exercice. Tu peux zoomer sur un muscle ou tourner autour avec « Vue libre ». Tu peux aussi ajouter un échauffement, changer l’ordre des exercices, en enchaîner deux en superset et calculer les disques à mettre sur la barre. À la fin, partage ta séance en image. Quand tu veux, va dans Programmes : réponds à 8 questions pour avoir un programme sur mesure, ou crée tes propres séances.
 Prends ton assiette en photo ou écris ce que tu as mangé : les calories, les protéines, les glucides et les lipides sont calculés pour toi. Sur ta photo, ajuste chaque quantité avec − et +. La première fois, GoPeak te demande ton accord avant de l’envoyer à l’IA de Google.
 Ta courbe de poids, tes records, ton volume d’entraînement par semaine et par muscle, et tes photos pour voir ton évolution. Glisse le doigt sur la courbe pour lire ton poids à chaque date.
-Ton objectif, tes habitudes, la langue et le thème clair ou sombre : tout se change ici. Tu y trouves aussi la page confidentialité et la suppression du compte.
+Ton objectif, tes habitudes, la langue, le thème clair ou sombre et le flou du verre : tout se change ici. Tu y trouves aussi la page confidentialité et la suppression du compte.
 Fixons tes objectifs
 Quelques réglages rapides pour que tes habitudes collent à ta vie.
 Bienvenue, {} !
@@ -1360,3 +1360,4 @@ minutes
 Photo
 jokers
 auto
+Flou du verre

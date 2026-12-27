@@ -37,7 +37,7 @@ Your challenge day, today’s workout, your weight and your habits. Tap a circle
 Start a workout and log your sets and weights. “Build my workout” prepares one from your answers. Just below, you can see how long you have been recovering, muscle by muscle. In Exercises, open Strength, Cardio or Stretching to see every exercise, with a search. Cardio is logged in minutes and km, stretches in seconds. Tap “Guide” to see the movement in 3D, with the working muscles in red, and how to do it well. You can zoom in on a muscle or turn around it with “Free view”. You can also add a warm-up, reorder exercises, link two as a superset and work out which plates to load on the bar. At the end, share your workout as an image.
 Take a photo of your plate or write what you ate: calories, protein, carbs and fat are calculated for you. On your photo, adjust each amount with − and +. The first time, GoPeak asks for your consent before sending it to Google’s AI.
 Your weight curve, your records, your training volume by week and by muscle, and your photos to see how you change. Slide your finger along the curve to read your weight on any date.
-Your goal, your habits, the language, the light or dark theme: change it all here. You’ll also find the privacy page and account deletion.
+Your goal, your habits, the language, the light or dark theme and the glass blur: change it all here. You’ll also find the privacy page and account deletion.
 Let’s set your goals
 A few quick settings so your habits fit your life.
 Welcome, {}!
@@ -1360,3 +1360,4 @@ minutes
 Photo
 jokers
 auto
+Glass blur

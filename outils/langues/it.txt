@@ -1,0 +1,1363 @@
+Domenica
+Lunedì
+Martedì
+Mercoledì
+Giovedì
+Venerdì
+Sabato
+Colazione
+Pranzo
+Spuntino
+Cena
+Fronte
+Profilo
+Home
+Palestra
+Pasti
+Progressi
+Impostazioni
+Salvato
+Salvataggio non riuscito
+Eliminazione non riuscita
+Obiettivo calorie raggiunto: surplus spuntato ✓
+Pesi
+Stretching
+{} min
+{} km
+/lato
+Riposo
+Sonno
+abitudine spuntata ✓
+Il tuo peso cambia poco ({} kg/sett): +150 kcal.
+Aumenti in fretta (+{} kg/sett): −150 kcal.
+Aumenti di {} kg/sett, è il ritmo giusto.
+Benvenuto su GoPeak
+Un giro di 30 secondi per iniziare bene.
+Il tuo giorno della sfida, l’allenamento di oggi, il peso e le abitudini. Tocca un cerchio per spuntare un’abitudine. La tua fiamma cresce ogni giorno in cui segui il tuo piano: toccala per vedere i tuoi jolly. Qui vedi anche la serie di settimane riuscite e il riepilogo della settimana.
+Avvia un allenamento e annota serie e carichi. «Crea il mio allenamento» te ne prepara uno in base alle tue risposte. Subito sotto vedi da quanto tempo stai recuperando, muscolo per muscolo. In Esercizi, apri Pesi, Cardio o Stretching per vedere tutti gli esercizi, con una ricerca. Il cardio si annota in minuti e km, lo stretching in secondi. Tocca «Scheda» per vedere il movimento in 3D, con i muscoli che lavorano in rosso, e come fare bene l’esercizio. Puoi ingrandire un muscolo o girargli intorno con «Vista libera». Puoi anche aggiungere un riscaldamento, cambiare l’ordine degli esercizi, unirne due in superserie e calcolare i dischi da mettere sul bilanciere. Alla fine, condividi l’allenamento come immagine. Quando vuoi, vai in Programmi: rispondi a 8 domande per avere un programma su misura, o crea i tuoi allenamenti.
+Fotografa il tuo piatto o scrivi cosa hai mangiato: calorie, proteine, carboidrati e grassi vengono calcolati per te. Sulla tua foto, regola ogni quantità con − e +. La prima volta, GoPeak ti chiede il consenso prima di inviarlo all’IA di Google.
+La curva del peso, i tuoi record, il volume di allenamento per settimana e per muscolo, e le tue foto per vedere come cambi. Fai scorrere il dito sulla curva per leggere il peso in ogni data.
+Il tuo obiettivo, le abitudini, la lingua, il tema chiaro o scuro e la sfocatura del vetro: tutto si cambia qui. Trovi anche la pagina sulla privacy e l’eliminazione dell’account.
+Fissiamo i tuoi obiettivi
+Qualche impostazione rapida perché le abitudini si adattino alla tua vita.
+Benvenuto, {}!
+Più tardi
+Si parte
+Inizia
+Avanti
+Salta
+Tutorial
+Prima
+A che ora ti alzi?
+Per dirti a che ora andare a letto.
+sveglia
+Quante ore di sonno?
+Vai a letto prima delle
+Meno
+Più
+Quanti allenamenti a settimana?
+L’abitudine Pesi andrà spuntata questo numero di volte.
+allenamenti
+Quanta acqua al giorno?
+Circa 35 ml per chilo è un buon riferimento.
+A letto prima delle
+allenamenti a settimana
+di acqua al giorno
+I tuoi obiettivi sono pronti
+Li ritrovi nella home e puoi cambiarli in Impostazioni.
+Indietro
+Obiettivi
+Principiante
+Tutto il corpo a ogni allenamento, 3 volte a settimana. Ideale per iniziare o riprendere.
+Full body A
+Quadricipiti
+Panca piana
+Petto
+Rematore con bilanciere
+Military press
+Spalle
+Curl bicipiti
+Plank (secondi)
+Addome
+Full body B
+Stacco rumeno
+Femorali
+Lat machine
+Panca inclinata con manubri
+Affondi
+Alzate laterali
+Push down ai cavi
+Parte alta / Parte bassa
+Intermedio
+Parte alta e parte bassa alternate, ogni muscolo 2 volte a settimana.
+Parte alta A
+Leg press
+Leg curl
+Calf in piedi
+Polpacci
+Parte alta B
+Trazioni
+Rematore con manubrio
+Curl a martello
+Stacco da terra
+Leg extension
+Push Pull Legs
+Spinta, tirata, gambe: un allenamento per gruppo, 3 volte a settimana.
+Push Pull Legs ×2
+Avanzato
+Il Push Pull Legs due volte a settimana, per allenarsi quasi ogni giorno.
+Corpo libero
+Senza attrezzi, a casa. Aumenta le ripetizioni settimana dopo settimana.
+Corpo A
+Piegamenti
+Squat a corpo libero
+Rematore inverso sotto un tavolo
+Ponte per glutei
+Glutei
+Dip su sedia
+Corpo B
+Piegamenti inclinati
+Superman
+Squat bulgaro
+Piegamenti a diamante
+Mountain climber (secondi)
+Manubri a casa
+Parte alta e bassa con un paio di manubri, 4 volte a settimana.
+Parte alta a casa
+Floor press con manubri
+Lento avanti con manubri
+Curl con manubri
+Estensione tricipiti con manubrio
+Parte bassa a casa
+Goblet squat
+Stacco rumeno con manubri
+Affondi con manubri
+Programma «{}» installato
+Consigliato per te
+Casa
+Palestra
+Il tuo programma attuale
+Scegli questo programma
+Vedi e cambia gli esercizi
+{} giorni/settimana
+Vedi i {} allenamenti
+Rifai il questionario
+Crea il mio programma
+8 domande rapide su obiettivo, livello, attrezzi e giorni. Il programma è costruito in base alle tue risposte.
+Vedi i programmi già pronti ({})
+Adduttori
+Hip thrust
+Abductor machine
+Adductor machine
+Chest press inclinata alla macchina
+Pec deck alla macchina
+Croci ai cavi
+Lento avanti seduto con manubri
+Reverse fly alla macchina
+Pulley basso
+Curl alla panca Scott alla macchina
+Curl con bilanciere
+Estensione tricipiti sopra la testa
+French press
+Crunch alla macchina
+Sollevamento gambe
+Crunch
+Full body C
+Parte alta C
+Push A
+Push B
+Pull A
+Pull B
+Gambe A
+Gambe B
+Braccia
+Cosce
+Mettere massa
+Aumentare la forza
+Perdere grasso
+Restare in forma
+Il mio programma
+Su misura
+priorità
+{}, {} allenamenti di massimo {} min.
+Tutto il corpo a ogni allenamento: ogni muscolo lavora più volte a settimana.
+Gli allenamenti sono divisi per movimento: spinta, tirata, gambe.
+Parte alta e parte bassa sono separate per recuperare bene.
+Carichi pesanti e poche ripetizioni: riposa 2 o 3 minuti sugli esercizi grandi.
+I pesi ti aiutano a mantenere il muscolo. La perdita di grasso si gioca soprattutto a tavola.
+Aggiungi una o due ripetizioni appena diventa facile, poi rallenta la discesa.
+Quando arrivi al massimo delle ripetizioni in tutte le serie, aumenta un po’ il carico.
+Hai scelto giorni consecutivi: se puoi, lascia un giorno di riposo tra due allenamenti.
+Per iniziare, 3 o 4 allenamenti bastano ampiamente. Riduci se ti senti stanco.
+Con i tuoi attrezzi e le tue risposte, alcuni allenamenti sono più corti del previsto: puoi aggiungere serie.
+Ho tolto gli esercizi più rischiosi per il tuo fastidio, ma non è un parere medico. Se hai dolore, fermati e vai da un medico o da un fisioterapista.
+Nessun altro esercizio equivalente con i tuoi attrezzi
+Cambia {}
+Cambia
+{} min
+Inizia questo programma
+Riempie il tuo piano della settimana. I tuoi allenamenti e lo storico restano.
+Il tuo programma è pronto
+Modifica le mie risposte
+Chiudi
+Il tuo obiettivo?
+Volume e carichi progressivi
+Carichi pesanti, poche ripetizioni
+Mantenere il muscolo mentre dimagrisci
+Un programma equilibrato
+Il tuo livello con i pesi?
+Meno di 6 mesi, o sto riprendendo
+Conosco i movimenti di base
+Diversi anni di pratica regolare
+Che attrezzi hai?
+Una palestra
+Macchine, bilancieri e manubri
+Manubri a casa
+Ne basta un paio
+Nessun attrezzo
+A corpo libero, con un tavolo e una sedia solidi
+Scegli quello che puoi davvero mantenere.
+L’essenziale
+Ideale per iniziare
+Un buon equilibrio
+Per chi è costante
+Per i più allenati
+Quali giorni?
+Scegli {} giorni.
+Ancora {} da scegliere
+Quanto tempo per allenamento?
+Riscaldamento e pause compresi.
+Breve ed efficace
+Il più comune
+Un muscolo da allenare con priorità?
+Due al massimo. Puoi saltare.
+Nessuna priorità
+Un fastidio o un dolore?
+Eviteremo gli esercizi più rischiosi per questa zona.
+Ginocchia
+Zona lombare
+Polsi
+Nessuno, crea il mio programma
+Un po’ di tutto
+Camminata veloce
+Bici
+Camminata in salita
+Ellittica
+Allenamento completo
+{} per lato
+{} × {} secondi{}
+{} piano, {} più veloce, {} piano
+Nessun altro esercizio equivalente con le tue risposte
+È un circuito: fai gli esercizi di seguito, riprendi fiato, poi ricomincia.
+È più corto del previsto con le tue risposte: scegli più muscoli per allungarlo.
+Ho evitato gli esercizi più rischiosi per il tuo fastidio, ma non è un parere medico. Se hai dolore, fermati.
+Salvato
+Conserva
+Lo ritrovi in «Inizia» con il nome {}.
+Il tuo allenamento è pronto
+circa {} min
+Inizia l’allenamento
+Altra idea
+Che cosa vuoi fare?
+Con i carichi o a corpo libero
+Per il fiato e bruciare calorie
+Per rilassarsi e diventare più flessibili
+Riscaldamento, pesi, poi stretching
+Quale zona allungare?
+Quali muscoli?
+Tre al massimo. Non scegliere niente per allenare tutto il corpo.
+Tutto il corpo
+Dove?
+In palestra
+Tapis roulant, bici, vogatore…
+All’aperto
+Corsa o camminata veloce
+A casa
+Un circuito senza attrezzi
+Manubri
+A corpo libero
+Quanto tempo hai?
+Il tuo livello?
+Mi sento a mio agio
+Diversi anni di pratica
+Crea il mio allenamento
+Nessuno, crea il mio allenamento
+Dai un nome al tuo allenamento
+Scegli almeno un esercizio
+Un allenamento ha già questo nome
+Allenamento salvato
+Modifica l’allenamento
+Nuovo allenamento
+({}, nell’ordine scelto)
+Togli
+Elimina l’allenamento
+Nome (es.: Petto schiena)
+Nome dell’allenamento
+Cerca o crea un esercizio
+Cerca un esercizio
+Esercizi{}
+Crea
+Salva
+Annulla
+Segui il programma «{}». Puoi anche creare i tuoi allenamenti.
+Non serve un programma: crea i tuoi allenamenti, scegli esercizi e giorni.
+nessun giorno
+{} esercizi{}
+Interrompi il programma
+I miei allenamenti
+Disegno del movimento
+Caricamento del 3D…
+Rosso: muscolo allungato. Arancione: muscolo allungato un po’ meno.
+Rosso: muscolo principale. Arancione: muscolo che aiuta.
+Scorri per girare intorno.
+Creazione…
+Crea la scheda con l’IA
+Ancora nessuna scheda per questo esercizio.
+Muscoli
+Come si fa
+Da evitare
+Gambe
+Altro
+I tuoi record e i progressi appariranno qui dopo il primo allenamento.
+{} [nuovo record|nuovi record] questa settimana
+Nuovo
+{} kg
+Ultimi record
+{} allenamenti in totale
+{} negli ultimi 30 giorni{}
+Volume per settimana
+Carico totale sollevato (kg × ripetizioni). Questa settimana
+in {} [allenamento|allenamenti].{}
+Serie per muscolo
+Nelle ultime 4 settimane.
+Giorno {} di {}
+Ancora {} giorni, fino al {}.
+Allenamento in corso
+Oggi
+Giorno di riposo
+{} serie
+Riprendi l’allenamento
+{} fatto
+vedi il dettaglio
+Inizia {}
+Allenati lo stesso
+Modifica
+Aggiungi
+Peso di oggi
+{} all’inizio
+obiettivo {}
+ancora {}
+Il tuo riepilogo è pronto
+La settimana del {}
+Vedi
+La mia settimana
+{}/{} oggi
+Riepilogo della settimana
+Settimana precedente
+Settimana successiva
+Esercizi
+Allenamenti
+Programmi
+Piano
+{} [esercizio|esercizi]
+Allenamento libero
+Qualche domanda e l’allenamento è pronto: pesi, cardio, stretching o un po’ di tutto.
+{} [esercizio|esercizi]
+Ancora nessun allenamento.
+Storico degli allenamenti
+Tipo di esercizio
+non ancora fatto
+Non ancora fatto
+{} rip. max
+punteggio {}
+max {}
+4·6·max
+Esercizio o muscolo
+Ancora nessun esercizio qui.
+Allenamento di {}
+L’allenamento previsto ogni giorno, proposto nella home.
+Cambia l’ordine
+Data
+{} serie fatte
+Calcolo dei dischi
+Prima volta con questo esercizio.
+Ultima volta ({}): {}
+Durata in secondi. Fai ogni lato se serve.
+Scrivi i minuti, o «20:30»{}
+max {} =
+{} rip.
+Hai raggiunto 30 rip.: sali di una piastra.
+Obiettivo: battere {} rip. in totale (o 30 per salire).
+record {}
+4 lente
+6 mezze
+max
+{}Peso per lato
+Dischi
+Scheda dell’esercizio
+Scheda
+Riscaldamento
+Drop set
+{}Superserie con {}
+Superserie: continua senza pausa
+Serie
+Salva le modifiche
+Termina l’allenamento
+Conferma l’abbandono
+Annulla la modifica
+Abbandona l’allenamento
+Una nota (facoltativa)
+Nota
+finito
+{} di {} serie
+superserie con il prossimo
+Sposta su {}
+Sposta giù {}
+Ordine degli esercizi
+Trascina le linee o tocca le frecce.
+Riscaldamento, tocca per farne una vera serie
+tocca per farne un riscaldamento
+Riscaldamento fatto
+Togli la serie
+Carico drop set
+Rip. drop set
+Togli il drop set
+Aggiungi un esercizio
+Cerca…
+Cerca
+Nuovo esercizio
+Nome del nuovo esercizio
+Giorno precedente
+Giorno successivo
+Obiettivo raggiunto
+Ancora
+Proteine
+Carboidrati
+Grassi
+Obiettivo {} kcal
+{} Foto
+Scrivi a mano
+Es.: 200 g di pasta, 2 uova
+Descrivi il tuo pasto
+Calcola
+Sto calcolando i valori…
+Preferiti e abituali
+Pasti
+Nessun pasto annotato in questo giorno.
+tendenza {} kg/settimana
+Peso attuale
+Pesata
+Obiettivo {}
+Fatto
+Gestisci
+Foto
+Qui non si possono aggiungere foto.
+Nessuna
+Tutte
+Modifica la posa o la data
+Tocca le foto da eliminare, o una sola per cambiarne la posa o la data.
+Elimina
+Tocca due foto per confrontarle.
+Confronta prima / dopo
+Aggiungi una o più foto di fronte, di profilo o di schiena dalla tua libreria.
+Foto del {}
+Storico delle pesate
+Peso per data
+Scorri sulla curva per vedere ogni pesata
+Progressi
+Il mio obiettivo
+La tua sfida ha una data di inizio e di fine e un peso da raggiungere. La home li usa per mostrare i giorni restanti e i tuoi progressi.
+Inizio
+Nome
+Peso obiettivo (kg)
+Giorni obiettivo
+Togli {}
+Nuova abitudine
+Le mie abitudini
+Quello che vuoi fare ogni settimana, da spuntare nella home. Il numero indica quanti giorni su 7 ti prefiggi.
+aumento di massa
+perdita di grasso
+Calorie
+Serve a calcolare quanto mangiare ogni giorno per il tuo obiettivo. Queste informazioni restano nel tuo account.
+Altezza (cm)
+Anno di nascita
+Sesso
+Uomo
+Donna
+Obiettivo
+Mantenere il mio peso
+Attività fuori dalla palestra
+Bassa, seduto quasi tutto il giorno
+Moderata, sport da 3 a 5 volte a settimana
+Alta, mi muovo molto
+Consumo stimato {} kcal
+obiettivo {} kcal ({})
+{} g di proteine. {}
+Il mio obiettivo kcal (facoltativo)
+Le mie proteine in g (facoltativo)
+L’ora della sveglia e la durata del sonno danno l’ora di andare a letto mostrata nella home.
+Sveglia
+Predefinito
+Chiaro
+Scuro
+Aspetto
+Chiaro, scuro o predefinito come il tuo telefono.
+Tema
+Tutto è salvato nel tuo account. Puoi scaricarne una copia, per sicurezza o per conservarla.
+Tutto resta su questo dispositivo: scarica un backup ogni tanto.
+Scarica un backup completo
+Backup
+{} allenamenti, {} pesate, {} pasti, {} foto.{}
+Copia i miei dati
+Importa un file
+Tutorial e test
+Rivedi il giro del sito o rifai l’iscrizione come una persona nuova, senza cambiare niente nel tuo account.
+Rivedi il tutorial
+Prova l’iscrizione
+Connesso: {}. I tuoi dati sono salvati nel tuo account.
+Modalità prova, senza account. I tuoi dati spariscono se ti disconnetti.
+Elimina il mio account
+Il mio account
+Esci
+autorizzata
+non autorizzata
+Le foto e i testi dei tuoi pasti vengono inviati a Google quando chiedi un’analisi.
+Niente viene inviato a Google senza il tuo consenso.
+Ritira il mio consenso
+Privacy
+Che cosa salva GoPeak, perché, e come cancellare tutto.
+Leggi la pagina sulla privacy
+Analisi con l’IA di Google
+A letto alle
+Inviare all’IA di Google?
+Per calcolare un pasto o scrivere una scheda di esercizio, GoPeak invia a
+la foto o il testo che fornisci. Il tuo nome, la tua email e il tuo peso non vengono inviati.
+Google può usarli per migliorare i suoi prodotti e delle persone possono leggerli. Evita foto in cui si vede qualcuno o informazioni private.
+Consenti
+Rifiuta
+Se rifiuti, puoi inserire i pasti a mano. Puoi cambiare idea in Impostazioni.
+Scopri di più
+Il tuo account, gli allenamenti, i pasti, le pesate, le abitudini e le foto saranno cancellati per sempre, qui e sugli altri tuoi dispositivi.
+Non potranno essere recuperati.
+Scarica prima un backup
+Elimina definitivamente
+Scrivi SUPPRIMER per confermare
+Eliminazione…
+L’eliminazione non è ancora disponibile
+Non è stato possibile cancellare tutte le foto. Il tuo account esiste ancora, riprova.
+L’eliminazione non ha funzionato. Controlla la connessione e riprova.
+Account eliminato
+I tuoi dati e le tue foto sono stati cancellati.
+Torna alla home
+Pesata di oggi
+Elimina questa pesata
+Peso in kg
+Peso in chili
+{} serie di riscaldamento
+In superserie con il prossimo
+Condividi come immagine
+{} [allenamento|allenamenti]
+e {} km
+Secondi
+Minuti
+{} per allenamento
+{} allenamenti
+Punteggio 4·6·max (carico × rip. max)
+Carico massimo per allenamento
+Metodo 4 lente
+Differenza tra le piastre (kg)
+Unilaterale
+Sì (S/D)
+Proteine {} g
+Carboidrati {} g
+Grassi {} g
+Modifica il pasto
+Nuovo pasto
+Grammi di {}
+{} kcal / 100 g
+Nei preferiti
+Aggiungi ai preferiti
+Elimina questo pasto
+Nome del pasto
+Momento
+Aggiungi un alimento: es. 2 uova
+Alimento da calcolare
+Alimento
+Grammi
+Proteine / 100 g
+Proteine per 100 g
+Carboidrati / 100 g
+Carboidrati per 100 g
+Grassi / 100 g
+Grassi per 100 g
+Alimenti
+quantità in grammi
+Cerca un prodotto (Open Food Facts)
+Inserisci i valori a mano
+Prima / dopo
+{} giorni di distanza
+Elimina la più recente
+Controlla la durata e la distanza
+Spunta almeno una serie (il riscaldamento non conta)
+Controlla carichi e ripetizioni
+Allenamento
+Allenamento modificato
+Allenamento finito
+{} serie
+bravo
+{} kg
+Scrivi il peso totale, bilanciere compreso.
+Peso totale (kg)
+Bilanciere
+I dischi della tua palestra
+Scrivi un peso tra 0 e 600 kg.
+Il bilanciere pesa già {} kg.
+Per ogni lato
+Solo il bilanciere
+Con i tuoi dischi, il più vicino per difetto è {}.
+durata
+di sforzo
+sollevati
+serie
+serie
+{} kg × {}
+Nuovo record
+{} [altro esercizio|altri esercizi]
+Condividi l’allenamento
+nuovi record
+Anteprima dell’immagine del tuo allenamento
+Un’immagine da mettere nelle storie o da inviare. Il tuo peso e le tue note non ci sono.
+Preparazione…
+Condividi l’immagine
+Immagine non disponibile
+Immagine scaricata
+Tempo che manca alle 48 h di riposo per muscolo. È un riferimento generale, ascolta anche le tue sensazioni.
+Riposati
+Recupero dall’ultimo allenamento
+Scintilla
+Fiamma rosa
+Fiamma viola
+Fiamma blu
+Fiamma dorata
+Metti gli allenamenti nel piano per accenderla
+Allenamento fatto, la tua fiamma è accesa
+Giorno di riposo, la tua fiamma resta accesa
+Fai l’allenamento di oggi per mantenerla
+Si accende al prossimo allenamento
+Fai l’allenamento di oggi per accenderla
+{} jolly
+{} [giorno|giorni]
+ancora {} giorni alla prossima
+Un jolly ha salvato la tua fiamma
+{} [giorno|giorni] di fiamma
+Record: {} [giorno|giorni]
+Come si accende
+Fai l’allenamento previsto nel tuo piano. Vale anche un altro allenamento lo stesso giorno. I giorni di riposo la tengono accesa.
+I tuoi jolly: {} su 2
+Ne guadagni uno ogni 7 giorni di fiamma. Se salti un allenamento previsto, un jolly lo sostituisce da solo. Senza jolly, la fiamma riparte da zero.
+{} giorni di fila
+{} allenamenti su {} questa settimana. Si riparte lunedì.
+Obiettivo raggiunto: {} [allenamento|allenamenti] questa settimana
+continuare la serie
+riuscire questa settimana
+Ancora {} [allenamento|allenamenti] per {}
+settimane riuscite di fila
+settimana riuscita
+Inizia la tua serie
+e {} [altro record|altri record]
+{} kg su {}. Bravo!
+Hai sollevato il {} % in più della settimana prima.
+Obiettivo allenamenti raggiunto, continua così.
+{} % delle abitudini mantenute, ben fatto.
+Niente di salvato questa settimana.
+La settimana non è finita, c’è ancora tempo.
+Una settimana più tranquilla. La prossima riparte da zero.
+Riepilogo
+di cui {} di cardio
+ultima pesata
+nessuna pesata
+proteine al giorno
+nessun pasto annotato
+kcal al giorno
+Medie su {} [giorno|giorni] con pasti annotati.
+Record battuti
+[allenamento|allenamenti]
+sollevati{}
+delle abitudini mantenute
+Via!
+Meno 15 secondi
+Più 15 secondi
+Ferma la pausa
+Non è stato inviato niente. Puoi inserire i valori a mano.
+Troppe richieste, riprova tra un attimo
+Il servizio di analisi è sovraccarico, riprova tra un minuto
+Risposta dell’IA illeggibile, riprova
+Calcolo automatico non disponibile, inserisci i valori
+Calcolo impossibile
+riprova
+Non ho riconosciuto alimenti
+Non ho riconosciuto alimenti, aggiungili a mano
+Analisi della foto non disponibile, inserisci gli alimenti
+IA dei pasti
+Analisi impossibile
+Idratazione
+Obiettivo alimentazione
+Creatina
+Studio
+Alzate frontali
+Curl dei polsi
+Corsa sul tapis roulant
+Vogatore
+Stair climber
+Corsa
+Salto con la corda
+Jumping jack
+Burpee
+Ginocchia alte
+Mountain climber
+Allungamento quadricipiti
+Allungamento femorali
+Allungamento polpacci
+Allungamento glutei
+Allungamento adduttori
+Allungamento flessori dell’anca
+Allungamento petto
+Allungamento spalle
+Allungamento tricipiti
+Allungamento schiena
+Allungamento addome
+Come ti chiami?
+Per salutarti nella home.
+Il tuo nome
+Sei…
+Cambia il calcolo delle tue calorie.
+Un uomo
+Una donna
+Potrai cambiarlo quando vuoi.
+Mangiare un po’ più del necessario
+Restare stabile e migliorare
+Mangiare un po’ meno, mantenere il muscolo
+Quanto sei alto?
+E quanto pesi?
+Il tuo peso di oggi, più o meno.
+Che peso vuoi raggiungere?
+In che anno sei nato?
+anno
+La tua giornata, fuori dalla palestra?
+Per lo più seduto
+Ufficio, lezioni, poca camminata
+Cammino un po’
+Qualche tragitto a piedi
+Mi muovo molto
+In piedi o in movimento
+Dove ti alleni?
+Servirà per proporti programmi adatti.
+Con macchine e pesi liberi
+Con pochi attrezzi o nessuno
+Entrambi
+A seconda dei giorni
+Quanto tempo ti dai?
+Una sfida breve e intensa
+Il ritmo giusto per vedere un cambiamento
+Una vera trasformazione
+Che cosa vuoi seguire?
+Le spunterai ogni giorno nella home.
+Altra abitudine
+Aggiungi altre abitudini
+È pronto!
+Ecco cosa ti propone GoPeak per iniziare.
+Crea il mio account
+g di proteine
+Integratori
+Niente zucchero
+Niente spuntini fuori pasto
+Frutta e verdura
+Plank
+Camminare 30 min
+Niente schermi prima di dormire
+Lettura
+È pronto, {}!
+mettere massa
+perdere grasso
+mantenere il tuo peso
+Per {} partendo da {} kg. Tutto si regola poi in Impostazioni.
+Qualche domanda e il tuo diario è pronto.
+Hai già un account? Accedi
+Connesso: {}
+La tua trasformazione, in un solo posto.
+Inviali nel tuo account per ritrovarli ovunque.
+Invia i miei dati nel mio account
+Cambia account
+Hai un file di trasferimento?
+Scegli il file
+Indica la tua altezza in cm
+Indica il tuo peso attuale in kg
+{} / {} foto
+Salvataggio nel tuo account…
+Dati importati
+Importazione interrotta, riprova
+{} / {} allenamenti
+Caricamento dei tuoi dati…
+Lettura impossibile
+Non è stato possibile caricare i tuoi dati. Niente è stato modificato: ricarica la pagina tra un attimo.
+Accedi
+Importazione dei tuoi dati…
+Importa i miei dati
+Modalità test: niente viene salvato.
+Esci
+Strumenti di test visibili
+Strumenti di test nascosti
+File di dati non trovato
+Test finito: il tuo profilo non è cambiato
+Niente trovato su questo dispositivo
+Consenso ritirato
+Obiettivi salvati
+Giornata perfetta
+Tutte le tue abitudini sono spuntate
+Esercizio creato
+Allenamento eliminato
+Programma interrotto: i tuoi allenamenti restano
+Conferma l’eliminazione
+Termina prima l’allenamento in corso
+Continua
+Pasto aggiunto
+Nome, grammi e kcal richiesti
+Preparazione… (foto comprese)
+Salvataggio annullato o rifiutato
+Backup scaricato
+Backup impossibile
+Test in corso…
+Chiave salvata su questo dispositivo
+Chiave tolta
+Scrivi il nome di un prodotto
+Ricerca…
+{} kcal/100 g
+Nessun prodotto trovato.
+Ricerca impossibile, riprova.
+Aggiunto: 100 g, da regolare
+Aggiunto ai preferiti
+Tolto dai preferiti
+Aggiungi almeno un alimento
+Conferma ({})
+foto eliminate
+Foto eliminata
+Conferma
+Sonno salvato
+Cancellato
+Dati copiati
+Copia rifiutata
+Inserisci un peso tra 20 e 300 kg
+Nessun esercizio trovato.
+Crea «{}»
+Questo file non è un backup di GoPeak
+Invio {} / {}…
+foto aggiunte
+Modifica la foto
+Nuova foto
+Posa
+GoPeak, il tuo diario di allenamento e pasti
+GoPeak riunisce allenamenti, alimentazione e progressi in un solo posto, in palestra come a casa.
+Segui un programma o crea i tuoi allenamenti. Annota carichi e ripetizioni, con un timer per le pause e una scheda per gli esercizi.
+Aggiungi un pasto con una foto o in poche parole. GoPeak stima calorie, proteine, carboidrati e grassi, e tu puoi correggere.
+Guarda evolvere il tuo peso, i tuoi record e le tue foto.
+Obiettivi e abitudini
+Aumento di massa, mantenimento o perdita di peso: spunta ogni giorno le tue abitudini, come il sonno o l’idratazione.
+Da leggere senza account
+Programmi di allenamento gratuiti
+Esercizi spiegati con disegni
+Calcolo di calorie e proteine
+Ultimo passo: crea il tuo account per salvare le risposte e ritrovarle su tutti i tuoi dispositivi.
+Accedi per ritrovare i tuoi dati.
+(min. 8 caratteri)
+Accedi
+Ho già un account
+Crea un account
+Password dimenticata?
+Continua con Apple
+Continua con Google
+Con il mio numero di telefono
+Email
+Password
+Email o password errata.
+Esiste già un account con questa email.
+Conferma prima la tua email (guarda nella posta).
+Password troppo debole: minimo 8 caratteri.
+Troppi tentativi, riprova tra qualche minuto.
+Non ha funzionato. Controlla la connessione e riprova.
+Apertura…
+Accesso annullato o impossibile. Riprova.
+Il tuo numero di telefono (es.: 06 12 34 56 78)
+Invio del codice via SMS…
+Codice ricevuto via SMS
+Codice errato o scaduto.
+Scrivi la tua email qui sopra.
+Se questo account esiste, ti è stato inviato un link via email.
+Compila email e password.
+Password troppo corta: minimo 8 caratteri.
+Creazione dell’account…
+Accesso…
+Account creato. Apri l’email di conferma, poi torna qui ad accedere.
+Scegli la nuova password (minimo 8 caratteri)
+Non è stato possibile cambiare la password.
+Password cambiata.
+giorno
+giorni
+settimana
+kg
+Schiena
+Gambe
+Rosa
+sinistra
+Macchina
+Avambracci
+Parte bassa
+Parte alta
+prot.
+{} giorni/settimana
+{} kcal
+e
+Lingua
+La lingua di tutto il sito. Le pagine degli articoli restano in francese.
+{} al giorno
+Settimana
+Curl concentrato
+Quadricipiti, polpacci, glutei, femorali
+Inizia con 3-5 minuti di camminata, poi accelera poco a poco.
+Appoggia il piede sotto di te, non molto davanti, a passi brevi e rapidi.
+Tieni il busto dritto e le spalle rilassate.
+Tenersi alle maniglie.
+Scendere dal tapis roulant prima che sia fermo.
+Appoggia il piede sotto di te, non molto davanti.
+Polpacci, glutei, femorali, quadricipiti
+Cammina abbastanza veloce da respirare più forte, ma riuscendo ancora a parlare.
+Srotola il piede dal tallone alla punta.
+Accompagna con le braccia, gomiti piegati.
+Fare passi troppo lunghi.
+Guardarsi i piedi.
+Glutei, polpacci, femorali, quadricipiti
+Sul tapis roulant, imposta dal 5 al 12 % di pendenza e una velocità a cui riesci ancora a parlare.
+Spingi il suolo all’indietro con il tallone, poi con la punta.
+Accompagna con le braccia e resta appena inclinato in avanti.
+Appendersi alle maniglie: la pendenza non serve più a niente.
+Mettere la pendenza al massimo fin dall’inizio.
+Quadricipiti, glutei, femorali, schiena
+Piedi piatti sui pedali, busto dritto.
+Spingi con le gambe e tira le maniglie allo stesso tempo.
+Mantieni un ritmo regolare, poi aumenta la resistenza.
+Piegarsi sulla macchina.
+Lasciare che lo slancio faccia il lavoro.
+Quadricipiti, glutei, femorali, polpacci
+Regola la sella all’altezza dell’anca: gamba quasi tesa in basso.
+Pedala in modo rotondo, con una resistenza che senti.
+Tieni la schiena lunga e le spalle basse.
+Sella troppo bassa: affatica le ginocchia.
+Resistenza a zero.
+Regola la sella all’altezza dell’anca.
+Mantieni sempre un po’ di resistenza.
+Alterna tratti veloci e tratti più duri.
+Sella troppo bassa.
+Pedalare senza resistenza.
+Schiena, quadricipiti, glutei, bicipiti
+Spingi prima con le gambe, braccia tese.
+Quando le gambe sono quasi tese, apri il busto e tira la maniglia verso le costole basse.
+Torna nell’ordine inverso: braccia, busto, gambe.
+Tirare prima con le braccia.
+Incurvare la schiena.
+Apri il busto e tira la maniglia verso le costole basse.
+Torna nell’ordine inverso.
+Glutei, quadricipiti, femorali, polpacci
+Appoggia tutto il piede sul gradino.
+Spingi con il tallone per salire, busto quasi dritto.
+Tieni un ritmo che puoi mantenere per diversi minuti.
+Mettere tutto il peso sulle maniglie.
+Salire solo sulle punte dei piedi.
+Appoggia tutto il piede sul pedale.
+Spingi con il tallone, busto quasi dritto.
+Tieni un ritmo regolare.
+Appoggiarsi sulle maniglie.
+Fare movimenti minuscoli.
+Polpacci, quadricipiti, avambracci
+Gomiti vicini al corpo, gira la corda con i polsi.
+Salta basso, 2 o 3 cm, sulla punta dei piedi.
+Fai giri da 30 secondi a 1 minuto, con pause.
+Saltare troppo in alto.
+Atterrare con le gambe rigide.
+Spalle, glutei, polpacci
+In piedi, piedi uniti, braccia lungo il corpo.
+Salta aprendo i piedi e alzando le braccia sopra la testa.
+Torna saltando, ginocchia morbide.
+Atterrare pesantemente sui talloni.
+Alzare le braccia solo a metà.
+Quadricipiti, petto, tricipiti, addome
+Accovacciati, metti le mani a terra e lancia i piedi indietro.
+Fai un piegamento, corpo dritto.
+Riporta i piedi e salta con le braccia in alto.
+Lasciare cadere la schiena nella posizione di plank.
+Andare così veloce che il piegamento non è più un piegamento.
+Quadricipiti, addome, polpacci
+Corri sul posto portando le ginocchia all’altezza dell’anca.
+Resta sulla punta dei piedi, busto dritto.
+Dai il ritmo con le braccia.
+Inclinarsi all’indietro.
+Alzare appena le ginocchia.
+Addome, spalle, quadricipiti
+In posizione di piegamento, braccia tese, mani sotto le spalle.
+Porta un ginocchio verso il petto, poi l’altro, velocemente.
+Tieni il bacino basso.
+Glutei in aria.
+Mani troppo avanti.
+Schiena, spalle, addome
+Inizia con qualche vasca lenta.
+Allunga ogni bracciata invece di muovere le braccia più veloce.
+Espira in acqua, inspira di lato.
+Trattenere il respiro.
+Partire troppo veloce.
+Inizia piano: devi riuscire a parlare mentre corri.
+Fai passi brevi e rapidi, piede sotto di te.
+Tieni le spalle rilassate e le braccia vicine al corpo.
+Aumentare molto la distanza in una volta.
+Tieni le spalle rilassate.
+In piedi, prendi la caviglia dietro di te. Tieniti a un muro se perdi l’equilibrio.
+Tieni le ginocchia unite e porta il tallone verso il gluteo.
+Stringi il gluteo, tieni 30 secondi, poi cambia gamba.
+Inarcare la schiena.
+Allontanare il ginocchio di lato.
+Femorali, polpacci, zona lombare
+In piedi, piedi uniti, piegati partendo dalle anche.
+Lascia pendere braccia e testa, senza forzare.
+Espira lentamente e tieni 30 secondi.
+Dare colpi per scendere.
+Bloccare le ginocchia: piegale un po’ se tira troppo.
+Mani contro un muro, una gamba molto indietro.
+Tieni la gamba dietro tesa e il tallone a terra.
+Avanza il bacino verso il muro, tieni 30 secondi, poi cambia.
+Staccare il tallone.
+Girare il piede dietro verso l’esterno.
+Petto, parte anteriore delle spalle, bicipiti
+Nel vano di una porta, avambracci appoggiati ai due lati.
+Fai un passo avanti e lascia che il petto si apra.
+Tieni 30 secondi respirando con calma.
+Incavare la schiena.
+Forzare se la spalla fa male.
+Spalle, parte alta della schiena
+Porta un braccio teso davanti al petto.
+Con l’altro braccio, tiralo verso di te.
+Tieni la spalla bassa, tieni 30 secondi, poi cambia.
+Alzare la spalla verso l’orecchio.
+Tirare sul gomito.
+Tricipiti, gran dorsale
+Alza un braccio e piega il gomito: la mano scende dietro la schiena.
+Con l’altra mano, spingi dolcemente il gomito all’indietro.
+Tieni 30 secondi, poi cambia.
+Piegare la testa in avanti.
+Inarcare la parte bassa della schiena.
+Gran dorsale, zona lombare, spalle
+In ginocchio, siediti sui talloni.
+Piegati e fai scivolare le mani davanti a te il più lontano possibile.
+Rilassa la schiena e tieni da 30 a 60 secondi.
+Staccare i glutei dai talloni.
+Quadricipiti, glutei
+Un ginocchio a terra, l’altro piede ben avanti.
+Stringi il gluteo della gamba dietro e avanza il bacino.
+Tieni il busto dritto, tieni 30 secondi, poi cambia.
+Inarcare la schiena invece di avanzare il bacino.
+Portare il ginocchio davanti molto oltre il piede.
+Glutei, zona lombare
+Sdraiato sulla schiena, prendi le gambe e porta le ginocchia verso il petto.
+Tieni testa e spalle a terra.
+Espira e tieni 30 secondi.
+Alzare la testa.
+Tirare a scatti.
+Seduto, piante dei piedi una contro l’altra.
+Tieni i piedi e lascia scendere le ginocchia.
+Piegati un po’, schiena lunga, e tieni 30 secondi.
+Premere forte sulle ginocchia.
+Addome, petto
+Sdraiato a pancia in giù, mani a terra vicino alle spalle.
+Spingi dolcemente con le mani per sollevare il petto.
+Tieni il bacino vicino al suolo e tieni da 20 a 30 secondi.
+Forzare la zona lombare: sali meno in alto.
+Infossare la testa tra le spalle.
+Petto, parte anteriore delle spalle, tricipiti
+Mani su un supporto rialzato stabile (panca, tavolo solido), corpo ben dritto.
+Abbassa il petto verso il supporto, gomiti a 45°.
+Spingi per risalire restando rigido.
+Supporto che si muove.
+Schiena incavata o glutei in aria.
+Avambracci
+Seduto, avambracci appoggiati sulle cosce o su una panca, polsi nel vuoto.
+Solleva il carico piegando solo i polsi.
+Scendi lentamente.
+Carico troppo pesante.
+Staccare gli avambracci.
+Seduto, schiena appoggiata, maniglie in mano.
+Arrotola il busto in avanti espirando.
+Torna lentamente senza rilassare l’addome.
+Tirare con le braccia.
+Seduto, braccia appoggiate sul cuscino.
+Solleva il carico contraendo i bicipiti.
+Scendi lentamente fino a braccia quasi tese.
+Staccare le braccia dal cuscino.
+Lasciare cadere il carico in basso.
+Tricipiti, parte anteriore delle spalle
+Mani sul bordo di una sedia stabile, glutei appena davanti, piedi a terra.
+Piega i gomiti all’indietro per scendere, schiena vicina alla sedia.
+Spingi sulle mani per risalire.
+Sedia che scivola: mettila contro un muro.
+Scendere troppo in basso o alzare le spalle.
+Braccia in alto, gomiti vicini alla testa, carico dietro la nuca.
+Distendi le braccia verso l’alto senza muovere i gomiti.
+Scendi lentamente dietro la testa.
+Gomiti che si allargano.
+Seduto o in piedi, manubrio tenuto con due mani sopra la testa.
+Piega i gomiti per scendere dietro la testa.
+Distendi le braccia per risalire.
+Spalle, tricipiti
+Seduto, schiena dritta contro lo schienale, manubri all’altezza delle orecchie.
+Spingi sopra la testa senza far sbattere i manubri.
+Scendi lentamente fino alle orecchie.
+Non scendere abbastanza.
+Parte posteriore delle spalle, parte alta della schiena
+Seduto di fronte alla macchina, petto contro lo schienale, braccia tese davanti.
+Apri le braccia all’indietro stringendo le scapole.
+Torna lentamente davanti.
+Alzare le spalle.
+Dare slancio con il busto.
+Rematore seduto
+Schiena (centro), bicipiti
+Seduto, piedi appoggiati, schiena dritta, braccia tese.
+Tira la maniglia verso la pancia stringendo le scapole.
+Torna lentamente senza incurvare la schiena.
+Dondolare avanti e indietro.
+Sdraiato su una panca, bilanciere sopra la fronte, braccia tese.
+Piega i gomiti per scendere verso la fronte, gomiti fissi.
+Muovere le spalle durante il movimento.
+Glutei, femorali
+Parte alta della schiena su una panca, bilanciere sul bacino, piedi piatti.
+Alza il bacino fino ad allineare spalle, anche e ginocchia.
+Stringi forte i glutei in alto, scendi piano.
+Inarcare la schiena in alto.
+Piedi troppo lontani o troppo vicini ai glutei.
+Parte alta del petto, parte anteriore delle spalle, tricipiti
+Panca inclinata a 30-45°, scapole strette e incollate alla panca.
+Abbassa il bilanciere o i manubri verso la parte alta del petto.
+Spingi verso l’alto senza bloccare i gomiti.
+Panca troppo inclinata: diventa un esercizio per le spalle.
+Staccare i glutei dalla panca.
+Panca inclinata a 30-45°, manubri sopra le spalle.
+Scendi lentamente, gomiti a 45° dal busto.
+Spingi avvicinando un po’ i manubri in alto.
+Panca troppo inclinata.
+Scendere troppo veloce senza controllare.
+Panca inclinata a 30-45°, scapole strette.
+Abbassa il carico verso la parte alta del petto.
+Sdraiato, scapole strette, piedi ben piatti a terra.
+Abbassa il bilanciere verso il centro del petto, gomiti a 45°.
+Spingi verso l’alto tenendo la schiena leggermente inarcata.
+Far rimbalzare il bilanciere sul petto.
+Gomiti troppo aperti (90°), pericoloso per le spalle.
+Petto, tricipiti
+Sdraiato a terra, manubri sopra il petto.
+Scendi finché i gomiti toccano terra.
+Spingi verso l’alto controllando.
+Lasciare cadere i gomiti a terra.
+Inarcare molto la schiena.
+Seduto alla macchina, braccia leggermente piegate.
+Unisci le braccia davanti a te stringendo il petto.
+Torna lentamente sentendo l’allungamento.
+Spingere con le braccia invece di unire.
+Andare troppo indietro.
+Braccia leggermente piegate, busto stabile.
+Apri ad arco finché senti l’allungamento.
+Richiudi stringendo il petto.
+Piegare e distendere i gomiti (diventa una panca piana).
+Parte bassa del petto, tricipiti
+Braccia tese, busto un po’ inclinato in avanti.
+Scendi fino ad avere i gomiti a 90°.
+Spingi forte per risalire.
+Scendere troppo in basso: pericoloso per le spalle.
+Dondolare con le gambe.
+Tricipiti, petto
+Mani unite sotto il petto, indici e pollici che si toccano.
+Scendi tenendo il corpo rigido.
+Risali tenendo i gomiti vicini al corpo.
+Glutei in aria o schiena incavata.
+Ampiezza troppo corta.
+Mani un po’ più larghe delle spalle, corpo ben dritto.
+Abbassa il petto fino a sfiorare il suolo, gomiti a 45°.
+Scendere solo a metà.
+In piedi o seduto, bilanciere all’altezza delle clavicole.
+Spingi sopra la testa stringendo l’addome.
+Scendi lentamente fino alle clavicole.
+Inarcare molto la zona lombare.
+Spingere davanti al viso invece che sopra la testa.
+Seduto, schiena dritta, manubri all’altezza delle orecchie.
+Parte anteriore delle spalle
+In piedi, manubri o cavo davanti alle cosce.
+Solleva le braccia quasi tese fino all’altezza delle spalle.
+Dondolare per salire.
+Salire più in alto delle spalle.
+Spalle (fascio laterale)
+In piedi, gomiti leggermente piegati.
+Solleva le braccia di lato fino all’altezza delle spalle.
+Scendi lentamente, senza lasciar cadere.
+Alzare le spalle (trapezi).
+Schiena (gran dorsale), bicipiti
+Mani un po’ più larghe delle spalle, braccia tese.
+Tira il petto verso la sbarra stringendo le scapole.
+Scendi del tutto controllando.
+Mezze ripetizioni.
+Dondolare.
+Seduto, cosce bloccate, braccia tese.
+Tira la barra verso la parte alta del petto, busto un po’ inclinato.
+Risali lentamente fino a braccia tese.
+Tirare dietro la nuca.
+Inclinarsi troppo all’indietro.
+Schiena, bicipiti
+Sdraiato sotto un tavolo solido, mani sul bordo.
+Tira il petto verso il tavolo, corpo rigido.
+Scendi controllando.
+Bacino che scende.
+Tavolo instabile: controllalo prima.
+Schiena (centro, gran dorsale), bicipiti
+Busto inclinato, schiena ben dritta, ginocchia piegate.
+Tira verso la parte bassa della pancia stringendo le scapole.
+Schiena curva.
+Raddrizzarsi per barare.
+Seduto, schiena dritta, braccia tese.
+Dondolare avanti e indietro.
+Schiena dritta, busto stabile.
+Tira stringendo le scapole.
+Torna lentamente.
+Tirare solo con le braccia.
+Gran dorsale, petto
+Sdraiato, manubrio o bilanciere sopra il petto, braccia quasi tese.
+Scendi ad arco dietro la testa.
+Riporta sopra il petto.
+Piegare molto i gomiti.
+Scendere troppo.
+Femorali, glutei, zona lombare
+In piedi, carico davanti alle cosce, ginocchia appena piegate.
+Scendi spingendo i glutei indietro, schiena dritta.
+Risali stringendo i glutei.
+Piegare troppo le ginocchia (diventa uno squat).
+Schiena, glutei, femorali
+Bilanciere sopra il centro dei piedi, schiena dritta.
+Spingi il suolo e raddrizzati, bilanciere vicino alle gambe.
+Schiena curva: pericoloso.
+Bilanciere lontano dal corpo.
+Zona lombare, glutei
+Sdraiato a pancia in giù, braccia davanti.
+Solleva braccia e gambe insieme, sguardo verso il suolo.
+Tieni 1 o 2 secondi, poi scendi.
+Alzare la testa verso l’alto.
+Andare troppo veloce.
+Avambracci appoggiati, polsi nel vuoto.
+Solleva il carico con i polsi.
+Usare le braccia.
+Bicipiti, avambracci
+In piedi, manubri in presa neutra (pollici in alto).
+Solleva tenendo i gomiti vicini al corpo.
+Dondolare il busto.
+Allargare i gomiti.
+Macchina regolata, ginocchio allineato con il perno.
+Porta i talloni verso i glutei.
+Staccare il bacino.
+In piedi, gomiti incollati al corpo.
+Scendi lentamente fino a braccia tese.
+Non scendere fino in fondo.
+Gomiti fissi, vicini al corpo.
+Distendi completamente le braccia.
+Gomiti che si muovono.
+Inclinare il busto per barare.
+Piede dietro appoggiato su una panca o una sedia.
+Abbassa il ginocchio dietro verso il suolo, busto dritto.
+Spingi con il piede davanti.
+Ginocchio davanti che va verso l’interno.
+Piede davanti troppo vicino alla panca.
+Manubrio contro il petto, piedi larghi come le spalle.
+Scendi tra le ginocchia, schiena dritta.
+Spingi con i talloni per risalire.
+Talloni che si staccano.
+Piedi larghi come le spalle, punte leggermente in fuori.
+Abbassa i glutei indietro, cosce almeno parallele al suolo.
+Ginocchia che vanno verso l’interno.
+Schiena curva o talloni che si staccano.
+Schiena incollata allo schienale, piedi larghi come le spalle.
+Scendi fino ad avere le ginocchia a 90°.
+Spingi senza bloccare le ginocchia.
+Zona lombare che si stacca.
+Bloccare le ginocchia in alto.
+Seduto, ginocchio allineato con il perno della macchina.
+Distendi completamente le gambe.
+Passo lungo in avanti, busto dritto.
+Abbassa il ginocchio dietro fino a sfiorare il suolo.
+Spingi con il piede davanti per risalire.
+Ginocchio davanti che supera molto le dita dei piedi.
+Busto inclinato in avanti.
+Sdraiato sulla schiena, piedi piatti, ginocchia piegate.
+Alza il bacino stringendo i glutei.
+Tieni 1 secondo, poi scendi.
+Spingere con le punte dei piedi.
+Adduttori (interno coscia)
+Seduto, schiena contro lo schienale.
+Stringi le gambe una verso l’altra.
+Glutei (medio gluteo)
+Allontana le gambe una dall’altra.
+Piegarsi in avanti.
+In piedi, punte dei piedi su un gradino.
+Sali sulle punte il più in alto possibile.
+Abbassa i talloni sotto il gradino.
+Rimbalzare in basso.
+Addome, tutto il core
+Appoggio su avambracci e punte dei piedi.
+Corpo dritto dalla testa ai talloni, addome e glutei contratti.
+Respira con calma e tieni.
+Glutei troppo alti o bacino che scende.
+Trattenere il respiro.
+Addome (parte bassa)
+Appeso o sdraiato, gambe tese.
+Solleva le gambe arrotolando il bacino.
+Obliqui
+Busto stabile, addome contratto.
+Gira o inclina il busto di lato.
+Torna lentamente, poi cambia lato.
+Tirare sulla nuca.
+Sdraiato, ginocchia piegate, mani alle tempie.
+Arrotola la parte alta della schiena espirando.
+Tirare sul collo.
+Staccare la zona lombare.
+Piedi larghi come le spalle.
+Abbassa i glutei indietro.
+Ginocchia verso l’interno.
+Schiena dritta, petto in fuori.
+Pasto
+Nuovo
+Parte bassa A
+Parte bassa B
+Parte bassa C
+Ora
+facoltativo
+No
+Sì
+Animazione 3D del movimento
+Movimento
+Vista libera
+Ingrandisci
+Riduci
+Pausa
+Riprendi
+Vedi il movimento
+La distanza è facoltativa.
+secondi
+Aggiungi
+kcal per 100 g
+{} nuovi record questa settimana
+Fine
+Nome
+{} min e {} km
+minuti
+Foto
+jolly
+Predefinito
+Sfocatura del vetro
