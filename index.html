@@ -136,6 +136,7 @@ svg.i{width:22px;height:22px;fill:currentColor;stroke:none}
 .chip{min-height:40px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600}
 .sr{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1fr) 46px 30px;gap:8px;align-items:center;margin-top:8px}
 @media(max-width:350px){.sr input{padding:10px 2px!important}}
+.ord{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;align-items:center;min-height:62px;padding:9px 0;border-bottom:1px solid var(--ln);background:var(--sf);transition:transform .15s;user-select:none;-webkit-user-select:none}.ord button{min-width:44px;min-height:44px;font-size:20px}.ord button:disabled{opacity:.25}.ord-h{touch-action:none;cursor:grab;color:var(--mu);font-size:26px!important}.ord.dr{position:relative;z-index:2;transition:none;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}@media(prefers-reduced-motion:reduce){.ord{transition:none}}
 .sr.s1{grid-template-columns:26px minmax(0,1fr) 46px 30px}
 .sr.u{grid-template-columns:26px 18px minmax(0,1fr) minmax(0,1fr) 46px 30px}
 .sr .n{font-size:13px;color:var(--mu);text-align:center}
@@ -423,7 +424,7 @@ let tu=null,tg=null,qzTest=false;
 const TU_S=[
  [null,'👋','Bienvenue sur GoPeak','Petit tour en 30 secondes pour bien démarrer.'],
  ['home','🏠','Accueil','Ton jour du défi, ta séance du jour, ton poids et tes habitudes. Touche un rond pour cocher une habitude. Tu y vois aussi ta série de semaines réussies et ton bilan de la semaine.'],
- ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. « Créer ma séance » te prépare une séance selon tes réponses. Dans Exercices, ouvre Musculation, Cardio ou Étirements pour voir tous les exercices, avec une recherche. Le cardio se note en minutes et en km, les étirements en secondes. Touche « Fiche » pour voir le mouvement en 3D, avec les muscles qui travaillent en rouge, et comment bien faire l’exercice. Tu peux zoomer sur un muscle ou tourner autour avec « Vue libre ». Tu peux aussi ajouter un échauffement, enchaîner deux exercices en superset et calculer les disques à mettre sur la barre. À la fin, partage ta séance en image. Quand tu veux, va dans Programmes : réponds à 8 questions pour avoir un programme sur mesure, ou crée tes propres séances.'],
+ ['muscu','🏋️','Muscu','Lance une séance et note tes séries et tes charges. « Créer ma séance » te prépare une séance selon tes réponses. Dans Exercices, ouvre Musculation, Cardio ou Étirements pour voir tous les exercices, avec une recherche. Le cardio se note en minutes et en km, les étirements en secondes. Touche « Fiche » pour voir le mouvement en 3D, avec les muscles qui travaillent en rouge, et comment bien faire l’exercice. Tu peux zoomer sur un muscle ou tourner autour avec « Vue libre ». Tu peux aussi ajouter un échauffement, changer l’ordre des exercices, en enchaîner deux en superset et calculer les disques à mettre sur la barre. À la fin, partage ta séance en image. Quand tu veux, va dans Programmes : réponds à 8 questions pour avoir un programme sur mesure, ou crée tes propres séances.'],
  ['repas','🍽️','Alimentation','Prends ton assiette en photo ou écris ce que tu as mangé : les calories et les protéines sont calculées pour toi. La première fois, GoPeak te demande ton accord avant de l’envoyer à l’IA de Google.'],
  ['corps','📈','Suivi','Ta courbe de poids, tes records, ton volume d’entraînement par semaine et par muscle, et tes photos pour voir ton évolution. Glisse le doigt sur la courbe pour lire ton poids à chaque date.'],
  ['profil','⚙️','Paramètres','Ton objectif, tes habitudes et le thème clair ou sombre : tout se change ici. Tu y trouves aussi la page confidentialité et la suppression du compte.'],
@@ -1159,7 +1160,7 @@ function planV(){
 function prevOf(id,before,skip){const h=hist(id).filter(z=>z.s.date<=before&&z.s.id!==skip);return h.at(-1)}
 function draftV(){
   const d=draft;
-  let h=`<section class="card g"><input data-f="title" value="${esc(d.title)}" maxlength="80" aria-label="Nom de la séance" style="font-size:24px;font-weight:700;border:0;background:none;padding:0"><div class="row" style="margin-top:8px"><input type="date" data-f="date" value="${d.date}" max="${T()}" style="width:auto" aria-label="Date"><span class="tag">${d.entries.reduce((n,e)=>n+e.sets.filter(x=>x.done&&!x.wu).length,0)} séries faites</span></div><button class="lnk" data-a="plq" style="margin-top:4px">Calcul des disques</button></section>`;
+  let h=`<section class="card g"><input data-f="title" value="${esc(d.title)}" maxlength="80" aria-label="Nom de la séance" style="font-size:24px;font-weight:700;border:0;background:none;padding:0"><div class="row" style="margin-top:8px"><input type="date" data-f="date" value="${d.date}" max="${T()}" style="width:auto" aria-label="Date"><span class="tag">${d.entries.reduce((n,e)=>n+e.sets.filter(x=>x.done&&!x.wu).length,0)} séries faites</span></div><div class="row" style="margin-top:4px"><button class="lnk" data-a="plq">Calcul des disques</button>${d.entries.length>1?`<button class="lnk" data-a="ord">Changer l’ordre</button>`:''}</div></section>`;
   h+=d.entries.map((e,i)=>{
     const ex=exById(e.exerciseId)||{},pv=prevOf(e.exerciseId,d.date,d.editId),ld=!!ex.ldm;
     let info='Première fois sur cet exercice.',hint='';
@@ -1177,6 +1178,25 @@ function draftV(){
   h+=`<section class="card g"><input data-f="notes" value="${esc(d.notes)}" placeholder="Une note (facultatif)" maxlength="500" aria-label="Note"><button class="btn w" style="margin-top:12px" data-a="fin">${d.editId?'Enregistrer les modifications':'Terminer la séance'}</button><div class="row" style="justify-content:center"><button class="lnk dng" data-a="drop">${d.ask?'Confirmer l’abandon':d.editId?'Annuler la modification':'Abandonner la séance'}</button></div></section>`;
   return h;
 }
+/* ordre des exercices : glisser la poignée, ou flèches. Un superset est gardé seulement si ses deux exercices se suivent encore */
+function ordSheet(){
+  const L=draft.entries;
+  sheet(`<h2>Ordre des exercices</h2><p class="mu sm" style="margin-top:4px">Glisse les traits, ou touche les flèches.</p><div id="ordl" style="margin-top:12px">${L.map((e,i)=>{const k=e.sets.filter(x=>!x.wu),f=k.filter(x=>x.done).length;return `<div class="ord" data-i="${i}"><button class="ord-h" aria-hidden="true" tabindex="-1">≡</button><span><b>${esc(e.name)}</b><br><span class="mu sm">${f===k.length&&f?'✓ terminé':`${f} sur ${k.length} série${k.length>1?'s':''}`}${e.lk&&i<L.length-1?' · superset avec le suivant':''}</span></span><button class="x" data-a="ordm" data-i="${i}" data-v="${i-1}" ${i?'':'disabled'} aria-label="Monter ${esc(e.name)}">↑</button><button class="x" data-a="ordm" data-i="${i}" data-v="${i+1}" ${i<L.length-1?'':'disabled'} aria-label="Descendre ${esc(e.name)}">↓</button></div>`}).join('')}</div><button class="btn w" style="margin-top:16px" data-a="close">OK</button>`);
+}
+function ordMove(i,j){
+  const L=draft.entries;if(i===j||!L[i]||j<0||j>=L.length)return;
+  const sui=new Map(L.map((e,k)=>[e,e.lk?L[k+1]:null]));L.splice(j,0,L.splice(i,1)[0]);
+  L.forEach((e,k)=>{if(e.lk&&(!L[k+1]||sui.get(e)!==L[k+1]))e.lk=false});
+  saveDraft();render();const y=$('#shc').scrollTop;ordSheet();$('#shc').scrollTop=y;
+}
+let oD=null;
+document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.ord-h');if(!h||oD)return;e.preventDefault();const el=h.closest('.ord'),R=[...document.querySelectorAll('#ordl .ord')];
+  oD={id:e.pointerId,el,R,y:e.clientY,i:+el.dataset.i,j:+el.dataset.i,B:R.map(x=>x.getBoundingClientRect())};el.classList.add('dr');try{h.setPointerCapture(e.pointerId)}catch(err){}});
+document.addEventListener('pointermove',e=>{if(!oD||e.pointerId!==oD.id)return;const {el,R,B,i}=oD,d=Math.max(B[0].top-B[i].top,Math.min(B.at(-1).bottom-B[i].bottom,e.clientY-oD.y)),c=B[i].top+B[i].height/2+d;
+  let j=i;B.forEach((q,k)=>{const m=q.top+q.height/2;if(k>i&&c>m-q.height/2)j=Math.max(j,k);if(k<i&&c<m+q.height/2)j=Math.min(j,k)});oD.j=j;el.style.transform=`translateY(${d}px)`;
+  R.forEach((x,k)=>{if(k!==i)x.style.transform=k>i&&k<=j?`translateY(${-B[i].height}px)`:k<i&&k>=j?`translateY(${B[i].height}px)`:''})});
+const oFin=e=>{if(!oD||e.pointerId!==oD.id)return;const {i,j,R,el}=oD;oD=null;el.classList.remove('dr');R.forEach(x=>x.style.transform='');if(e.type==='pointerup'&&draft)ordMove(i,j)};
+document.addEventListener('pointerup',oFin);document.addEventListener('pointercancel',oFin);
 function setRow(e,x,i,j,ld){
   const a=`data-i="${i}" data-s="${j}"`,inp=(f,m,ph)=>`<input ${a} data-f="${f}" inputmode="${m}" placeholder="${ph}" value="${esc(x[f])}" aria-label="${ph}">`;
   const no=e.sets.slice(0,j+1).filter(y=>!y.wu).length,nb=`<button class="n${x.wu?' wu':''}" data-a="wu" ${a} aria-pressed="${!!x.wu}" aria-label="${x.wu?'Échauffement, toucher pour en faire une vraie série':'Série '+no+', toucher pour en faire un échauffement'}">${x.wu?'É':no}</button>`;
@@ -1775,6 +1795,8 @@ document.addEventListener('click',async e=>{
   else if(a==='wu'){const x=draft.entries[b.dataset.i].sets[b.dataset.s];x.wu=!x.wu;saveDraft()}
   else if(a==='addwu'){addWu(draft.entries[b.dataset.i]);saveDraft()}
   else if(a==='ss'){const en=draft.entries[b.dataset.i];en.lk=!en.lk;saveDraft()}
+  else if(a==='ord'){ordSheet();return}
+  else if(a==='ordm'){const j=+v;ordMove(+b.dataset.i,j);$(`#ordl [data-i="${j}"]`)?.focus?.();return}
   else if(a==='plq'){const en=b.dataset.i!==undefined?draft.entries[b.dataset.i]:null;plSheet(en);return}
   else if(a==='plt'){const l=plSet(),k=+v;S.core.prefs.plates=l.includes(k)?l.filter(z=>z!==k):[...l,k];saveCore();b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));plDraw();return}
   else if(a==='shr'){shareSheet(v);return}
