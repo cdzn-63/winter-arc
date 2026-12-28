@@ -181,7 +181,7 @@ svg.i{width:22px;height:22px;fill:currentColor;stroke:none}
 .qz-n{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0}.qz-n>div{text-align:center}.qz-n b{display:block;font-size:56px;font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}.qz-n small{font-size:14px;opacity:.6}.qz-pm{width:52px;height:52px;border-radius:50%;font-size:28px;color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}.qz-pm:active{transform:scale(.92)}
 .qz-r{width:100%;accent-color:var(--ac);margin:4px 0 10px}
 .qz-hs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qz-h{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:18px;font-size:14px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent);border:2px solid transparent;transition:transform .15s,background .2s,border-color .2s}.qz-h span{font-size:28px}.qz-h:active{transform:scale(.96)}.qz-h.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
-.tuon nav{pointer-events:none}.tuon nav button:not(.tuhl){opacity:.35}nav button.tuhl{box-shadow:0 0 0 2px var(--ac);border-radius:999px}
+.tuon nav{pointer-events:none}body:has(#nav.press) #verre{transform:translateX(-50%) scale(1.045)}.tuon nav button:not(.tuhl){opacity:.35}nav button.tuhl{box-shadow:0 0 0 2px var(--ac);border-radius:999px}
 .tu-bg{position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.45);animation:tufade .25s}.tu-c{position:fixed;z-index:30;left:50%;transform:translateX(-50%);width:min(90vw,420px);padding:22px 20px 18px;border-radius:26px;background:var(--bg,#111);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;animation:tuin .35s cubic-bezier(.2,.8,.2,1)}
 .tu-c.low{bottom:calc(var(--nb) + 88px)}.tu-c.mid{top:50%;transform:translate(-50%,-50%);animation-name:tuin2}
 .tu-c h2{font-size:22px;letter-spacing:-.4px;margin:4px 0 6px}.tu-c p{margin:0 0 6px;opacity:.75;font-size:15px;line-height:1.35}.tu-e{font-size:40px;line-height:1.1}
@@ -295,7 +295,7 @@ body:not([data-fond]) .f-home,[data-fond=home] .f-home,[data-fond=muscu] .f-musc
 :root{--fl:1;--bd:.7;--br:var(--bd);--vs:inset 0 1px 0 rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.16),inset -1px 0 0 rgba(255,255,255,.1),inset 0 10px 22px -14px rgba(255,255,255,.55),inset 0 -12px 22px -16px rgba(255,255,255,.3),0 14px 34px -14px rgba(0,0,0,.6)}
 :root[data-theme=light]{--vb:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.46) 45%,rgba(255,255,255,.6));--fo:linear-gradient(rgba(244,241,238,.5),rgba(244,241,238,.82) 55%);--bt:#111;--br:1.12;--vs:inset 0 1px 0 #fff,inset 1px 0 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.6),inset 0 12px 24px -14px #fff,0 14px 34px -16px rgba(60,30,20,.35)}
 .card{border-radius:26px}
-#app.air>h1:first-child{margin-top:61px}#app.air>.brand{margin-top:0}#app.air>.hero{margin-top:44px!important}
+#app.air>h1:first-child{margin-top:61px}#app.air>.brand{margin-top:0;top:max(0px,min(env(safe-area-inset-top,0px),26px) - 6px)}#app.air>.hero{margin-top:44px!important}
 @media (max-width:999px){html:not([data-theme=light]) .ac1 #fond::after{--h:env(safe-area-inset-top,0px);background:linear-gradient(transparent calc(var(--h) + 52px),rgba(0,0,0,.72) calc(var(--h) + 112px),rgba(0,0,0,.66) calc(var(--h) + 175px),rgba(0,0,0,.3) calc(var(--h) + 260px)),linear-gradient(100deg,rgba(0,0,0,.6) 8%,transparent 42%)}.ac1 .hero .mu{color:light-dark(rgba(0,0,0,.72),rgba(255,255,255,.88))}}
 #app>h1{font-size:44px;letter-spacing:-.04em}#app>.hero h1{font-size:clamp(24px,8.2vw,40px);letter-spacing:-.045em;font-weight:650}@media (min-width:375px){#app>.hero h1{white-space:nowrap}}
 html:not([data-theme=light]) #app>h1,html:not([data-theme=light]) .hero{text-shadow:0 2px 22px rgba(0,0,0,.45)}
@@ -359,13 +359,14 @@ nav,nav.press{background:light-dark(rgba(255,255,255,.55),rgba(20,18,18,.45));-w
 .seg.sb .lens{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:99px;pointer-events:none;background:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.27));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 12px -6px rgba(0,0,0,.5);transition:transform .52s cubic-bezier(.22,1,.36,1),scale .3s cubic-bezier(.22,1,.36,1)}
 .seg.sb.press{transform:scale(1.025)}.seg.sb.press .lens{scale:1.1 1.16}.seg.sb.drag .lens{transition:scale .3s cubic-bezier(.22,1,.36,1)}.seg.sb .lens.pop{animation:jelly2 .7s cubic-bezier(.3,.7,.4,1)}
 @media (max-width:999px){nav.g,.refr nav.g{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--nr)}
-nav.g::after,nav.g::before{content:"";display:block;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1}
+nav.g::before{display:none}nav.g::after{content:"";display:block;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1}
 nav.g::after{padding:0;-webkit-mask:none;mask:none;background:var(--nv);-webkit-backdrop-filter:blur(calc(1px*var(--fl))) saturate(150%);backdrop-filter:blur(calc(1px*var(--fl))) saturate(150%)}
-.refr nav.g::after{backdrop-filter:url(#lgp) blur(calc(.6px*var(--fl))) saturate(150%)}
-nav.g::before{padding:4px;background:none;-webkit-backdrop-filter:brightness(1.7) blur(1.5px);backdrop-filter:brightness(1.7) blur(1.5px)}
+.refr nav.g::after{backdrop-filter:url(#lgp)}
+#verre{position:fixed;z-index:19;left:50%;transform:translateX(-50%);bottom:var(--nb);width:min(94vw,520px);border-radius:999px;overflow:hidden;pointer-events:none;contain:strict;transition:transform .5s cubic-bezier(.25,1.1,.35,1)}
+.vclone nav.g::after{-webkit-backdrop-filter:none;backdrop-filter:none}
 nav:not(.press) .lens{background:var(--nl);box-shadow:none;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 nav button.on,nav .acc{color:var(--no)}nav.press>button.on{color:var(--ink)}}
-@media (min-width:1000px){nav.g::after,nav.g::before{display:none}}
+@media (min-width:1000px){nav.g::after,nav.g::before,#verre{display:none}}
 /* planning, comme l'appli Horloge de l'iPhone : liste en lecture, « Modifier », rond rouge, traits, ✓ */
 .pw{padding-bottom:4px}.pw-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}.pw-h h2{flex:1;min-width:0;font-size:clamp(20px,6.4vw,26px);letter-spacing:-.02em}.pw-h .pill{min-height:46px;font-size:17px;font-weight:500}.pw-h .rd{width:46px;padding:0;flex:none}.pw-h .rd svg{width:22px;height:22px}.pw-h .ok{background:#ff3b30;color:#fff}.pw.in .ok{animation:pwok .35s cubic-bezier(.3,1.5,.5,1)}
 @keyframes pwok{from{transform:scale(.6)}}
@@ -416,7 +417,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.2)
 <div id="tm"></div>
 <div id="sh" role="dialog" aria-modal="true"><div class="g" id="shc"></div></div>
 <div class="st g" id="st"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="lgc" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="mc" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lgp" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="mp" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="56" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lga" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="-50" y="-50" width="2000" height="400" color-interpolation-filters="sRGB"><feImage id="ma" href="" x="0" y="0" width="60" height="50" preserveAspectRatio="none" result="m"/><feDisplacementMap id="mad" in="SourceGraphic" in2="m" scale="-7" xChannelSelector="R" yChannelSelector="G"/></filter><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b30" stop-opacity=".35"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="lgc" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="mc" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lgp" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="mp" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="-44" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lgv" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="400" height="64" color-interpolation-filters="sRGB"><feImage id="mv" href="" x="0" y="0" width="400" height="64" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="-44" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lga" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="-50" y="-50" width="2000" height="400" color-interpolation-filters="sRGB"><feImage id="ma" href="" x="0" y="0" width="60" height="50" preserveAspectRatio="none" result="m"/><feDisplacementMap id="mad" in="SourceGraphic" in2="m" scale="-7" xChannelSelector="R" yChannelSelector="G"/></filter><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b30" stop-opacity=".35"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></linearGradient></defs></svg>
 <script src="supabase.js"></script>
 <script src="config.js"></script>
 <script src="langue.js"></script>
@@ -2227,8 +2228,54 @@ function lensMap(w,h,r,band,ex=2.2,noY=false){
 }
 try{
   const ua=navigator.userAgent,chromium=/Chrome|Chromium|Edg\//.test(ua)&&!/iPhone|iPad|iPod/.test(ua);
-  if(chromium){document.getElementById('mc').setAttribute('href',lensMap(240,240,40,34));document.getElementById('mp').setAttribute('href',lensMap(320,80,40,30));document.documentElement.classList.add('refr')}
+  if(chromium){document.getElementById('mc').setAttribute('href',lensMap(240,240,40,34));document.documentElement.classList.add('refr')}
 }catch(e){}
+
+/* ---------- texte qui se courbe au bord de la barre du bas (28/12) ----------
+   Mesuré sur l'appli Horloge : à t points du bord, on voit ce qui est à t+22·(1-t/13)² points.
+   Chromium : backdrop-filter:url(). Safari ne sait pas le faire : on déforme une copie de ce qui passe derrière la barre. */
+(()=>{
+  const nav=$('#nav'),app=$('#app'),fd=$('#fond'),de=document.documentElement,refr=de.classList.contains('refr'),tel=matchMedia('(max-width:999px)');
+  let W=0,H=0;
+  const carte=()=>{const w=nav.offsetWidth,h=nav.offsetHeight;if(!w||!h||w===W&&h===H)return;W=w;H=h;
+    const u=lensMap(w*3,h*3,h*1.5,39,2);
+    $('#mp').setAttribute('href',u)};
+  if(refr){new ResizeObserver(()=>{if(tel.matches)carte()}).observe(nav);return}
+  if(!('adoptedStyleSheets' in document)||!Element.prototype.attachShadow)return;
+  const v=document.createElement('div');v.id='verre';v.setAttribute('aria-hidden','true');v.inert=true;v.hidden=true;nav.before(v);
+  const o=v.attachShadow({mode:'open'}),css=new CSSStyleSheet();
+  css.replaceSync([...document.querySelectorAll('style')].map(e=>e.textContent).join('\n')+'\n*,*::before,*::after{animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}#vf{position:absolute;inset:0;overflow:hidden;filter:url(#lgv);background:var(--bg)}#vm{position:absolute;left:0;top:0}#vm>*{position:absolute!important;margin:0!important;box-sizing:border-box}#app{position:absolute;left:0;top:0;margin:0;padding:0;max-width:none;z-index:1}');
+  o.adoptedStyleSheets=[css];
+  // le filtre doit être dans le même arbre que l'élément filtré
+  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('width',0);sv.setAttribute('height',0);sv.style.position='absolute';sv.append($('#lgv').cloneNode(true));$('#lgv').remove();
+  const vf=document.createElement('div');vf.id='vf';const vb=document.createElement('div'),vm=document.createElement('main'),vi=document.createElement('div');vm.id='app';vi.id='vm';vm.append(vi);vf.append(vb,vm);o.append(sv,vf);
+  const lg=sv.querySelector('#lgv'),mv=sv.querySelector('#mv');
+  let on=false,cop=new WeakMap(),pos=[],sale=true,minu=0,nb=null,x0=0,y0=0,coupe=false;
+  const taille=()=>{const w=nav.offsetWidth,h=nav.offsetHeight;if(!w||!h||w===W&&h===H)return;W=w;H=h;for(const e of [lg,mv]){e.setAttribute('width',w);e.setAttribute('height',h)}mv.setAttribute('href',lensMap(w*3,h*3,h*1.5,39,2));v.style.height=h+'px'};
+  const fondC=()=>{vb.className=document.body.className;vb.dataset.fond=document.body.dataset.fond||'home';const c=fd.cloneNode(true);c.style.cssText+=';position:absolute;left:'+-x0+'px;top:'+-y0+'px;width:'+innerWidth+'px;height:'+fd.offsetHeight+'px';vb.replaceChildren(c)};
+  const suivre=()=>{if(!on)return;const y=scrollY,a=y+y0-24,b=y+y0+H+24,l=[];
+    for(const p of pos)if(p.t<b&&p.t+p.h>a){let c=cop.get(p.e);if(!c){c=p.e.cloneNode(true);c.style.cssText+=`;left:${p.l}px;top:${p.t}px;width:${p.w}px;height:${p.h}px`;cop.set(p.e,c)}l.push(c)}
+    if(l.length!==vi.childNodes.length||l.some((c,i)=>vi.childNodes[i]!==c))vi.replaceChildren(...l);
+    vi.style.transform=`translate(${-x0}px,${-y-y0}px)`};
+  const relever=()=>{clearTimeout(minu);minu=0;
+    const oui=!coupe&&tel.matches&&!nav.hidden&&!$('#sh').classList.contains('on');
+    if(oui!==on){on=oui;v.hidden=!on;de.classList.toggle('vclone',on)}
+    if(!on)return;taille();x0=nav.offsetLeft-W/2;y0=v.offsetTop;
+    const ax=app.offsetLeft,ay=app.offsetTop;vm.className=app.className.replace(/\b(enter|va|vb)\b/g,'');
+    pos=[...app.children].map(e=>({e,l:ax+e.offsetLeft,t:ay+e.offsetTop,w:e.offsetWidth,h:e.offsetHeight}));
+    for(const p of pos){const c=cop.get(p.e);if(c)c.style.cssText=p.e.style.cssText+`;left:${p.l}px;top:${p.t}px;width:${p.w}px;height:${p.h}px`}
+    if(sale){sale=false;fondC()}suivre()};
+  const bientot=d=>{if(!minu)minu=setTimeout(relever,d)};
+  new MutationObserver(L=>{for(const m of L){let e=m.target;while(e&&e.parentNode!==app)e=e.parentNode;if(e)cop.delete(e)}bientot(L.some(m=>m.target===app)?16:120)}).observe(app,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','style','d','hidden']});
+  new MutationObserver(()=>{sale=true;bientot(16)}).observe(document.body,{attributes:true,attributeFilter:['class','data-fond']});
+  new MutationObserver(()=>{sale=true;cop=new WeakMap();bientot(16)}).observe(de,{attributes:true,attributeFilter:['data-theme','style']});
+  for(const e of [nav,$('#sh')])new MutationObserver(()=>bientot(16)).observe(e,{attributes:true,attributeFilter:['hidden','class']});
+  new ResizeObserver(()=>{sale=true;bientot(60)}).observe(app);addEventListener('resize',()=>{sale=true;bientot(60)});
+  // si l'appareil n'arrive pas à suivre le défilement, on revient au verre simple
+  let td=0,n=0,som=0;const mes=t=>{if(td){const d=t-td;if(d<250){som+=d;n++}if(n>=45){if(som/n>45){coupe=true;relever()}n=som=0}}td=t};
+  let rq=0;addEventListener('scroll',()=>{suivre();if(!rq&&on)rq=requestAnimationFrame(t=>{rq=0;mes(t)});clearTimeout(suivre.f);suivre.f=setTimeout(()=>{td=0},120)},{passive:true});
+  bientot(16);
+})();
 
 /* ---------- boot ---------- */
 (async()=>{
