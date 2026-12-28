@@ -3,15 +3,16 @@ on: { push: { branches: ['claude/project-thread-vsdpnj'], paths: ['verif/**', '.
 permissions: { contents: read }
 jobs:
   safari:
-    runs-on: macos-latest
+    strategy: { fail-fast: false, matrix: { os: [macos-15, macos-14, ubuntu-latest] } }
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
-      - run: mkdir /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright && npx playwright install webkit
+      - run: mkdir /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright && npx playwright install --with-deps webkit
       - run: |
           export NODE_PATH=/tmp/pw/node_modules
           F=absent P=9101 CS=dark node verif/x.js || true
-          cd verif; for f in x-*.png; do [ -f "$f" ] && sips -s format jpeg -s formatOptions 70 "$f" --out x.jpg >/dev/null && echo "IMAGE ${f%.png} $(base64 -i x.jpg | tr -d '\n')"; done; true
+          cd verif; for f in x-*.png; do [ -f "$f" ] && (sips -s format jpeg -s formatOptions 70 "$f" --out x.jpg >/dev/null 2>&1 || cp "$f" x.jpg) && echo "IMAGE ${f%.png} $(base64 < x.jpg | tr -d '\n')"; done; true
 
