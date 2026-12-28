@@ -351,20 +351,20 @@ nav,nav.press{background:light-dark(rgba(255,255,255,.55),rgba(20,18,18,.45));-w
 @media(prefers-reduced-transparency:reduce){.card.g,.seg.g,nav.g,.st.g,.timer.g,#sh>div.g:not(.mg){background:light-dark(#fff,#232325)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 /* ---------- Barre d'onglets en verre liquide, cartes pleines (28/12) ----------
    Mesuré sur l'appli Horloge d'iOS : voile gris neutre, presque pas de flou, bord d'un pixel, bulle sombre qui floute, onglet choisi en couleur. */
-:root{--nv:rgba(54,54,55,.56);--nl:rgba(0,0,0,.62);--nr:inset 0 0 0 .5px rgba(255,255,255,.2),inset 0 .7px .4px -.2px rgba(255,255,255,.42),inset 0 -.7px .4px -.2px rgba(255,255,255,.42),0 8px 26px -10px rgba(0,0,0,.55);--no:#ff5147}
-:root[data-theme=light]{--nv:rgba(250,250,251,.66);--nl:rgba(0,0,0,.09);--nr:inset 0 0 0 .5px rgba(0,0,0,.1),inset 0 1px .5px -.3px #fff,inset 0 -1px .5px -.3px #fff,0 8px 26px -10px rgba(40,25,20,.35);--no:#d70015}
+:root{--nv:rgba(54,54,55,.56);--nbr:1.25;--nl:rgba(0,0,0,.6);--nb2:linear-gradient(168deg,rgba(255,255,255,.5),rgba(255,255,255,.2) 22%,rgba(255,255,255,.12) 50%,rgba(255,255,255,.2) 78%,rgba(255,255,255,.46));--nr:inset 0 1.5px 3px -.5px rgba(255,255,255,.17),inset 0 -1.5px 3px -.5px rgba(255,255,255,.13),inset 0 0 7px rgba(255,255,255,.05),0 8px 26px -10px rgba(0,0,0,.55);--no:#ff5147}
+:root[data-theme=light]{--nv:rgba(250,250,251,.66);--nbr:1;--nl:rgba(0,0,0,.09);--nb2:linear-gradient(168deg,#fff,rgba(255,255,255,.55) 24%,rgba(120,110,105,.22) 50%,rgba(255,255,255,.55) 76%,#fff);--nr:inset 0 0 0 .5px rgba(0,0,0,.07),inset 0 2px 4px -1px #fff,inset 0 -2px 4px -1px rgba(0,0,0,.08),0 8px 26px -10px rgba(40,25,20,.35);--no:#d70015}
 .card.g,.refr .card.g{background:light-dark(#fff,#19191b);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.05),rgba(255,255,255,.07)),0 12px 28px -16px light-dark(rgba(60,30,20,.35),rgba(0,0,0,.7))}
 .seg.sb{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .5s cubic-bezier(.25,1.1,.35,1)}
 .seg.sb button{position:relative;z-index:1;min-width:0;font-size:clamp(10.5px,3.2vw,14px);padding:0}.seg.sb button.on{background:none;box-shadow:none}
 .seg.sb .lens{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:99px;pointer-events:none;background:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.27));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 12px -6px rgba(0,0,0,.5);transition:transform .52s cubic-bezier(.22,1,.36,1),scale .3s cubic-bezier(.22,1,.36,1)}
 .seg.sb.press{transform:scale(1.025)}.seg.sb.press .lens{scale:1.1 1.16}.seg.sb.drag .lens{transition:scale .3s cubic-bezier(.22,1,.36,1)}.seg.sb .lens.pop{animation:jelly2 .7s cubic-bezier(.3,.7,.4,1)}
 @media (max-width:999px){nav.g,.refr nav.g{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--nr)}
-nav.g::before{display:none}nav.g::after{content:"";display:block;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1}
+nav.g::before{content:"";display:block;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;padding:1px;-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--nb2);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}.refr nav.g::before{backdrop-filter:none}nav.g::after{content:"";display:block;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1}
 nav.g::after{padding:0;-webkit-mask:none;mask:none;background:var(--nv);-webkit-backdrop-filter:blur(calc(1px*var(--fl))) saturate(150%);backdrop-filter:blur(calc(1px*var(--fl))) saturate(150%)}
 .refr nav.g::after{backdrop-filter:url(#lgp)}
 #verre{position:fixed;z-index:19;left:50%;transform:translateX(-50%);bottom:var(--nb);width:min(94vw,520px);border-radius:999px;overflow:hidden;pointer-events:none;contain:strict;transition:transform .5s cubic-bezier(.25,1.1,.35,1)}
 .vclone nav.g::after{-webkit-backdrop-filter:none;backdrop-filter:none}
-nav:not(.press) .lens{background:var(--nl);box-shadow:none;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+nav:not(.press) .lens{background:var(--nl);box-shadow:none;-webkit-backdrop-filter:blur(3px) brightness(var(--nbr));backdrop-filter:blur(3px) brightness(var(--nbr))}
 nav button.on,nav .acc{color:var(--no)}nav.press>button.on{color:var(--ink)}}
 @media (min-width:1000px){nav.g::after,nav.g::before,#verre{display:none}}
 /* planning, comme l'appli Horloge de l'iPhone : liste en lecture, « Modifier », rond rouge, traits, ✓ */
@@ -417,7 +417,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.2)
 <div id="tm"></div>
 <div id="sh" role="dialog" aria-modal="true"><div class="g" id="shc"></div></div>
 <div class="st g" id="st"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="lgc" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="mc" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lgp" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="mp" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="-44" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lgv" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="400" height="64" color-interpolation-filters="sRGB"><feImage id="mv" href="" x="0" y="0" width="400" height="64" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="-44" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lga" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="-50" y="-50" width="2000" height="400" color-interpolation-filters="sRGB"><feImage id="ma" href="" x="0" y="0" width="60" height="50" preserveAspectRatio="none" result="m"/><feDisplacementMap id="mad" in="SourceGraphic" in2="m" scale="-7" xChannelSelector="R" yChannelSelector="G"/></filter><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b30" stop-opacity=".35"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="lgc" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="mc" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lgp" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="mp" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="-38" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lgv" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="400" height="64" color-interpolation-filters="sRGB"><feImage id="mv" href="" x="0" y="0" width="400" height="64" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="-38" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".32"/></filter><filter id="lga" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="-50" y="-50" width="2000" height="400" color-interpolation-filters="sRGB"><feImage id="ma" href="" x="0" y="0" width="60" height="50" preserveAspectRatio="none" result="m"/><feDisplacementMap id="mad" in="SourceGraphic" in2="m" scale="-7" xChannelSelector="R" yChannelSelector="G"/></filter><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b30" stop-opacity=".35"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></linearGradient></defs></svg>
 <script src="supabase.js"></script>
 <script src="config.js"></script>
 <script src="langue.js"></script>
@@ -2232,7 +2232,7 @@ try{
 }catch(e){}
 
 /* ---------- texte qui se courbe au bord de la barre du bas (28/12) ----------
-   Mesuré sur l'appli Horloge : à t points du bord, on voit ce qui est à t+22·(1-t/13)² points.
+   Mesuré sur l'appli Horloge : à t points du bord, on voit ce qui est à t+19·(1-t/13)² points.
    Chromium : backdrop-filter:url(). Safari ne sait pas le faire : on déforme une copie de ce qui passe derrière la barre. */
 (()=>{
   const nav=$('#nav'),app=$('#app'),fd=$('#fond'),de=document.documentElement,refr=de.classList.contains('refr'),tel=matchMedia('(max-width:999px)');
@@ -2271,9 +2271,16 @@ try{
   new MutationObserver(()=>{sale=true;cop=new WeakMap();bientot(16)}).observe(de,{attributes:true,attributeFilter:['data-theme','style']});
   for(const e of [nav,$('#sh')])new MutationObserver(()=>bientot(16)).observe(e,{attributes:true,attributeFilter:['hidden','class']});
   new ResizeObserver(()=>{sale=true;bientot(60)}).observe(app);addEventListener('resize',()=>{sale=true;bientot(60)});
-  // si l'appareil n'arrive pas à suivre le défilement, on revient au verre simple
-  let td=0,n=0,som=0;const mes=t=>{if(td){const d=t-td;if(d<250){som+=d;n++}if(n>=45){if(som/n>45){coupe=true;relever()}n=som=0}}td=t};
-  let rq=0;addEventListener('scroll',()=>{suivre();if(!rq&&on)rq=requestAnimationFrame(t=>{rq=0;mes(t)});clearTimeout(suivre.f);suivre.f=setTimeout(()=>{td=0},120)},{passive:true});
+  // si l'appareil n'arrive vraiment pas à suivre (moins de 15 images par seconde, trois fois de suite), verre simple pendant 20 s.
+  // Seules des images qui se suivent sont comptées : un défilement lent n'est pas un appareil lent.
+  let rq=0,fin=0,td=0,L=[],mal=0;
+  const pas=t=>{if(td)L.push(t-td);td=t;
+    if(L.length>=40){mal=L.sort((a,b)=>a-b)[20]>66?mal+1:0;L=[];if(mal>=3){mal=0;coupe=true;relever();setTimeout(()=>{coupe=false;relever()},20000)}}
+    if(on&&t<fin)rq=requestAnimationFrame(pas);else{rq=0;td=0}};
+  addEventListener('scroll',()=>{suivre();fin=performance.now()+150;if(!rq&&on)rq=requestAnimationFrame(pas)},{passive:true});
+  // retour dans l'appli : iOS peut avoir vidé l'image de la copie, on la refait
+  const refaire=()=>{if(document.hidden)return;sale=true;cop=new WeakMap();W=H=0;bientot(16)};
+  document.addEventListener('visibilitychange',refaire);addEventListener('pageshow',refaire);
   bientot(16);
 })();
 
