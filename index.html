@@ -2243,7 +2243,7 @@ try{
   if(refr){new ResizeObserver(()=>{if(tel.matches)carte()}).observe(nav);return}
   if(!('adoptedStyleSheets' in document)||!Element.prototype.attachShadow)return;
   const v=document.createElement('div');v.id='verre';v.setAttribute('aria-hidden','true');v.inert=true;v.hidden=true;nav.before(v);
-  const o=v.attachShadow({mode:'open'}),css=new CSSStyleSheet();
+  const o=v.attachShadow({mode:'closed'}),css=new CSSStyleSheet();
   css.replaceSync([...document.querySelectorAll('style')].map(e=>e.textContent).join('\n')+'\n*,*::before,*::after{animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}#vf{position:absolute;inset:0;overflow:hidden;filter:url(#lgv);background:var(--bg)}#vm{position:absolute;left:0;top:0}#vm>*{position:absolute!important;margin:0!important;box-sizing:border-box}#app{position:absolute;left:0;top:0;margin:0;padding:0;max-width:none;z-index:1}');
   o.adoptedStyleSheets=[css];
   // le filtre doit être dans le même arbre que l'élément filtré
