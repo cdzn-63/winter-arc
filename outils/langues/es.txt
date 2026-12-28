@@ -441,7 +441,7 @@ Ej.: 200 g de pasta, 2 huevos
 Describe tu comida
 Calcular
 Calculando los valores…
-Favoritos y habituales
+Favoritos
 Comida
 Ninguna comida anotada ese día.
 tendencia {} kg/semana

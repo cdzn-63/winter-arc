@@ -441,7 +441,7 @@ Es.: 200 g di pasta, 2 uova
 Descrivi il tuo pasto
 Calcola
 Sto calcolando i valori…
-Preferiti e abituali
+Preferiti
 Pasti
 Nessun pasto annotato in questo giorno.
 tendenza {} kg/settimana

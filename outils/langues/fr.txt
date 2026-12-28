@@ -441,7 +441,7 @@ Ex : 200 g de pâtes, 2 œufs
 Décris ton repas
 Calculer
 Je calcule les valeurs…
-Favoris et habituels
+Favoris
 Repas
 Aucun repas noté ce jour-là.
 tendance {} kg/semaine

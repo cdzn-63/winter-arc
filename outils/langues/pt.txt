@@ -441,7 +441,7 @@ Ex.: 200 g de massa, 2 ovos
 Descreve a tua refeição
 Calcular
 Estou a calcular os valores…
-Favoritos e habituais
+Favoritos
 Refeições
 Nenhuma refeição anotada neste dia.
 tendência {} kg/semana

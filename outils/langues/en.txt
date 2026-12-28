@@ -441,7 +441,7 @@ E.g. 200 g pasta, 2 eggs
 Describe your meal
 Calculate
 Calculating the values…
-Favourites and regulars
+Favourites
 Meal
 No meals logged that day.
 trend {} kg/week

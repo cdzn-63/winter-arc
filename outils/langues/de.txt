@@ -441,7 +441,7 @@ Z. B.: 200 g Nudeln, 2 Eier
 Beschreibe deine Mahlzeit
 Berechnen
 Ich berechne die Werte…
-Favoriten und Gewohntes
+Favoriten
 Mahlzeiten
 Keine Mahlzeit an diesem Tag notiert.
 Trend {} kg/Woche
