@@ -1,12 +1,9 @@
-// textures des marquages GoPeak : blanc = relief peint
+// marquages GoPeak a plat (blanc = relief peint) ; courber.py les plie ensuite sur le cercle du disque
 const {chromium}=require('playwright'),fs=require('fs');const ff=(fs.readFileSync('/tmp/wa/index.html','utf8').match(/@font-face\{[^}]*\}/)||[''])[0];
-const GO=(x,y,w,sw=18)=>`<g transform="translate(${x},${y}) scale(${w/256})"><rect x="60" y="44" width="96" height="22" rx="11" fill="#fff"/><path d="M100 16 A42 42 0 1 0 104 84 L104 66" fill="none" stroke="#fff" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="55" r="40" fill="none" stroke="#fff" stroke-width="${sw}"/></g>`;
-const F='font-family="GPeak,Inter,Helvetica,sans-serif" fill="#fff"';
-const rot=(a,s)=>`<g transform="rotate(${a} 1024 1024)">${s}</g>`;
-// mot GoPeak courbe : le signe GO puis P E A K le long du cercle (R = rayon de la ligne)
-const arc=(a0,R,h)=>{let s=rot(a0-22.5,`<g transform="translate(1024,${1024-R})">${GO(-h*1.27,-h*.93,h*2.42,20)}</g>`);[...'PEAK'].forEach((c,i)=>s+=rot(a0-5.5+i*9.4,`<text x="1024" y="${1024-R}" font-size="${h*1.42}" font-weight="600" text-anchor="middle" ${F}>${c}</text>`));return s};
-const kg=(a,R,n,h)=>rot(a,`<text x="1024" y="${1024-R}" font-size="${h}" font-weight="700" text-anchor="middle" letter-spacing="-4" ${F}>${n}<tspan font-size="${h*.5}" dx="12">KG</tspan></text>`);
-const disque=n=>arc(4,715,165)+rot(180,arc(4,715,165))+kg(80,690,n,270)+kg(-80,690,n,270);
-const halt=n=>GO(560,300,430)+`<text x="1010" y="482" font-size="205" font-weight="600" ${F}>PEAK</text><text x="1024" y="1230" font-size="800" font-weight="700" text-anchor="middle" letter-spacing="-30" ${F}>${n}</text><text x="1024" y="1640" font-size="300" font-weight="600" text-anchor="middle" ${F}>KG</text>`;
-const J={d25:disque(25),d20:disque(20),d10:disque(10),h16:halt(16),h20:halt(20),h24:halt(24),h28:halt(28),h32:halt(32)};
-(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:2048,height:2048}});for(const k in J){await p.setContent(`<style>${ff}body{margin:0;background:#000}</style><svg width="2048" height="2048">${J[k]}</svg>`);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(150);await p.screenshot({path:`/tmp/rend/tex/${k}.png`})}await b.close()})()
+const F='font-family="GPeak,Inter,Helvetica,sans-serif" fill="#fff"',H=400,B=500; // hauteur des capitales, ligne de base
+// signe GO de meme hauteur que les capitales (leger debord comme toute lettre ronde), puis PEAK a l'ecart normal d'une lettre
+const k=H*1.045/98,GO=`<g transform="translate(${100-49*k},${B-H/2-55*k-.0*k}) scale(${k})"><rect x="100" y="45.5" width="62" height="19" fill="#fff"/><path d="M127.5 23.3 A40 40 0 1 0 104 94.9 A40 40 0 0 0 128 83.6 L128 58" fill="none" stroke="#fff" stroke-width="19" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="104" cy="55" r="10.5" fill="#fff"/><circle cx="196" cy="55" r="39.5" fill="none" stroke="#fff" stroke-width="19"/></g>`;
+const fin=100+(196+49-49)*k;
+const pages={logo:`${GO}<text id="t" x="${fin+70}" y="${B}" font-size="${H/.727}" font-weight="700" letter-spacing="34" ${F}>PEAK</text>`};
+for(const n of [25,20,10])pages['k'+n]=`<text id="t" x="60" y="${B}" font-size="${H/.727}" font-weight="700" letter-spacing="6" ${F}>${n}</text><text id="u" x="0" y="${B}" font-size="${H*.56/.727}" font-weight="700" letter-spacing="14" ${F}>KG</text>`;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:3200,height:640}});for(const q in pages){await p.setContent(`<style>${ff}body{margin:0;background:#000}</style><svg width="3200" height="640">${pages[q]}</svg>`);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(150);await p.evaluate(()=>{const u=document.getElementById('u');if(u){const r=document.getElementById('t').getBBox();u.setAttribute('x',r.x+r.width+40)}});await p.screenshot({path:`/tmp/rend/tex/plat_${q}.png`})}await b.close()})()

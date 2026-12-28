@@ -1,5 +1,6 @@
 # fonds realistes de GoPeak : barre chargee, halteres, kettlebell. python sc.py scene sortie largeur echantillons
-import bpy,sys,math,random,glob
+import bpy,sys,math,random,glob,os
+REEL=os.environ.get('REEL');ROT=float(os.environ.get('ROT','0'))   # REEL = vraie salle photographiee (gym_01, Poly Haven, CC0)
 from mathutils import Vector
 sc,out,W,SP=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4])
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene
@@ -98,7 +99,10 @@ def boite(loc,dim,m,rot=0):
 bpy.ops.mesh.primitive_plane_add(size=40);bpy.context.object.data.materials.append(sol)
 neon=mat('neon',(0,0,0),.5,em=((1,.80,.60),9));chaud=mat('chaud',(0,0,0),.5,em=((1,.42,.16),7));jour=mat('jour',(0,0,0),.5,em=((.62,.78,1),1.6))
 mur=mat('mur',(.05,.046,.044),.8,grain=.004,gs=9);bois=mat('bois',(.30,.17,.085),.5,grain=.0006,gs=40);rack=mat('rack',(.02,.02,.022),.38,.2);miroir=mat('miroir',(.8,.8,.8),.02,1);cuir=mat('cuir',(.016,.015,.015),.42,grain=.0006,gs=300)
-def salle(ax):   # vraie salle derriere, floue : murs, miroirs, rack charge, banc, caisses, tubes au plafond. ax = angle de vue
+def salle(ax):
+    if REEL:return
+    _salle(ax)
+def _salle(ax):   # vraie salle derriere, floue : murs, miroirs, rack charge, banc, caisses, tubes au plafond. ax = angle de vue
     e=bpy.data.objects.new('salle',None);S.collection.objects.link(e);e.rotation_euler[2]=ax;av=set(S.collection.objects)
     boite((0,6.2,2),(16,.1,4.4),mur);boite((-6,2,2),(.1,9,4.4),mur);boite((6,2,2),(.1,9,4.4),mur);boite((0,2,4.1),(16,10,.1),mur)
     for x in(-3.1,-1.0):boite((x,6.1,1.35),(1.9,.02,2.1),miroir)
@@ -127,7 +131,7 @@ if sc=='barre':
     o=boite((-.058,-.046,z+.018),(.026,.012,.052),uni);o.rotation_euler[0]=.45;bv=o.modifiers.new('b','BEVEL');bv.width=.003;bv.segments=3
     cyl(.16,.185,.037,chrome,(0,0,z));cyl(.185,1.5,.0142,molet,(0,0,z));cyl(1.5,1.525,.037,chrome,(0,0,z))
     for k in range(3):disque(1.57+k*.064,R,.06,uni if k else rg,(0,0,z))
-    cam=(-1.02,-.47,.36);cib=(-.02,.012,.212);foc=(-.034,-.10,.30);lens=47;fs=1.9;dec=-.15
+    cam=(-1.02,-.47,.36);cib=(-.02,.012,.212);foc=(-.034,-.10,.30);lens=43;fs=1.9;dec=-.15
 elif sc=='halteres':
     salle(-1.0)
     def halt(y,x0,n,s=1):
@@ -139,6 +143,27 @@ elif sc=='halteres':
         tour([((i/40*2-1)*.066*s,(.0148+.0028*(1-(i/40*2-1)**2))*s) for i in range(41)],molet,loc=(x0,y,r))
     for i,n in enumerate(('h24','h28','h32','h20','h16','h28')):halt(i*.165,(.012*(-1)**i),n,1+.02*i)
     cam=(-.92,-.30,.30);cib=(-.10,.125,.066);foc=(-.165,.0,.085);lens=52;fs=2.0;dec=-.27
+elif sc=='pile':   # pile de disques et haltere pose dessus
+    salle(-.5)
+    M=[gomme('p%d'%i,c,(t,'x',.45),.3) for i,(c,t) in enumerate([((.36,.012,.014),'d25'),((.018,.018,.019),'d20'),((.018,.018,.019),'d20'),((.36,.012,.014),'d25')])]
+    z=0
+    for i,(R,e_,m) in enumerate([(.225,.058,uni),(.225,.058,uni),(.225,.066,rg),(.225,.058,uni)]):
+        av=set(S.collection.objects);disque(0,R,e_,m,(0,0,0),a=i)
+        g=bpy.data.objects.new('g',None);S.collection.objects.link(g)
+        for o in set(S.collection.objects)-av-{g}:o.parent=g
+        g.rotation_euler=(0,math.pi/2,0);g.location=(random.uniform(-.012,.012),random.uniform(-.012,.012),z+e_/2);z+=e_
+    disque(0,.225,.066,M[0],(0,0,0),a=.15)
+    # disque GoPeak appuye debout contre la pile
+    av=[o for o in S.collection.objects if o.parent is None and o.type=='MESH'][-7:]
+    g=bpy.data.objects.new('g2',None);S.collection.objects.link(g)
+    for o in av:o.parent=g
+    g.rotation_euler=(0,.26,.35);g.location=(-.335,-.05,.222)
+    for i,(y,n) in enumerate(((-.02,'h24'),)):pass
+    cam=(-1.25,-.62,.42);cib=(-.14,.0,.2);foc=(-.36,-.06,.25);lens=48;fs=2.2;dec=-.17
+elif sc=='macro':   # gros plan sur le moyeu d'un disque
+    salle(-1.12);R=.225
+    disque(0,R,.066,noir,(0,0,R),a=.3);cyl(-.02,.2,.0249,chrome,(0,0,R))
+    cam=(-.42,-.26,.33);cib=(0,.02,.235);foc=(-.034,.0,.27);lens=50;fs=2.4;dec=-.12
 else:
     salle(-.12)
     def kb(x,y,s,m,rot,bande):
@@ -159,6 +184,9 @@ else:
     cam=(-.36,-.90,.27);cib=(.045,.03,.118);foc=(-.035,-.10,.12);lens=50;fs=1.9;dec=-.25
 aire((-1.7,-1.0,1.9),(0,0,.15),(1.2,.7),44,(1,.93,.85));aire((1.2,1.2,1.3),(0,0,.2),(.5,1.4),46,(1,.52,.28));aire((-1.0,1.5,1.0),(0,0,.2),(.3,1.1),16,(.75,.86,1))
 w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;bg=w.node_tree.nodes['Background'];en=w.node_tree.nodes.new('ShaderNodeTexEnvironment');en.image=bpy.data.images.load(glob.glob('/tmp/rend/v/lib/python3*/site-packages/bpy/*/datafiles/studiolights/world/interior.exr')[0]);w.node_tree.links.new(en.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=.10
+if REEL:
+    en.image=bpy.data.images.load('/tmp/ph/jpg/gym_01.hdr');bg.inputs[1].default_value=.55
+    mp=w.node_tree.nodes.new('ShaderNodeMapping');tc=w.node_tree.nodes.new('ShaderNodeTexCoord');w.node_tree.links.new(tc.outputs['Generated'],mp.inputs[0]);w.node_tree.links.new(mp.outputs[0],en.inputs[0]);mp.inputs['Rotation'].default_value[2]=ROT
 c=bpy.data.cameras.new('c');o=bpy.data.objects.new('c',c);S.collection.objects.link(o);S.camera=o;o.location=cam;o.rotation_euler=(Vector(cib)-Vector(cam)).to_track_quat('-Z','Y').to_euler();c.lens=lens*(.62 if len(sys.argv)>5 else 1);c.sensor_fit='HORIZONTAL';c.sensor_width=30
 c.shift_y=dec*(.3 if len(sys.argv)>5 else 1);c.dof.use_dof=True;c.dof.focus_distance=(Vector(foc)-Vector(cam)).length;c.dof.aperture_fstop=fs;c.dof.aperture_blades=8;c.clip_start=.01
 S.render.engine='CYCLES';C=S.cycles;C.device='CPU';C.samples=SP;C.use_adaptive_sampling=True;C.adaptive_threshold=.03;C.use_denoising=True;C.denoiser='OPENIMAGEDENOISE';C.max_bounces=6;C.sample_clamp_indirect=6

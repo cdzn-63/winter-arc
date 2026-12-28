@@ -284,7 +284,7 @@ h1{font-weight:700}
 --vb:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.07) 45%,rgba(255,255,255,.12));--fo:linear-gradient(rgba(0,0,0,.3),transparent 20%,rgba(0,0,0,.1) 45%,rgba(0,0,0,.28));--bt:linear-gradient(145deg,rgba(255,255,255,.97),rgba(255,255,255,.86))}
 #fond{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:0;pointer-events:none;overflow:hidden;background:#0c0c0d}
 #fond>i{position:absolute;inset:0;opacity:0;transition:opacity .45s;background-size:cover;background-position:50% 0}
-.f-home{background-image:url(fonds/barre.jpg)}.f-muscu{background-image:url(fonds/halteres.jpg)}.f-repas{background-image:url(fonds/repas.jpg)}.f-corps{background-image:url(fonds/kettlebell.jpg)}
+.f-home{background-image:url(fonds/barre.jpg)}.f-muscu{background-image:url(fonds/halteres.jpg)}.f-repas{background-image:url(fonds/repas.jpg)}.f-corps{background-image:url(fonds/route.jpg)}
 body:not([data-fond]) .f-home,[data-fond=home] .f-home,[data-fond=muscu] .f-muscu,[data-fond=repas] .f-repas,[data-fond=corps] .f-corps{opacity:1!important}
 [data-fond=repas] #fond::after{background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.2) 40%,rgba(0,0,0,.3))}[data-theme=light] [data-fond=repas] #fond::after{background:var(--fo)}
 #app>.row .pill,#app>.grid2>.pill,#app>.row>input,#app>.col>input,.dja .pill,.lgd select{-webkit-backdrop-filter:blur(calc(14px*var(--fl))) saturate(150%) brightness(var(--br));backdrop-filter:blur(calc(14px*var(--fl))) saturate(150%) brightness(var(--br));background-color:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.14))}
@@ -320,7 +320,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0
 .timer.g::before,.timer.g::after,nav.g::before{display:none}
 @media (max-width:999px){nav.g,.refr nav.g{background:var(--vb);box-shadow:var(--vs);-webkit-backdrop-filter:blur(max(4px,calc(14px*var(--fl)))) saturate(165%) brightness(var(--br));backdrop-filter:blur(max(4px,calc(14px*var(--fl)))) saturate(165%) brightness(var(--br))}}
 @media (hover:hover){.refr .card.g,.refr .seg.g{-webkit-backdrop-filter:url(#lgc) blur(calc(10px*var(--fl))) saturate(155%) brightness(var(--br));backdrop-filter:url(#lgc) blur(calc(10px*var(--fl))) saturate(155%) brightness(var(--br))}}
-@media (min-width:1000px){.f-home{background-image:url(fonds/barre-l.jpg)}.f-muscu{background-image:url(fonds/halteres-l.jpg)}.f-corps{background-image:url(fonds/kettlebell-l.jpg)}.f-repas{background-image:url(fonds/repas-l.jpg)}#fond>i{background-position:50% 30%}
+@media (min-width:1000px){.f-home{background-image:url(fonds/barre-l.jpg)}.f-muscu{background-image:url(fonds/halteres-l.jpg)}.f-corps{background-image:url(fonds/route-l.jpg)}.f-repas{background-image:url(fonds/repas-l.jpg)}#fond>i{background-position:50% 30%}
 #app.air>h1:first-child,[data-fond=repas] #app.air>h1:first-child{margin-top:6dvh}#app.air>.hero{margin-top:8dvh!important}
 nav,nav.press{background:light-dark(rgba(255,255,255,.55),rgba(20,18,18,.45));-webkit-backdrop-filter:blur(max(8px,calc(26px*var(--fl)))) saturate(160%);backdrop-filter:blur(max(8px,calc(26px*var(--fl)))) saturate(160%);border-right:1px solid var(--ln)}#sh>div.g:not(.mg){border-radius:32px}#sh>div.mg{border-radius:32px;height:88vh;max-height:88vh}}
 @media(prefers-reduced-transparency:reduce){.card.g,.seg.g,nav.g,.st.g,.timer.g,#sh>div.g:not(.mg){background:light-dark(#fff,#232325)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
