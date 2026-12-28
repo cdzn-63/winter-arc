@@ -34,7 +34,7 @@ Aumenti di {} kg/sett, è il ritmo giusto.
 Benvenuto su GoPeak
 Un giro di 30 secondi per iniziare bene.
 Il tuo giorno della sfida, l’allenamento di oggi, il peso e le abitudini. Tocca un cerchio per spuntare un’abitudine. La tua fiamma cresce ogni giorno in cui segui il tuo piano: toccala per vedere i tuoi jolly. Qui vedi anche la serie di settimane riuscite e il riepilogo della settimana.
-Avvia un allenamento e annota serie e carichi. «Crea il mio allenamento» te ne prepara uno in base alle tue risposte. Subito sotto vedi da quanto tempo stai recuperando, muscolo per muscolo. In Esercizi, apri Pesi, Cardio o Stretching per vedere tutti gli esercizi, con una ricerca. Il cardio si annota in minuti e km, lo stretching in secondi. Tocca «Scheda» per vedere il movimento in 3D, con i muscoli che lavorano in rosso, e come fare bene l’esercizio. Puoi ingrandire un muscolo o girargli intorno con «Vista libera». Puoi anche aggiungere un riscaldamento, cambiare l’ordine degli esercizi, unirne due in superserie e calcolare i dischi da mettere sul bilanciere. Alla fine, condividi l’allenamento come immagine. Quando vuoi, vai in Programmi: rispondi a 8 domande per avere un programma su misura, o crea i tuoi allenamenti.
+Avvia un allenamento e annota serie e carichi. «Crea il mio allenamento» te ne prepara uno in base alle tue risposte. Subito sotto vedi da quanto tempo stai recuperando, muscolo per muscolo. In Esercizi, apri Pesi, Cardio o Stretching per vedere tutti gli esercizi, con una ricerca. Il cardio si annota in minuti e km, lo stretching in secondi. Tocca «Scheda» per vedere il movimento in 3D, con i muscoli che lavorano in rosso, e come fare bene l’esercizio. Puoi ingrandire un muscolo o girargli intorno con «Vista libera». Puoi anche aggiungere un riscaldamento, cambiare l’ordine degli esercizi, unirne due in superserie e calcolare i dischi da mettere sul bilanciere. Alla fine, condividi l’allenamento come immagine. Quando vuoi, vai in Programmi: rispondi a 8 domande per avere un programma su misura, o crea i tuoi allenamenti. In Piano, tocca «Modifica» per scegliere l’allenamento di ogni giorno o spostarlo.
 Fotografa il tuo piatto o scrivi cosa hai mangiato: calorie, proteine, carboidrati e grassi vengono calcolati per te. Sulla tua foto, regola ogni quantità con − e +. La prima volta, GoPeak ti chiede il consenso prima di inviarlo all’IA di Google.
 La curva del peso, i tuoi record, il volume di allenamento per settimana e per muscolo, e le tue foto per vedere come cambi. Fai scorrere il dito sulla curva per leggere il peso in ogni data.
 Il tuo obiettivo, le abitudini, la lingua, il tema chiaro o scuro e la sfocatura del vetro: tutto si cambia qui. Trovi anche la pagina sulla privacy e l’eliminazione dell’account.
@@ -1361,3 +1361,5 @@ Foto
 jolly
 Predefinito
 Sfocatura del vetro
+Metti a riposo
+Sposta

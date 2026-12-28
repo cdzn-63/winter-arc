@@ -34,7 +34,7 @@ Ganhas {} kg/sem., é o ritmo certo.
 Bem-vindo ao GoPeak
 Uma volta de 30 segundos para começar bem.
 O teu dia do desafio, o treino de hoje, o peso e os hábitos. Toca num círculo para assinalar um hábito. A tua chama cresce em cada dia em que segues o teu plano: toca nela para ver os teus jokers. Também vês aqui a tua série de semanas conseguidas e o resumo da semana.
-Começa um treino e anota as séries e as cargas. «Criar o meu treino» prepara-te um de acordo com as tuas respostas. Logo abaixo, vês há quanto tempo estás a recuperar, músculo a músculo. Em Exercícios, abre Musculação, Cardio ou Alongamentos para ver todos os exercícios, com uma pesquisa. O cardio anota-se em minutos e km, os alongamentos em segundos. Toca em «Ficha» para ver o movimento em 3D, com os músculos que trabalham a vermelho, e como fazer bem o exercício. Podes ampliar um músculo ou rodar à volta com «Vista livre». Também podes acrescentar um aquecimento, mudar a ordem dos exercícios, juntar dois em superset e calcular os discos a pôr na barra. No fim, partilha o treino em imagem. Quando quiseres, vai a Programas: responde a 8 perguntas para teres um programa à medida, ou cria os teus próprios treinos.
+Começa um treino e anota as séries e as cargas. «Criar o meu treino» prepara-te um de acordo com as tuas respostas. Logo abaixo, vês há quanto tempo estás a recuperar, músculo a músculo. Em Exercícios, abre Musculação, Cardio ou Alongamentos para ver todos os exercícios, com uma pesquisa. O cardio anota-se em minutos e km, os alongamentos em segundos. Toca em «Ficha» para ver o movimento em 3D, com os músculos que trabalham a vermelho, e como fazer bem o exercício. Podes ampliar um músculo ou rodar à volta com «Vista livre». Também podes acrescentar um aquecimento, mudar a ordem dos exercícios, juntar dois em superset e calcular os discos a pôr na barra. No fim, partilha o treino em imagem. Quando quiseres, vai a Programas: responde a 8 perguntas para teres um programa à medida, ou cria os teus próprios treinos. Em Plano, toca em «Alterar» para escolher o treino de cada dia ou movê-lo.
 Fotografa o teu prato ou escreve o que comeste: as calorias, as proteínas, os hidratos e as gorduras são calculados por ti. Na tua foto, ajusta cada quantidade com − e +. Na primeira vez, o GoPeak pede-te autorização antes de enviar para a IA da Google.
 A curva do teu peso, os teus recordes, o teu volume de treino por semana e por músculo, e as tuas fotos para veres a mudança. Desliza na curva para leres o teu peso em cada data.
 O teu objetivo, os teus hábitos, a tua língua, o tema claro ou escuro e o desfoque do vidro: tudo se muda aqui. Também encontras a página de privacidade e a eliminação da conta.
@@ -1361,3 +1361,5 @@ Foto
 jokers
 Automático
 Desfoque do vidro
+Pôr em descanso
+Mover
