@@ -410,6 +410,12 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.2)
 .mgs{position:sticky!important;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);min-height:56px;border:0;border-radius:99px;color:#111;font-size:18px;font-weight:650;z-index:3!important;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.84))}
 .mg .lg.mgs{-webkit-backdrop-filter:blur(max(8px,calc(22px*var(--fl)))) saturate(150%) brightness(.8);backdrop-filter:blur(max(8px,calc(22px*var(--fl)))) saturate(150%) brightness(.8)}
 @media(prefers-reduced-transparency:reduce){.mg .lg{background:#232325;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+/* Règles Liquid Glass d'Apple (29/12) : verre sur les commandes qui flottent, jamais verre sur verre, texte toujours lisible */
+.timer.g,.refr .timer.g{background:light-dark(rgba(250,250,251,.78),rgba(38,38,40,.76));-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 0 0 .5px light-dark(rgba(255,255,255,.9),rgba(255,255,255,.26)),inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.3)),var(--nr)}
+.timer .pill.g,.refr .timer .pill.g{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;background:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.16))}
+#app .pill.g:not(.card *,.btn){background:light-dark(rgba(250,250,251,.62),rgba(50,50,51,.5));-webkit-backdrop-filter:blur(9px) saturate(170%);backdrop-filter:blur(9px) saturate(170%);box-shadow:inset 0 0 0 .5px light-dark(rgba(255,255,255,.8),rgba(255,255,255,.22)),inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.34)),var(--nr)}
+@media(prefers-contrast:more){.timer.g,.st.g,.seg.g,nav.g::after,#app .pill.g:not(.card *,.btn){background:light-dark(#fff,#1c1c1e)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:inset 0 0 0 1px light-dark(#000,#fff)!important}#verre{display:none!important}}
+@media(prefers-reduced-transparency:reduce){#app .pill.g:not(.card *,.btn){background:light-dark(#fff,#232325);-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
