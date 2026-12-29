@@ -41,7 +41,7 @@ const PAGES = [
   ['programmes-musculation.html', 'Programmes'], ['exercices-musculation.html', 'Exercices'], ['calcul-calories-proteines.html', 'Calcul calories et protéines'], ['confidentialite.html', 'Confidentialité'],
 ];
 // adresse de contact affichée sur la page confidentialité
-const CONTACT = 'gopeak.contact@gmail.com';
+const CONTACT = 'gopeck.contact@gmail.com';
 const page = ({ file, title, desc, h1, crumb, body, script = '' }) => {
   const url = SITE + file, up = crumb ? [['GoPeck', SITE], crumb, [h1, url]] : [['GoPeck', SITE], [h1, url]];
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: up.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };

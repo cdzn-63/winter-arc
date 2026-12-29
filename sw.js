@@ -1,5 +1,5 @@
 // Garde l'appli disponible hors connexion ; la page se met à jour dès qu'il y a du réseau.
-const C = 'winter-arc-v112', FILES = ['./', 'index.html', 'standalone.js', 'langue.js', 'fonds/barre.jpg', 'fonds/halteres.jpg', 'fonds/repas.jpg', 'fonds/route.jpg', 'manifest.json', 'gopeck-180.png', 'gopeck-192.png', 'gopeck-512.png'];
+const C = 'winter-arc-v113', FILES = ['./', 'index.html', 'standalone.js', 'langue.js', 'fonds/barre.jpg', 'fonds/halteres.jpg', 'fonds/repas.jpg', 'fonds/route.jpg', 'manifest.json', 'gopeck-180.png', 'gopeck-192.png', 'gopeck-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES))); self.skipWaiting() });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x))))); self.clients.claim() });
 self.addEventListener('fetch', e => {
