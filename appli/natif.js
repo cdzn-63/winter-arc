@@ -3,7 +3,7 @@
   const P = window.Capacitor.registerPlugin('GoPeck');
   const calme = p => p.catch(() => {});
   window.__native = {
-    site: 'https://gopeak-sport.vercel.app/',
+    site: 'https://gopeck-sport.vercel.app/',
     retour: 'fr.gopeck.app://connexion',
     // widget : les habitudes de la semaine
     widget: o => calme(P.widget({ data: JSON.stringify(o) })),

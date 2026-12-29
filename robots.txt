@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://gopeak-sport.vercel.app/sitemap.xml
+Sitemap: https://gopeck-sport.vercel.app/sitemap.xml

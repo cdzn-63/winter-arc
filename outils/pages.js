@@ -1,7 +1,7 @@
 // Génère les pages publiques (programmes, exercices, calculateur) et sitemap.xml à partir des données de index.html.
 // À relancer après un changement de PROGS, EXI, CAT ou des dessins :  node outils/pages.js
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const ROOT = path.join(__dirname, '..'), SITE = 'https://gopeak-sport.vercel.app/';
+const ROOT = path.join(__dirname, '..'), SITE = 'https://gopeck-sport.vercel.app/';
 const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const cut = (a, b) => { const i = src.indexOf('\n' + a), j = src.indexOf('\n' + b, i + 1); if (i < 0 || j < 0) throw new Error('Repère introuvable : ' + a + ' / ' + b); return src.slice(i, j) };
 const D = vm.runInNewContext(cut('const esc=', 'const ').concat(cut('const TY=', 'const kmOk'), cut('const PROGS=', 'function progGoalDays'), cut('const EXI=', 'function exInfoH'), cut('const OB_X=', 'const QZ_BASE'),
