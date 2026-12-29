@@ -1363,3 +1363,5 @@ auto
 Desenfoque del cristal
 Poner descanso
 Mover
+Los más conocidos
+Tus ejercicios

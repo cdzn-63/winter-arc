@@ -367,6 +367,7 @@ nav.g::after{padding:0;-webkit-mask:none;mask:none;background:var(--nv);-webkit-
 nav:not(.press) .lens{background:none;box-shadow:none}nav:not(.press) .lens::after{content:"";position:absolute;inset:-2px;border-radius:inherit;opacity:1;transition:none;padding:0;box-shadow:none;-webkit-mask:none;mask:none;background:var(--nl);-webkit-backdrop-filter:blur(2.1px) brightness(1.259) contrast(1.256);backdrop-filter:blur(2.1px) brightness(1.259) contrast(1.256)}[data-theme=light] nav:not(.press) .lens::after{-webkit-backdrop-filter:blur(2.1px);backdrop-filter:blur(2.1px)}
 nav button.on,nav .acc{color:var(--no)}nav.press>button.on{color:var(--ink)}}
 @media (min-width:1000px){nav.g::after,nav.g::before,#verre{display:none}}
+#tch .tch-t{margin:14px 0 8px}#tch .chips{gap:8px}#tch [hidden]{display:none}
 /* planning, comme l'appli Horloge de l'iPhone : liste en lecture, « Modifier », rond rouge, traits, ✓ */
 .pw{padding-bottom:4px}.pw-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}.pw-h h2{flex:1;min-width:0;font-size:clamp(20px,6.4vw,26px);letter-spacing:-.02em}.pw-h .pill{min-height:46px;font-size:17px;font-weight:500}.pw-h .rd{width:46px;padding:0;flex:none}.pw-h .rd svg{width:22px;height:22px}.pw-h .ok{background:#ff3b30;color:#fff}.pw.in .ok{animation:pwok .35s cubic-bezier(.3,1.5,.5,1)}
 @keyframes pwok{from{transform:scale(.6)}}
@@ -893,16 +894,22 @@ function tplSave(){
   if(C.program&&!e.id)C.program=null;
   tplEd=null;saveCore();flash('Séance enregistrée');render();scrollTo(0,0);
 }
+// exemples montrés d'abord quand on compose une séance : les classiques de la salle, puis les exercices de la personne
+const POP=['Développé couché','Développé militaire','Curl biceps','Extension triceps à la poulie','Squat','Tirage vertical','Développé incliné haltères','Rowing barre','Élévations latérales','Tractions','Presse à cuisses','Soulevé de terre'];
 function tplEdV(){
   const e=tplEd,sel=new Set(e.ex);
-  const last=id=>(hist(id).at(-1)?.s.date)||'',all=[...S.core.exercises].sort((a,b)=>last(b.id).localeCompare(last(a.id))||a.name.localeCompare(b.name));
+  const last=id=>(hist(id).at(-1)?.s.date)||'',all=[...S.core.exercises].sort((a,b)=>last(b.id).localeCompare(last(a.id))||a.name.localeCompare(b.name)),
+    par=new Map(all.map(x=>[exNorm(x.name).trim(),x])),pop=new Set(POP.map(n=>exNorm(n))),
+    chip=(n,x,vu)=>x&&sel.has(x.id)?'':`<button class="chip g" data-a="tex" data-v="${x?x.id:'cat:'+esc(n)}" data-n="${esc(exNorm(x?x.name:n).replace(/developpe/g,'developpe dvp dev'))}" ${vu?'data-d':'hidden'}>+ ${esc(x?x.name:n)}</button>`,
+    miens=all.filter(x=>!sel.has(x.id)&&!pop.has(exNorm(x.name).trim())),faits=miens.filter(x=>last(x.id)).slice(0,6);
   return `<section class="card g"><h2>${e.id?'Modifier la séance':'Nouvelle séance'}</h2>
   <input id="tpn" value="${esc(e.name)}" maxlength="40" placeholder="Nom (ex : Pecs dos)" aria-label="Nom de la séance" style="margin-top:12px">
   <p class="mu sm" style="margin:16px 0 8px">Quels jours ?</p><div class="pds">${[1,2,3,4,5,6,0].map(d=>`<button class="pd ${e.days.includes(d)?'on':''}" data-a="tdd" data-v="${d}" aria-pressed="${e.days.includes(d)}" aria-label="${DAYS[d]}">${DAYS[d].slice(0,1)}</button>`).join('')}</div>
   <p class="mu sm" style="margin:16px 0 8px">Exercices${e.ex.length?` (${e.ex.length}, dans l’ordre choisi)`:''}</p>
   ${e.ex.length?`<div class="col" style="gap:4px;margin-bottom:10px">${e.ex.map((id,i)=>`<div class="li sm"><span>${i+1}. ${esc(exById(id)?.name||'')}</span><button class="lnk" data-a="tex" data-v="${id}" aria-label="Retirer">Retirer</button></div>`).join('')}</div>`:''}
   <div class="row"><input id="tnx" maxlength="60" placeholder="Chercher ou créer un exercice" aria-label="Chercher un exercice"><button class="pill g" data-a="texadd">Créer</button></div>
-  <div class="chips" id="tch" style="gap:8px;margin-top:10px">${all.filter(x=>!sel.has(x.id)).map((x,i)=>`<button class="chip g" data-a="tex" data-v="${x.id}" data-n="${esc(x.name.toLowerCase())}" ${i>=12?'hidden':''}>+ ${esc(x.name)}</button>`).join('')}</div>
+  <div id="tch"><p class="mu sm tch-t">Les plus connus</p><div class="chips">${POP.map(n=>chip(n,par.get(exNorm(n)),1)).join('')}</div>
+  ${faits.length?'<p class="mu sm tch-t">Tes exercices</p>':''}<div class="chips">${miens.map(x=>chip(x.name,x,faits.includes(x))).join('')}${CAT.filter(([n])=>!par.has(exNorm(n).trim())&&!pop.has(exNorm(n))).map(([n])=>chip(n,null,0)).join('')}</div></div>
   <button class="btn" style="width:100%;margin-top:16px" data-a="tplsave">Enregistrer</button>
   <div class="row" style="margin-top:8px;justify-content:space-between"><button class="lnk" data-a="tplx">Annuler</button>${e.id?'<button class="lnk" style="color:var(--bad)" data-a="tpldel">Supprimer la séance</button>':''}</div></section>`;
 }
@@ -2054,7 +2061,7 @@ document.addEventListener('click',async e=>{
   else if(a==='tplnew'){tplOpen(null);return}
   else if(a==='tpled'){tplOpen(v);return}
   else if(a==='tdd'){const d=+v,i=tplEd.days.indexOf(d);i<0?tplEd.days.push(d):tplEd.days.splice(i,1)}
-  else if(a==='tex'){const i=tplEd.ex.indexOf(v);i<0?tplEd.ex.push(v):tplEd.ex.splice(i,1)}
+  else if(a==='tex'){const c=v.startsWith('cat:')&&CAT.find(x=>x[0]===v.slice(4)),id=c?exFind(...c).id:v,i=tplEd.ex.indexOf(id);i<0?tplEd.ex.push(id):tplEd.ex.splice(i,1)}
   else if(a==='texadd'){const nm=($('#tnx')?.value||'').trim().slice(0,60);if(!nm)return;let x=S.core.exercises.find(e=>e.name.toLowerCase()===nm.toLowerCase());if(!x){x={id:uid(),name:nm,muscle:'',muscles:[],mode:'bilateral',loadMode:'total',progression:{enabled:true,repMin:8,repMax:12,targetRir:2,increment:2.5},ldm:false};S.core.exercises.push(x)}if(!tplEd.ex.includes(x.id))tplEd.ex.push(x.id)}
   else if(a==='tplsave'){tplSave();return}
   else if(a==='tplx'){tplEd=null}
@@ -2154,7 +2161,7 @@ document.addEventListener('submit',e=>{
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='tpn'&&tplEd){tplEd.name=t.value;return}
-  if(t.id==='tnx'){const q=t.value.trim().toLowerCase();let k=0;document.querySelectorAll('#tch .chip').forEach(c=>{const ok=q?c.dataset.n.includes(q):k<12;c.hidden=!(ok&&k<30);if(ok)k++});return}
+  if(t.id==='tnx'){const q=exNorm(t.value).trim().split(/\s+/).filter(Boolean);let k=0;document.querySelectorAll('#tch .tch-t').forEach(e=>{e.hidden=!!q.length});document.querySelectorAll('#tch .chip').forEach(c=>{const n=c.dataset.n+' '+exNorm(c.textContent),ok=q.length?q.every(w=>n.includes(w)):'d' in c.dataset;c.hidden=!(ok&&k<30);if(ok)k++});return}
   if(t.id&&t.id.startsWith('qr-')){const k=t.id.slice(3);if(k==='gw')qzGwTouched=true;qzSet(k,+t.value);return}
   if(t.id==='qz-name'){$('#ob-name').value=t.value.trim();return}
   if(t.id==='pq'){chercheEx(t.value,'.pk');return}
