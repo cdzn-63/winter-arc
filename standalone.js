@@ -44,8 +44,10 @@
       // si un modèle est saturé, on passe au suivant
       const MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
       let r;
+      // limite du jour du site (relais) : inutile d'insister
+      const limite = async () => { if (r.status !== 429 || key) return; const j = await r.clone().json().catch(() => null); if (j && j.error === 'limite') throw { code: 'limite', photo: !!j.photo } };
       for (const model of MODELS) {
-        r = await call(true, model);
+        r = await call(true, model); await limite();
         if (r.status === 400) { const t = await r.clone().text(); if (/thinking/i.test(t)) r = await call(false, model) }
         if ([429, 500, 502, 503, 504].includes(r.status)) {
           if (r.status === 503 && !key && /nokey/.test(await r.clone().text())) break;

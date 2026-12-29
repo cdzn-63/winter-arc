@@ -170,7 +170,7 @@ fs.writeFileSync(path.join(ROOT, 'pages.css'), css);
 page({
   file: 'confidentialite.html', title: 'Confidentialité | GoPeck', h1: 'Confidentialité',
   desc: 'Ce que GoPeck enregistre, pourquoi, avec qui c’est partagé, et comment récupérer ou effacer tes données.',
-  body: `<p>GoPeck sert à suivre tes séances, tes repas et tes progrès. Cette page dit ce qui est enregistré, pourquoi, et comment tout effacer. Dernière mise à jour : 25 décembre 2026.</p>
+  body: `<p>GoPeck sert à suivre tes séances, tes repas et tes progrès. Cette page dit ce qui est enregistré, pourquoi, et comment tout effacer. Dernière mise à jour : 29 décembre 2026.</p>
 <section class="c"><h2 style="margin-top:0">En bref</h2><ul><li>Pas de publicité, pas de vente de données, pas d’outil qui te suit sur d’autres sites.</li><li>Tes données servent uniquement à faire marcher GoPeck.</li><li>Rien n’est envoyé à une IA sans ton accord.</li><li>Tu peux supprimer ton compte et tes données toi-même, à tout moment.</li></ul></section>
 <h2>Ce que GoPeck enregistre</h2>
 <ul><li><b>Ton compte :</b> ton email et ton mot de passe, qui est chiffré : GoPeck ne peut pas le lire. Si tu te connectes avec Google, GoPeck reçoit ton email, ton nom et ta photo de profil Google.</li>
@@ -181,7 +181,7 @@ page({
 <h2>Les services utilisés</h2>
 <ul><li><b>Supabase</b> garde les comptes, les données et les photos.</li>
 <li><b>Vercel</b> affiche le site. Comme tout hébergeur, il reçoit ton adresse IP et le type de ton appareil.</li>
-<li><b>Google (Gemini)</b> analyse un repas ou écrit une fiche d’exercice, seulement si tu as donné ton accord et quand tu le demandes. Google reçoit la photo ou le texte, sans ton nom, ton email ni ton poids. Google peut s’en servir pour améliorer ses produits, et des personnes peuvent les relire. Tu peux retirer ton accord dans Paramètres.</li>
+<li><b>Google (Gemini)</b> analyse un repas ou écrit une fiche d’exercice, seulement si tu as donné ton accord et quand tu le demandes. Google reçoit la photo ou le texte, sans ton nom, ton email ni ton poids. Google peut s’en servir pour améliorer ses produits, et des personnes peuvent les relire. Tu peux retirer ton accord dans Paramètres. GoPeck compte tes analyses du jour, pour limiter leur nombre par personne.</li>
 <li><b>Google (connexion)</b>, si tu choisis « Continuer avec Google ».</li>
 <li><b>Open Food Facts</b> reçoit le nom du produit que tu cherches.</li></ul>
 <p>Certains de ces services peuvent traiter des données hors de l’Union européenne.</p>
