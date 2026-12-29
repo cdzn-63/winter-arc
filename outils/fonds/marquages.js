@@ -1,9 +1,9 @@
-// marquages GoPeak a plat (blanc = relief peint) ; courber.py les plie ensuite sur le cercle du disque
+// marquages GoPeck a plat (blanc = relief peint) ; courber.py les plie ensuite sur le cercle du disque
 const {chromium}=require('playwright'),fs=require('fs');const ff=(fs.readFileSync('/tmp/wa/index.html','utf8').match(/@font-face\{[^}]*\}/)||[''])[0];
-const F='font-family="GPeak,Inter,Helvetica,sans-serif" fill="#fff"',H=400,B=500; // hauteur des capitales, ligne de base
-// signe GO de meme hauteur que les capitales (leger debord comme toute lettre ronde), puis PEAK a l'ecart normal d'une lettre
+const F='font-family="GPeck,Inter,Helvetica,sans-serif" fill="#fff"',H=400,B=500; // hauteur des capitales, ligne de base
+// signe GO de meme hauteur que les capitales (leger debord comme toute lettre ronde), puis PECK a l'ecart normal d'une lettre
 const k=H*1.045/98,GO=`<g transform="translate(${100-49*k},${B-H/2-55*k-.0*k}) scale(${k})"><rect x="100" y="45.5" width="62" height="19" fill="#fff"/><path d="M127.5 23.3 A40 40 0 1 0 104 94.9 A40 40 0 0 0 128 83.6 L128 58" fill="none" stroke="#fff" stroke-width="19" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="104" cy="55" r="10.5" fill="#fff"/><circle cx="196" cy="55" r="39.5" fill="none" stroke="#fff" stroke-width="19"/></g>`;
 const fin=100+(196+49-49)*k;
-const pages={logo:`${GO}<text id="t" x="${fin+70}" y="${B}" font-size="${H/.727}" font-weight="700" letter-spacing="34" ${F}>PEAK</text>`};
+const pages={logo:`${GO}<text id="t" x="${fin+70}" y="${B}" font-size="${H/.727}" font-weight="700" letter-spacing="34" ${F}>PECK</text>`};
 for(const n of [25,20,10])pages['k'+n]=`<text id="t" x="60" y="${B}" font-size="${H/.727}" font-weight="700" letter-spacing="6" ${F}>${n}</text><text id="u" x="0" y="${B}" font-size="${H*.56/.727}" font-weight="700" letter-spacing="14" ${F}>KG</text>`;
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:3200,height:640}});for(const q in pages){await p.setContent(`<style>${ff}body{margin:0;background:#000}</style><svg width="3200" height="640">${pages[q]}</svg>`);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(150);await p.evaluate(()=>{const u=document.getElementById('u');if(u){const r=document.getElementById('t').getBBox();u.setAttribute('x',r.x+r.width+40)}});await p.screenshot({path:`/tmp/rend/tex/plat_${q}.png`})}await b.close()})()

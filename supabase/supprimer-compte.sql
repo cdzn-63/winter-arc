@@ -1,4 +1,4 @@
--- GoPeak : permet à une personne connectée de supprimer SON compte depuis Paramètres.
+-- GoPeck : permet à une personne connectée de supprimer SON compte depuis Paramètres.
 -- À coller une seule fois dans Supabase > SQL Editor, puis « Run ». On peut le relancer sans risque.
 -- Supprimer le compte efface aussi toutes ses lignes dans public.docs (on delete cascade).
 -- Les photos sont effacées juste avant par l'appli, avec l'API de stockage.

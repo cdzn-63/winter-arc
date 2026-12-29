@@ -1,4 +1,4 @@
-# fonds realistes de GoPeak : barre chargee, halteres, kettlebell. python sc.py scene sortie largeur echantillons
+# fonds realistes de GoPeck : barre chargee, halteres, kettlebell. python sc.py scene sortie largeur echantillons
 import bpy,sys,math,random,glob,os
 REEL=os.environ.get('REEL');ROT=float(os.environ.get('ROT','0'))   # REEL = vraie salle photographiee (gym_01, Poly Haven, CC0)
 from mathutils import Vector
@@ -153,7 +153,7 @@ elif sc=='pile':   # pile de disques et haltere pose dessus
         for o in set(S.collection.objects)-av-{g}:o.parent=g
         g.rotation_euler=(0,math.pi/2,0);g.location=(random.uniform(-.012,.012),random.uniform(-.012,.012),z+e_/2);z+=e_
     disque(0,.225,.066,M[0],(0,0,0),a=.15)
-    # disque GoPeak appuye debout contre la pile
+    # disque GoPeck appuye debout contre la pile
     av=[o for o in S.collection.objects if o.parent is None and o.type=='MESH'][-7:]
     g=bpy.data.objects.new('g2',None);S.collection.objects.link(g)
     for o in av:o.parent=g

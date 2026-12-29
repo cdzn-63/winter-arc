@@ -5,10 +5,10 @@ import UserNotifications
 import WidgetKit
 
 /// Fonctions iPhone appelées par natif.js.
-@objc(GoPeakPlugin)
-public class GoPeakPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPresentationContextProviding {
-    public let identifier = "GoPeakPlugin"
-    public let jsName = "GoPeak"
+@objc(GoPeckPlugin)
+public class GoPeckPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPresentationContextProviding {
+    public let identifier = "GoPeckPlugin"
+    public let jsName = "GoPeck"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "widget", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "repos", returnType: CAPPluginReturnPromise),
@@ -17,7 +17,7 @@ public class GoPeakPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPrese
         CAPPluginMethod(name: "connexion", returnType: CAPPluginReturnPromise)
     ]
 
-    private let reposId = "gopeak.repos"
+    private let reposId = "gopeck.repos"
     private var reposNumero = 0
     private var session: ASWebAuthenticationSession?
 

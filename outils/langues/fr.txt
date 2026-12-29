@@ -31,11 +31,11 @@ habitude cochée ✓
 Ton poids bouge peu ({} kg/sem) : +150 kcal.
 Tu prends vite (+{} kg/sem) : −150 kcal.
 Tu prends {} kg/sem, c’est le bon rythme.
-Bienvenue sur GoPeak
+Bienvenue sur GoPeck
 Petit tour en 30 secondes pour bien démarrer.
 Ton jour du défi, ta séance du jour, ton poids et tes habitudes. Touche un rond pour cocher une habitude. Ta flamme grandit chaque jour où tu suis ton planning : touche-la pour voir tes jokers. Tu y vois aussi ta série de semaines réussies et ton bilan de la semaine.
 Lance une séance et note tes séries et tes charges. « Créer ma séance » te prépare une séance selon tes réponses. Juste en dessous, tu vois depuis combien de temps tu récupères, muscle par muscle. Dans Exercices, ouvre Musculation, Cardio ou Étirements pour voir tous les exercices, avec une recherche. Le cardio se note en minutes et en km, les étirements en secondes. Touche « Fiche » pour voir le mouvement en 3D, avec les muscles qui travaillent en rouge, et comment bien faire l’exercice. Tu peux zoomer sur un muscle ou tourner autour avec « Vue libre ». Tu peux aussi ajouter un échauffement, changer l’ordre des exercices, en enchaîner deux en superset et calculer les disques à mettre sur la barre. À la fin, partage ta séance en image. Quand tu veux, va dans Programmes : réponds à 8 questions pour avoir un programme sur mesure, ou crée tes propres séances. Dans Planning, touche « Modifier » pour choisir la séance de chaque jour ou la déplacer.
-Prends ton assiette en photo ou écris ce que tu as mangé : les calories, les protéines, les glucides et les lipides sont calculés pour toi. Sur ta photo, ajuste chaque quantité avec − et +. La première fois, GoPeak te demande ton accord avant de l’envoyer à l’IA de Google.
+Prends ton assiette en photo ou écris ce que tu as mangé : les calories, les protéines, les glucides et les lipides sont calculés pour toi. Sur ta photo, ajuste chaque quantité avec − et +. La première fois, GoPeck te demande ton accord avant de l’envoyer à l’IA de Google.
 Ta courbe de poids, tes records, ton volume d’entraînement par semaine et par muscle, et tes photos pour voir ton évolution. Glisse le doigt sur la courbe pour lire ton poids à chaque date.
 Ton objectif, tes habitudes, la langue, le thème clair ou sombre et le flou du verre : tout se change ici. Tu y trouves aussi la page confidentialité et la suppression du compte.
 Fixons tes objectifs
@@ -525,12 +525,12 @@ Tes photos et textes de repas sont envoyés à Google quand tu demandes une anal
 Rien n’est envoyé à Google sans ton accord.
 Retirer mon accord
 Confidentialité
-Ce que GoPeak enregistre, pourquoi, et comment tout effacer.
+Ce que GoPeck enregistre, pourquoi, et comment tout effacer.
 Lire la page confidentialité
 Analyse par l’IA de Google
 Au lit à
 Envoyer à l’IA de Google ?
-Pour calculer un repas ou écrire une fiche d’exercice, GoPeak envoie à
+Pour calculer un repas ou écrire une fiche d’exercice, GoPeck envoie à
 la photo ou le texte que tu donnes. Ton nom, ton email et ton poids ne sont pas envoyés.
 Google peut s’en servir pour améliorer ses produits, et des personnes peuvent les relire. Évite les photos où l’on voit quelqu’un ou des infos privées.
 Autoriser
@@ -765,7 +765,7 @@ Tu les cocheras chaque jour sur l’accueil.
 Autre habitude
 Ajoute d’autres habitudes
 C’est prêt !
-Voici ce que GoPeak te propose pour commencer.
+Voici ce que GoPeck te propose pour commencer.
 Créer mon compte
 g de protéines
 Compléments alimentaires
@@ -849,16 +849,16 @@ Copie refusée
 Entre un poids entre 20 et 300 kg
 Aucun exercice trouvé.
 Créer « {} »
-Ce fichier n’est pas une sauvegarde GoPeak
+Ce fichier n’est pas une sauvegarde GoPeck
 Envoi {} / {}…
 photos ajoutées
 Modifier la photo
 Nouvelle photo
 Pose
-GoPeak, ton suivi de musculation et de repas
-GoPeak réunit tes séances, ton alimentation et tes progrès au même endroit, à la salle comme à la maison.
+GoPeck, ton suivi de musculation et de repas
+GoPeck réunit tes séances, ton alimentation et tes progrès au même endroit, à la salle comme à la maison.
 Suis un programme ou crée tes séances. Note tes charges et tes répétitions, avec un minuteur de repos et une fiche pour les exercices.
-Ajoute un repas en photo ou en quelques mots. GoPeak estime les calories, les protéines, les glucides et les lipides, et tu peux corriger.
+Ajoute un repas en photo ou en quelques mots. GoPeck estime les calories, les protéines, les glucides et les lipides, et tu peux corriger.
 Regarde ton poids, tes records et tes photos de progression évoluer.
 Objectifs et habitudes
 Prise de muscle, maintien ou perte de poids : coche chaque jour tes habitudes, comme le sommeil ou l’hydratation.

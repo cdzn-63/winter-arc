@@ -31,11 +31,11 @@ hábito marcado ✓
 Tu peso casi no cambia ({} kg/sem): +150 kcal.
 Subes rápido (+{} kg/sem): −150 kcal.
 Subes {} kg/sem, es el ritmo correcto.
-Bienvenido a GoPeak
+Bienvenido a GoPeck
 Un recorrido de 30 segundos para empezar bien.
 Tu día del reto, tu entrenamiento de hoy, tu peso y tus hábitos. Toca un círculo para marcar un hábito. Tu llama crece cada día que sigues tu planning: tócala para ver tus comodines. También verás tu racha de semanas logradas y tu resumen de la semana.
 Empieza un entrenamiento y anota tus series y tus pesos. «Crear mi entrenamiento» te prepara uno según tus respuestas. Justo debajo ves cuánto tiempo llevas recuperando, músculo por músculo. En Ejercicios, abre Fuerza, Cardio o Estiramientos para ver todos los ejercicios, con un buscador. El cardio se anota en minutos y km, los estiramientos en segundos. Toca «Ficha» para ver el movimiento en 3D, con los músculos que trabajan en rojo, y cómo hacerlo bien. Puedes acercarte a un músculo o girar alrededor con «Vista libre». También puedes añadir un calentamiento, cambiar el orden de los ejercicios, unir dos en superserie y calcular los discos de la barra. Al final, comparte tu entrenamiento en imagen. En Planning, toca «Editar» para elegir el entrenamiento de cada día o moverlo.
-Haz una foto de tu plato o escribe lo que has comido: las calorías, las proteínas, los carbohidratos y las grasas se calculan por ti. Sobre tu foto, ajusta cada cantidad con − y +. La primera vez, GoPeak te pide permiso antes de enviarlo a la IA de Google.
+Haz una foto de tu plato o escribe lo que has comido: las calorías, las proteínas, los carbohidratos y las grasas se calculan por ti. Sobre tu foto, ajusta cada cantidad con − y +. La primera vez, GoPeck te pide permiso antes de enviarlo a la IA de Google.
 Tu curva de peso, tus récords, tu volumen de entrenamiento por semana y por músculo, y tus fotos para ver tu evolución. Desliza el dedo por la curva para leer tu peso en cada fecha.
 Tu objetivo, tus hábitos, el idioma, el tema claro u oscuro y el desenfoque del cristal: todo se cambia aquí. También están la página de privacidad y la eliminación de la cuenta.
 Fijemos tus objetivos
@@ -525,12 +525,12 @@ Tus fotos y textos de comidas se envían a Google cuando pides un análisis.
 Nada se envía a Google sin tu permiso.
 Retirar mi permiso
 Privacidad
-Lo que GoPeak guarda, por qué, y cómo borrarlo todo.
+Lo que GoPeck guarda, por qué, y cómo borrarlo todo.
 Leer la página de privacidad
 Análisis con la IA de Google
 En la cama a las
 ¿Enviar a la IA de Google?
-Para calcular una comida o escribir una ficha de ejercicio, GoPeak envía a
+Para calcular una comida o escribir una ficha de ejercicio, GoPeck envía a
 la foto o el texto que das. Tu nombre, tu email y tu peso no se envían.
 Google puede usarlo para mejorar sus productos, y hay personas que pueden revisarlo. Evita fotos donde se vea a alguien o datos privados.
 Permitir
@@ -765,7 +765,7 @@ Los marcarás cada día en el inicio.
 Otro hábito
 Añade otros hábitos
 ¡Listo!
-Esto es lo que GoPeak te propone para empezar.
+Esto es lo que GoPeck te propone para empezar.
 Crear mi cuenta
 g de proteínas
 Suplementos
@@ -849,16 +849,16 @@ Copia rechazada
 Escribe un peso entre 20 y 300 kg
 Ningún ejercicio encontrado.
 Crear «{}»
-Este archivo no es una copia de GoPeak
+Este archivo no es una copia de GoPeck
 Enviando {} / {}…
 fotos añadidas
 Editar la foto
 Nueva foto
 Pose
-GoPeak, tu seguimiento de entrenamiento y comidas
-GoPeak reúne tus entrenamientos, tu alimentación y tu progreso en un solo lugar, en el gimnasio o en casa.
+GoPeck, tu seguimiento de entrenamiento y comidas
+GoPeck reúne tus entrenamientos, tu alimentación y tu progreso en un solo lugar, en el gimnasio o en casa.
 Sigue un programa o crea tus entrenamientos. Anota tus pesos y repeticiones, con un temporizador de descanso y una ficha para los ejercicios.
-Añade una comida con una foto o unas palabras. GoPeak estima las calorías, las proteínas, los carbohidratos y las grasas, y puedes corregir.
+Añade una comida con una foto o unas palabras. GoPeck estima las calorías, las proteínas, los carbohidratos y las grasas, y puedes corregir.
 Mira cómo evolucionan tu peso, tus récords y tus fotos de progreso.
 Objetivos y hábitos
 Ganar músculo, mantenerte o perder peso: marca cada día tus hábitos, como el sueño o la hidratación.

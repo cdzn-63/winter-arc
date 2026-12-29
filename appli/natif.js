@@ -1,10 +1,10 @@
-/* GoPeak dans l'appli iPhone : fonctions que le site ne peut pas avoir. Ce fichier n'existe pas sur le site. */
+/* GoPeck dans l'appli iPhone : fonctions que le site ne peut pas avoir. Ce fichier n'existe pas sur le site. */
 (() => {
-  const P = window.Capacitor.registerPlugin('GoPeak');
+  const P = window.Capacitor.registerPlugin('GoPeck');
   const calme = p => p.catch(() => {});
   window.__native = {
     site: 'https://gopeak-sport.vercel.app/',
-    retour: 'fr.gopeak.app://connexion',
+    retour: 'fr.gopeck.app://connexion',
     // widget : les habitudes de la semaine
     widget: o => calme(P.widget({ data: JSON.stringify(o) })),
     widgetVide: () => calme(P.widget({ data: '' })),
@@ -14,6 +14,6 @@
     // feuille de partage de l'iPhone
     partager: (nom, texte) => P.partager({ nom, texte }),
     // page de connexion Google dans une fenêtre sécurisée ; rend l'adresse de retour
-    connexion: async url => (await P.connexion({ url, schema: 'fr.gopeak.app' })).url,
+    connexion: async url => (await P.connexion({ url, schema: 'fr.gopeck.app' })).url,
   };
 })();

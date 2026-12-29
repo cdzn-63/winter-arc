@@ -13,7 +13,7 @@
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Pour choisir une photo de repas ou de progression.</string>
 	<key>CFBundleDisplayName</key>
-        <string>GoPeak</string>
+        <string>GoPeck</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

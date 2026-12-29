@@ -15,7 +15,7 @@ struct GrilleHabitudes: View {
         if habitudes.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Mes habitudes").font(.headline)
-                Text("Ouvre GoPeak pour les afficher ici.").font(.caption).foregroundColor(.secondary)
+                Text("Ouvre GoPeck pour les afficher ici.").font(.caption).foregroundColor(.secondary)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         } else {

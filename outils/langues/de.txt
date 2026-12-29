@@ -31,11 +31,11 @@ Gewohnheit abgehakt ✓
 Dein Gewicht ändert sich kaum ({} kg/Woche): +150 kcal.
 Du nimmst schnell zu (+{} kg/Woche): −150 kcal.
 Du nimmst {} kg/Woche zu, das ist das richtige Tempo.
-Willkommen bei GoPeak
+Willkommen bei GoPeck
 Ein kurzer Rundgang, 30 Sekunden, für einen guten Start.
 Dein Tag in der Challenge, dein heutiges Training, dein Gewicht und deine Gewohnheiten. Tippe auf einen Kreis, um eine Gewohnheit abzuhaken. Deine Flamme wächst mit jedem Tag, an dem du deinem Plan folgst: Tippe sie an, um deine Joker zu sehen. Hier siehst du auch deine Serie erfolgreicher Wochen und deinen Wochenrückblick.
 Starte ein Training und notiere deine Sätze und Gewichte. „Mein Training erstellen“ stellt dir ein Training nach deinen Antworten zusammen. Direkt darunter siehst du, wie lange du dich schon erholst, Muskel für Muskel. Öffne unter Übungen Krafttraining, Cardio oder Dehnen, um alle Übungen zu sehen, mit Suche. Cardio wird in Minuten und km notiert, Dehnen in Sekunden. Tippe auf „Anleitung“, um die Bewegung in 3D zu sehen, mit den arbeitenden Muskeln in Rot, und wie du die Übung richtig machst. Mit „Freie Ansicht“ kannst du auf einen Muskel zoomen oder dich herumdrehen. Du kannst auch Aufwärmsätze hinzufügen, die Reihenfolge der Übungen ändern, zwei als Supersatz verbinden und die Scheiben für die Stange berechnen. Am Ende teilst du dein Training als Bild. Wann du willst, geh zu Programme: Beantworte 8 Fragen für ein Programm nach Maß oder erstelle eigene Trainings. Im Plan tippst du auf „Bearbeiten“, um das Training für jeden Tag zu wählen oder zu verschieben.
-Fotografiere deinen Teller oder schreib auf, was du gegessen hast: Kalorien, Eiweiß, Kohlenhydrate und Fett werden für dich berechnet. Auf deinem Foto passt du jede Menge mit − und + an. Beim ersten Mal fragt GoPeak nach deiner Zustimmung, bevor es an die KI von Google geschickt wird.
+Fotografiere deinen Teller oder schreib auf, was du gegessen hast: Kalorien, Eiweiß, Kohlenhydrate und Fett werden für dich berechnet. Auf deinem Foto passt du jede Menge mit − und + an. Beim ersten Mal fragt GoPeck nach deiner Zustimmung, bevor es an die KI von Google geschickt wird.
 Deine Gewichtskurve, deine Rekorde, dein Trainingsvolumen pro Woche und pro Muskel und deine Fotos, um deine Entwicklung zu sehen. Zieh den Finger über die Kurve, um dein Gewicht an jedem Datum zu lesen.
 Dein Ziel, deine Gewohnheiten, die Sprache, das helle oder dunkle Design und die Unschärfe des Glases: Alles änderst du hier. Hier findest du auch die Datenschutzseite und die Kontolöschung.
 Legen wir deine Ziele fest
@@ -525,12 +525,12 @@ Deine Fotos und Texte zu Mahlzeiten werden an Google geschickt, wenn du eine Ana
 Ohne deine Zustimmung wird nichts an Google geschickt.
 Zustimmung zurückziehen
 Datenschutz
-Was GoPeak speichert, warum, und wie du alles löschst.
+Was GoPeck speichert, warum, und wie du alles löschst.
 Datenschutzseite lesen
 Analyse durch die KI von Google
 Im Bett um
 An die KI von Google senden?
-Um eine Mahlzeit zu berechnen oder eine Übungsanleitung zu schreiben, schickt GoPeak an
+Um eine Mahlzeit zu berechnen oder eine Übungsanleitung zu schreiben, schickt GoPeck an
 das Foto oder den Text, den du eingibst. Dein Name, deine E-Mail und dein Gewicht werden nicht gesendet.
 Google kann sie nutzen, um seine Produkte zu verbessern, und Menschen können sie lesen. Vermeide Fotos, auf denen jemand oder private Infos zu sehen sind.
 Erlauben
@@ -765,7 +765,7 @@ Du hakst sie jeden Tag auf der Startseite ab.
 Andere Gewohnheit
 Füge weitere Gewohnheiten hinzu
 Fertig!
-Das schlägt GoPeak dir für den Anfang vor.
+Das schlägt GoPeck dir für den Anfang vor.
 Mein Konto erstellen
 g Eiweiß
 Nahrungsergänzung
@@ -849,16 +849,16 @@ Kopieren abgelehnt
 Gib ein Gewicht zwischen 20 und 300 kg ein
 Keine Übung gefunden.
 „{}“ erstellen
-Diese Datei ist keine GoPeak-Sicherung
+Diese Datei ist keine GoPeck-Sicherung
 Senden {} / {}…
 Fotos hinzugefügt
 Foto bearbeiten
 Neues Foto
 Pose
-GoPeak, dein Tracker für Training und Ernährung
-GoPeak vereint deine Trainings, deine Ernährung und deine Fortschritte an einem Ort, im Studio wie zu Hause.
+GoPeck, dein Tracker für Training und Ernährung
+GoPeck vereint deine Trainings, deine Ernährung und deine Fortschritte an einem Ort, im Studio wie zu Hause.
 Folge einem Programm oder erstelle deine Trainings. Notiere Gewichte und Wiederholungen, mit Pausentimer und einer Anleitung zu den Übungen.
-Füge eine Mahlzeit per Foto oder in ein paar Worten hinzu. GoPeak schätzt Kalorien, Eiweiß, Kohlenhydrate und Fett, und du kannst korrigieren.
+Füge eine Mahlzeit per Foto oder in ein paar Worten hinzu. GoPeck schätzt Kalorien, Eiweiß, Kohlenhydrate und Fett, und du kannst korrigieren.
 Sieh zu, wie sich dein Gewicht, deine Rekorde und deine Fortschrittsfotos entwickeln.
 Ziele und Gewohnheiten
 Muskelaufbau, Halten oder Abnehmen: Hake jeden Tag deine Gewohnheiten ab, wie Schlaf oder Trinken.

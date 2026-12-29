@@ -40,7 +40,7 @@ struct VueWidget: View {
 }
 
 @main
-struct GoPeakWidget: Widget {
+struct GoPeckWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "habitudes", provider: Fournisseur()) { VueWidget(moment: $0) }
             .configurationDisplayName("Mes habitudes")

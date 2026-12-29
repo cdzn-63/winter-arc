@@ -31,11 +31,11 @@ abitudine spuntata ✓
 Il tuo peso cambia poco ({} kg/sett): +150 kcal.
 Aumenti in fretta (+{} kg/sett): −150 kcal.
 Aumenti di {} kg/sett, è il ritmo giusto.
-Benvenuto su GoPeak
+Benvenuto su GoPeck
 Un giro di 30 secondi per iniziare bene.
 Il tuo giorno della sfida, l’allenamento di oggi, il peso e le abitudini. Tocca un cerchio per spuntare un’abitudine. La tua fiamma cresce ogni giorno in cui segui il tuo piano: toccala per vedere i tuoi jolly. Qui vedi anche la serie di settimane riuscite e il riepilogo della settimana.
 Avvia un allenamento e annota serie e carichi. «Crea il mio allenamento» te ne prepara uno in base alle tue risposte. Subito sotto vedi da quanto tempo stai recuperando, muscolo per muscolo. In Esercizi, apri Pesi, Cardio o Stretching per vedere tutti gli esercizi, con una ricerca. Il cardio si annota in minuti e km, lo stretching in secondi. Tocca «Scheda» per vedere il movimento in 3D, con i muscoli che lavorano in rosso, e come fare bene l’esercizio. Puoi ingrandire un muscolo o girargli intorno con «Vista libera». Puoi anche aggiungere un riscaldamento, cambiare l’ordine degli esercizi, unirne due in superserie e calcolare i dischi da mettere sul bilanciere. Alla fine, condividi l’allenamento come immagine. Quando vuoi, vai in Programmi: rispondi a 8 domande per avere un programma su misura, o crea i tuoi allenamenti. In Piano, tocca «Modifica» per scegliere l’allenamento di ogni giorno o spostarlo.
-Fotografa il tuo piatto o scrivi cosa hai mangiato: calorie, proteine, carboidrati e grassi vengono calcolati per te. Sulla tua foto, regola ogni quantità con − e +. La prima volta, GoPeak ti chiede il consenso prima di inviarlo all’IA di Google.
+Fotografa il tuo piatto o scrivi cosa hai mangiato: calorie, proteine, carboidrati e grassi vengono calcolati per te. Sulla tua foto, regola ogni quantità con − e +. La prima volta, GoPeck ti chiede il consenso prima di inviarlo all’IA di Google.
 La curva del peso, i tuoi record, il volume di allenamento per settimana e per muscolo, e le tue foto per vedere come cambi. Fai scorrere il dito sulla curva per leggere il peso in ogni data.
 Il tuo obiettivo, le abitudini, la lingua, il tema chiaro o scuro e la sfocatura del vetro: tutto si cambia qui. Trovi anche la pagina sulla privacy e l’eliminazione dell’account.
 Fissiamo i tuoi obiettivi
@@ -525,12 +525,12 @@ Le foto e i testi dei tuoi pasti vengono inviati a Google quando chiedi un’ana
 Niente viene inviato a Google senza il tuo consenso.
 Ritira il mio consenso
 Privacy
-Che cosa salva GoPeak, perché, e come cancellare tutto.
+Che cosa salva GoPeck, perché, e come cancellare tutto.
 Leggi la pagina sulla privacy
 Analisi con l’IA di Google
 A letto alle
 Inviare all’IA di Google?
-Per calcolare un pasto o scrivere una scheda di esercizio, GoPeak invia a
+Per calcolare un pasto o scrivere una scheda di esercizio, GoPeck invia a
 la foto o il testo che fornisci. Il tuo nome, la tua email e il tuo peso non vengono inviati.
 Google può usarli per migliorare i suoi prodotti e delle persone possono leggerli. Evita foto in cui si vede qualcuno o informazioni private.
 Consenti
@@ -765,7 +765,7 @@ Le spunterai ogni giorno nella home.
 Altra abitudine
 Aggiungi altre abitudini
 È pronto!
-Ecco cosa ti propone GoPeak per iniziare.
+Ecco cosa ti propone GoPeck per iniziare.
 Crea il mio account
 g di proteine
 Integratori
@@ -849,16 +849,16 @@ Copia rifiutata
 Inserisci un peso tra 20 e 300 kg
 Nessun esercizio trovato.
 Crea «{}»
-Questo file non è un backup di GoPeak
+Questo file non è un backup di GoPeck
 Invio {} / {}…
 foto aggiunte
 Modifica la foto
 Nuova foto
 Posa
-GoPeak, il tuo diario di allenamento e pasti
-GoPeak riunisce allenamenti, alimentazione e progressi in un solo posto, in palestra come a casa.
+GoPeck, il tuo diario di allenamento e pasti
+GoPeck riunisce allenamenti, alimentazione e progressi in un solo posto, in palestra come a casa.
 Segui un programma o crea i tuoi allenamenti. Annota carichi e ripetizioni, con un timer per le pause e una scheda per gli esercizi.
-Aggiungi un pasto con una foto o in poche parole. GoPeak stima calorie, proteine, carboidrati e grassi, e tu puoi correggere.
+Aggiungi un pasto con una foto o in poche parole. GoPeck stima calorie, proteine, carboidrati e grassi, e tu puoi correggere.
 Guarda evolvere il tuo peso, i tuoi record e le tue foto.
 Obiettivi e abitudini
 Aumento di massa, mantenimento o perdita di peso: spunta ogni giorno le tue abitudini, come il sonno o l’idratazione.

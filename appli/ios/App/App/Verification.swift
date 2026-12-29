@@ -3,7 +3,7 @@ import SwiftUI
 import UIKit
 import WebKit
 
-/// Contrôle automatique lancé par la fabrication (GOPEAK_VERIF=1) : passe par le vrai lien
+/// Contrôle automatique lancé par la fabrication (GOPECK_VERIF=1) : passe par le vrai lien
 /// site -> Swift -> groupe partagé, puis dessine le widget dans des images.
 enum Verification {
     @MainActor static func lancer(_ page: WKWebView) async {
@@ -22,7 +22,7 @@ enum Verification {
             let prete = try? await page.evaluateJavaScript("document.readyState === 'complete' && !!window.__native") as? Bool
             guard prete == true else { continue }
             do {
-                _ = try await page.callAsyncJavaScript("await window.Capacitor.registerPlugin('GoPeak').widget({ data: donnees }); return 1", arguments: ["donnees": String(decoding: json, as: UTF8.self)], contentWorld: .page)
+                _ = try await page.callAsyncJavaScript("await window.Capacitor.registerPlugin('GoPeck').widget({ data: donnees }); return 1", arguments: ["donnees": String(decoding: json, as: UTF8.self)], contentWorld: .page)
                 reponse = "ok"
             } catch { reponse = "\(error)" }
             break

@@ -31,11 +31,11 @@ habit ticked ✓
 Your weight is barely moving ({} kg/wk): +150 kcal.
 You are gaining fast (+{} kg/wk): −150 kcal.
 You are gaining {} kg/wk, that’s the right pace.
-Welcome to GoPeak
+Welcome to GoPeck
 A 30-second tour to get you started.
 Your challenge day, today’s workout, your weight and your habits. Tap a circle to tick a habit. Your flame grows every day you follow your schedule: tap it to see your jokers. You’ll also find your run of successful weeks and your weekly review.
 Start a workout and log your sets and weights. “Build my workout” prepares one from your answers. Just below, you can see how long you have been recovering, muscle by muscle. In Exercises, open Strength, Cardio or Stretching to see every exercise, with a search. Cardio is logged in minutes and km, stretches in seconds. Tap “Guide” to see the movement in 3D, with the working muscles in red, and how to do it well. You can zoom in on a muscle or turn around it with “Free view”. You can also add a warm-up, reorder exercises, link two as a superset and work out which plates to load on the bar. At the end, share your workout as an image. In Schedule, tap “Edit” to choose the workout for each day or move it.
-Take a photo of your plate or write what you ate: calories, protein, carbs and fat are calculated for you. On your photo, adjust each amount with − and +. The first time, GoPeak asks for your consent before sending it to Google’s AI.
+Take a photo of your plate or write what you ate: calories, protein, carbs and fat are calculated for you. On your photo, adjust each amount with − and +. The first time, GoPeck asks for your consent before sending it to Google’s AI.
 Your weight curve, your records, your training volume by week and by muscle, and your photos to see how you change. Slide your finger along the curve to read your weight on any date.
 Your goal, your habits, the language, the light or dark theme and the glass blur: change it all here. You’ll also find the privacy page and account deletion.
 Let’s set your goals
@@ -525,12 +525,12 @@ Your meal photos and texts are sent to Google when you ask for an analysis.
 Nothing is sent to Google without your consent.
 Withdraw my consent
 Privacy
-What GoPeak stores, why, and how to erase everything.
+What GoPeck stores, why, and how to erase everything.
 Read the privacy page
 Analysis by Google’s AI
 In bed at
 Send to Google’s AI?
-To calculate a meal or write an exercise guide, GoPeak sends to
+To calculate a meal or write an exercise guide, GoPeck sends to
 the photo or text you provide. Your name, email and weight are not sent.
 Google may use it to improve its products, and people may review it. Avoid photos showing someone or private information.
 Allow
@@ -765,7 +765,7 @@ You’ll tick them every day on the home page.
 Another habit
 Add other habits
 All set!
-Here’s what GoPeak suggests to start.
+Here’s what GoPeck suggests to start.
 Create my account
 g of protein
 Supplements
@@ -849,16 +849,16 @@ Copy refused
 Enter a weight between 20 and 300 kg
 No exercise found.
 Create “{}”
-This file is not a GoPeak backup
+This file is not a GoPeck backup
 Sending {} / {}…
 photos added
 Edit photo
 New photo
 Pose
-GoPeak, your workout and meal tracker
-GoPeak brings your workouts, your food and your progress together, at the gym or at home.
+GoPeck, your workout and meal tracker
+GoPeck brings your workouts, your food and your progress together, at the gym or at home.
 Follow a program or create your workouts. Log your weights and reps, with a rest timer and a guide for the exercises.
-Add a meal with a photo or a few words. GoPeak estimates calories, protein, carbs and fat, and you can correct it.
+Add a meal with a photo or a few words. GoPeck estimates calories, protein, carbs and fat, and you can correct it.
 Watch your weight, your records and your progress photos evolve.
 Goals and habits
 Muscle gain, maintenance or weight loss: tick your habits every day, like sleep or hydration.

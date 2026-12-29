@@ -11,7 +11,7 @@ struct Semaine: Codable {
     let week: String
     let habits: [Habitude]
 
-    static let groupe = "group.fr.gopeak.app"
+    static let groupe = "group.fr.gopeck.app"
     private static let cle = "semaine"
 
     static func enregistrer(_ json: String) {

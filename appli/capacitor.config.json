@@ -1,6 +1,6 @@
 {
-  "appId": "fr.gopeak.app",
-  "appName": "GoPeak",
+  "appId": "fr.gopeck.app",
+  "appName": "GoPeck",
   "webDir": "www",
   "ios": { "contentInset": "never", "backgroundColor": "#000000" }
 }
